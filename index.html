@@ -2,64 +2,2498 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amtsilati ver. 1.7</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amtsilati Digital — Belajar Kitab Kuning Cepat</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#064e3b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --emerald-deep: #064e3b;
+      --emerald-mid: #047857;
+      --teal-lux: #0f766e;
+      --gold-lux: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: #fef3c7;
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #059669;
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f6f4ef;
+      color: var(--text);
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: #f6f4ef;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(6, 78, 59, 0.18);
+      scroll-behavior: smooth;
+    }
+
+    #view-app {
+      min-height: 100vh;
+      padding-bottom: 118px;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+
+    .arab-display {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      letter-spacing: 0.2px;
+    }
+
+    .screen {
+      animation: luxEnter 0.45s var(--ease-lux) both;
+    }
+    .screen-exit {
+      animation: luxExit 0.3s var(--ease-lux) forwards;
+    }
+
+    @keyframes luxEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes luxExit {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-12px) scale(0.985); }
+    }
+
+    .stagger-1 { animation: slideUpLux 0.48s var(--ease-lux) 0.05s both; }
+    .stagger-2 { animation: slideUpLux 0.48s var(--ease-lux) 0.12s both; }
+    .stagger-3 { animation: slideUpLux 0.48s var(--ease-lux) 0.18s both; }
+    .stagger-4 { animation: slideUpLux 0.48s var(--ease-lux) 0.24s both; }
+
+    @keyframes slideUpLux {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-press {
+      transition: transform 0.2s var(--ease-bounce), box-shadow 0.25s var(--ease-lux), filter 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-press:hover { filter: brightness(1.03); }
+    .btn-press:active { transform: scale(0.95); }
+
+    .hidden { display: none !important; }
+
+    /* Overlay Animasi Proses Masuk */
+
+    /* Splash Screen saat membuka aplikasi */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #064e3b 0%, #0f766e 58%, #b45309 138%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px;
+      text-align: center;
+      z-index: 260;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .splash-overlay.hide-splash {
+      opacity: 0;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    .splash-logo-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      background: rgba(254, 243, 199, 0.14);
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .entry-overlay {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #064e3b 0%, #0f766e 55%, #b45309 135%);
+      color: #fff;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 28px;
+      text-align: center;
+      animation: overlayFadeIn 0.35s var(--ease-lux) forwards;
+    }
+    .entry-overlay.fade-out {
+      animation: overlayFadeOut 0.45s var(--ease-lux) forwards;
+    }
+    @keyframes overlayFadeIn {
+      from { opacity: 0; transform: scale(1.03); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes overlayFadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.96); }
+    }
+    .lux-spinner {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(254, 243, 199, 0.25);
+      border-top-color: var(--gold-bright);
+      border-right-color: #fff;
+      animation: spinLux 0.9s linear infinite;
+    }
+    @keyframes spinLux {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Auth Screen */
+    .auth-hero {
+      background: linear-gradient(140deg, var(--emerald-deep) 0%, var(--teal-lux) 62%, var(--gold-lux) 140%);
+      padding: 46px 24px 70px;
+      color: #fff;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-hero::before, .auth-hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
+      animation: floatOrb 7s ease-in-out infinite alternate;
+    }
+    .auth-hero::before { width: 180px; height: 180px; top: -45px; right: -35px; }
+    .auth-hero::after { width: 130px; height: 130px; bottom: 8px; left: -30px; animation-delay: 1.6s; }
+    @keyframes floatOrb {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(15px) scale(1.08); }
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fef3c7;
+      margin-bottom: 14px;
+    }
+
+    .auth-card {
+      background: var(--card);
+      margin: -42px 20px 28px;
+      padding: 24px 20px;
+      border-radius: 26px;
+      box-shadow: 0 16px 38px rgba(6, 78, 59, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #f8fafc;
+      transition: all 0.22s var(--ease-lux);
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--emerald-mid);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14);
+    }
+
+    .pwd-rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pwd-rules span.valid { color: var(--success); font-weight: 700; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--teal-lux) 68%, var(--gold-lux) 150%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 22px rgba(6, 78, 59, 0.25);
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .auth-switch a {
+      color: var(--emerald-mid);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--teal-lux) 72%, var(--gold-lux) 155%);
+      padding: 16px 18px 20px;
+      color: #fff;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, 0.22);
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .role-pill {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .main-body {
+      padding-top: 14px;
+      padding-bottom: 24px;
+    }
+
+    .hero-progress {
+      background: #fff;
+      margin: 0 18px 18px;
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 10px 26px rgba(6, 78, 59, 0.06);
+      border: 1px solid rgba(217, 119, 6, 0.15);
+    }
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-mid), var(--gold-bright));
+      border-radius: 99px;
+      transition: width 0.75s var(--ease-lux);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--emerald-deep);
+    }
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 18px 18px;
+    }
+    .subject-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      border: 1.5px solid transparent;
+      transition: all 0.28s var(--ease-lux);
+      cursor: pointer;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 119, 6, 0.45);
+      box-shadow: 0 14px 26px rgba(6, 78, 59, 0.11);
+    }
+    .subject-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .subject-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 3px; color: var(--emerald-deep); }
+    .subject-card p { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    .card-box {
+      background: #fff;
+      margin: 0 18px 14px;
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      border: 1px solid #edf2f0;
+    }
+
+    .top-subnav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: var(--emerald-deep);
+      border: 1.5px solid rgba(4, 120, 87, 0.28);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .arab-stage {
+      background: linear-gradient(135deg, #ecfdf5, #fffbeb);
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .word-chip {
+      display: inline-block;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 6px 14px;
+      margin: 4px;
+      border-radius: 12px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-bounce);
+    }
+    .word-chip.active, .word-chip:hover {
+      background: var(--emerald-deep);
+      color: #fef3c7;
+      border-color: var(--gold-lux);
+      transform: translateY(-3px);
+    }
+    .bedah-panel {
+      background: #062e24;
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      margin-top: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      animation: luxEnter 0.28s var(--ease-lux);
+    }
+    .tatimmah-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--gold-lux);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: #78350f;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      margin-bottom: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .quiz-opt.correct { background: #ecfdf5; border-color: #059669; color: #065f46; }
+    .quiz-opt.wrong { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+
+    /* Bubble Melayang "Su'alun Ustadz" (Di Beranda Santri) */
+    .ask-bubble {
+      position: fixed;
+      bottom: 112px;
+      right: max(16px, calc(50% - 224px));
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-lux), #b45309);
+      color: #fff;
+      border: 2px solid #fef3c7;
+      padding: 10px 15px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.38);
+      animation: bubbleFloat 3s ease-in-out infinite;
+    }
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Popup Chat Kecil ala Messenger */
+    .chat-popup {
+      position: fixed;
+      bottom: 112px;
+      right: max(14px, calc(50% - 226px));
+      width: min(330px, calc(100vw - 28px));
+      max-height: 410px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 20px 48px rgba(6, 78, 59, 0.28);
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: luxEnter 0.3s var(--ease-bounce);
+    }
+    .chat-popup-head {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--teal-lux));
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-messages {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      background: #f8fafc;
+      max-height: 255px;
+    }
+    .msg-item {
+      max-width: 85%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .msg-santri {
+      align-self: flex-end;
+      background: var(--emerald-deep);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-ustadz {
+      align-self: flex-start;
+      background: var(--gold-soft);
+      color: #451a03;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-popup-foot {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       2. POPUP MENU FAB (REFERENSI GAMBAR 2: ICON SAJA, MUNCUL KE ATAS URUT)
+       ===================================================================== */
+    .fab-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(6, 46, 36, 0.14);
+      z-index: 84;
+    }
+    .fab-stack-wrap {
+      position: fixed;
+      bottom: 114px;
+      right: max(18px, calc(50% - 222px));
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .fab-items-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      pointer-events: none;
+    }
+    .fab-stack-wrap.open .fab-items-col {
+      pointer-events: auto;
+    }
+    .fab-circle-item {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: var(--gold-soft);
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(18px) scale(0.45);
+      transition:
+        opacity 0.24s var(--ease-lux),
+        transform 0.32s var(--ease-bounce),
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .fab-circle-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fab-circle-item:hover {
+      background: var(--emerald-deep);
+      color: #fef3c7;
+    }
+
+    /* Muncul ke atas secara urut dari bawah ke atas saat .open */
+    .fab-stack-wrap.open .fab-circle-item:nth-child(5) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.03s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(4) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.09s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.15s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.21s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.27s;
+    }
+
+    /* Tutup berurutan dari atas ke bawah */
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(1) { transition-delay: 0.00s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(2) { transition-delay: 0.03s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(3) { transition-delay: 0.06s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(4) { transition-delay: 0.09s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(5) { transition-delay: 0.12s; }
+
+    .fab-trigger-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2.5px solid #fef3c7;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--teal-lux));
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(6, 78, 59, 0.35);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-bounce), background 0.25s ease;
+    }
+    .fab-trigger-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.3s var(--ease-bounce);
+    }
+    .fab-stack-wrap.open .fab-trigger-btn {
+      background: linear-gradient(135deg, var(--gold-lux), #b45309);
+    }
+    .fab-stack-wrap.open .fab-trigger-btn svg {
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       1. BOTTOM NAVIGATION BAR (REFERENSI GAMBAR 1: NOTCH / COAKAN + FLOATING CIRCLE)
+       ===================================================================== */
+    .bottom-nav-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 70;
+      padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 72%, rgba(246, 244, 239, 0) 100%);
+      pointer-events: none;
+      transition: background 0.3s var(--ease-lux);
+    }
+    .bottom-nav-shell {
+      position: relative;
+      height: 76px;
+      pointer-events: auto;
+    }
+    .nav-notch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 -6px 18px rgba(6, 78, 59, 0.14));
+      overflow: visible;
+    }
+    .nav-floating-bubble {
+      position: absolute;
+      top: -18px;
+      left: 0;
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--emerald-deep);
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.24), inset 0 0 0 2px rgba(217, 119, 6, 0.28);
+      transition: left 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.16s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .nav-floating-bubble svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--emerald-deep);
+      fill: rgba(4, 120, 87, 0.14);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-items-row {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+      padding: 0 4px;
+    }
+    .nav-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 4px;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: color 0.25s ease;
+    }
+    .nav-tab-btn .nav-label {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-bounce), max-height 0.25s ease;
+      pointer-events: none;
+    }
+    .nav-tab-btn.active .nav-label {
+      opacity: 1;
+      max-height: 16px;
+      transform: translateY(0);
+    }
+    .nav-tab-btn .nav-ico-wrap {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-bounce);
+    }
+    .nav-tab-btn .nav-ico-wrap svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-tab-btn.active {
+      color: var(--emerald-deep);
+      font-weight: 800;
+    }
+    .nav-tab-btn.active .nav-ico-wrap {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      transform: translateY(-14px) scale(0.5);
+    }
+    .nav-home-indicator {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 104px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(6, 78, 59, 0.24);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .header-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+    }
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(254, 243, 199, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      backdrop-filter: blur(6px);
+    }
+    .info-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--emerald-mid);
+      background: #ecfdf5;
+      color: var(--emerald-deep);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 140;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .mini-info-popup {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+      box-shadow: 0 20px 48px rgba(6, 78, 59, 0.28);
+      animation: luxEnter 0.25s var(--ease-bounce);
+    }
+    .mini-info-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .mini-info-list {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .mini-info-list strong {
+      color: var(--text);
+    }
+
+    /* NIGHT MODE (hanya mengubah permukaan terang/gelap sambil mempertahankan warna Amtsilati) */
+    body.night-mode {
+      background: #071310;
+    }
+    body.night-mode .app-shell {
+      background: #0c1f1a;
+      color: #f1f5f9;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    body.night-mode .bottom-nav-dock {
+      background: linear-gradient(to top, #0c1f1a 68%, rgba(12, 31, 26, 0) 100%);
+    }
+    body.night-mode .hero-progress,
+    body.night-mode .subject-card,
+    body.night-mode .card-box,
+    body.night-mode .auth-card,
+    body.night-mode .mini-info-popup {
+      background: #132c25;
+      color: #f1f5f9;
+      border-color: rgba(245, 158, 11, 0.22);
+    }
+    body.night-mode .subject-card h4,
+    body.night-mode .section-title,
+    body.night-mode .card-box h3,
+    body.night-mode .card-box h4,
+    body.night-mode .auth-card h3 {
+      color: #fef3c7;
+    }
+    body.night-mode .subject-card p,
+    body.night-mode .hero-progress p,
+    body.night-mode .mini-info-list,
+    body.night-mode .auth-switch {
+      color: #cbd5e1;
+    }
+    body.night-mode .mini-info-list strong {
+      color: #fef3c7;
+    }
+    body.night-mode .progress-track {
+      background: #1e3f35;
+    }
+    body.night-mode .form-input,
+    body.night-mode .form-select,
+    body.night-mode .quiz-opt {
+      background: #0c1f1a;
+      color: #f1f5f9;
+      border-color: #24473c;
+    }
+    body.night-mode .info-icon-btn {
+      background: #064e3b;
+      color: #fef3c7;
+      border-color: var(--gold-bright);
+    }
+    body.night-mode .nav-tab-btn {
+      color: #94a3b8;
+    }
+    body.night-mode .nav-tab-btn.active {
+      color: #fef3c7;
+    }
+    body.night-mode .nav-floating-bubble {
+      background: #132c25;
+      border-color: var(--gold-bright);
+      color: #fef3c7;
+    }
+    body.night-mode .nav-floating-bubble svg {
+      stroke: #fef3c7;
+      fill: rgba(245, 158, 11, 0.22);
+    }
+    body.night-mode .nav-home-indicator {
+      background: rgba(254, 243, 199, 0.28);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #062e24;
+      color: #fef3c7;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 300;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      animation: luxEnter 0.28s var(--ease-lux);
+    }
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-pending { background: #fef3c7; color: #b45309; }
+    .badge-approved { background: #d1fae5; color: #065f46; }
+  </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
+  <div class="app-shell" id="app-shell">
+    <div id="toast" class="toast hidden"></div>
 
-  <!-- Entry Transition -->
-  <div id="entryOverlay">
-    <div class="loader-ring"></div>
-    <h2 style="font-size: 20px; letter-spacing: 0.5px;">Amtsilati Digital</h2>
-    <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;">Memuat versi 1.7...</p>
-  </div>
-
-  <div class="container">
-    <div class="header">
-      <span class="badge">Versi 1.7</span>
-      <h1>Aplikasi Amtsilati</h1>
-      <p class="subtitle">Metode Praktis Mendalami Al-Qur'an & Membaca Kitab Kuning</p>
+    <!-- SPLASH SCREEN SAAT MEMBUKA APLIKASI -->
+    <div id="app-splash" class="splash-overlay">
+      <div class="splash-logo-ring">📖</div>
+      <div class="arab-display" style="font-size:25px; color:#fef3c7; font-weight:700;">طَرِيْقَةُ أَمْثِلَاتِي</div>
+      <div style="font-size:14px; font-weight:800; letter-spacing:0.4px;">Amtsilati Digital</div>
+      <div class="lux-spinner" style="width:36px; height:36px; border-width:3px; margin-top:4px;"></div>
+      <p style="font-size:12px; opacity:0.9;">Memuat aplikasi...</p>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Masuk</button>
-      <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Daftar</button>
+    <!-- OVERLAY ANIMASI TRANSISI LOGIN -> APP -->
+    <div id="entry-transition" class="entry-overlay hidden">
+      <div class="lux-spinner"></div>
+      <div class="arab-display" style="font-size:24px; color:#fef3c7;">أَهْلًا وَسَهْلًا بِطَالِبِ الْعِلْمِ</div>
+      <p id="entry-status-text" style="font-size:13px; opacity:0.92;">Menyiapkan ruang belajar Amtsilati...</p>
     </div>
 
-    <!-- Form Login -->
-    <form id="loginForm" onsubmit="handleAuth(event, 'Login')">
-      <div class="form-group">
-        <label for="loginUser">Username / Email</label>
-        <input type="text" id="loginUser" placeholder="Masukkan username atau email" required />
+    <!-- ==================== 1. HALAMAN LOGIN & REGISTRASI ==================== -->
+    <div id="view-auth" class="screen">
+      <div class="auth-hero">
+        <div class="brand-badge arab-display">📖 طَرِيْقَةُ أَمْثِلَاتِي</div>
+        <h1 class="arab-display" style="font-size:27px; font-weight:700; line-height:1.3; color:#fef3c7;">Belajar Baca Kitab Kuning Jadi Mudah & Cepat</h1>
+        <p style="font-size:13px; opacity:0.92; margin-top:6px;">Penguasaan Rumus Qoidah, Kitab Jilid 1–2 & Resep Tatimmah</p>
       </div>
-      <div class="form-group">
-        <label for="loginPass">Kata Sandi</label>
-        <input type="password" id="loginPass" placeholder="Masukkan kata sandi" required />
-      </div>
-      <button type="submit" class="btn-submit">Masuk Sekarang</button>
-    </form>
 
-    <!-- Form Register -->
-    <form id="registerForm" class="hidden-form" onsubmit="handleAuth(event, 'Registrasi')">
-      <div class="form-group">
-        <label for="regName">Nama Lengkap</label>
-        <input type="text" id="regName" placeholder="Masukkan nama lengkap" required />
-      </div>
-      <div class="form-group">
-        <label for="regEmail">Email</label>
-        <input type="email" id="regEmail" placeholder="contoh@email.com" required />
-      </div>
-      <div class="form-group">
-        <label for="regPass">Buat Kata Sandi</label>
-        <input type="password" id="regPass" placeholder="Minimal 6 karakter" required />
-      </div>
-      <button type="submit" class="btn-submit">Daftar Akun</button>
-    </form>
+      <!-- FORM LOGIN -->
+      <div id="box-login" class="auth-card stagger-1">
+        <h3 class="arab-display" style="font-size:21px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">Masuk Akun</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Gunakan NIS (Santri / Ustadz) dan Password</p>
 
-    <div class="status-msg" id="statusMsg"></div>
+        <div class="form-group">
+          <label class="form-label">NIS / ID Pengampu *</label>
+          <input type="text" id="login-nis" class="form-input" placeholder="Contoh: 2026001 atau UST2026" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="Masukkan password Anda" />
+        </div>
+        <button class="btn-primary btn-press" onclick="handleLogin()">Masuk ke Ruang Belajar</button>
+
+        <div class="auth-switch">
+          Santri baru belum punya akun? <a onclick="toggleAuthMode('register')">Daftar Santri di sini</a>
+        </div>
+      </div>
+
+      <!-- FORM REGISTRASI SANTRI -->
+      <div id="box-register" class="auth-card hidden stagger-1">
+        <h3 class="arab-display" style="font-size:21px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">Registrasi Santri Baru</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Semua kolom wajib diisi & menunggu persetujuan (ACC) Ustadz.</p>
+
+        <div class="form-group">
+          <label class="form-label">1. NIS (Nomor Induk Santri) *</label>
+          <input type="text" id="reg-nis" class="form-input" placeholder="Masukkan NIS resmi pesantren" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">2. Nama Sesuai KTP / Akta *</label>
+          <input type="text" id="reg-nama" class="form-input" placeholder="Nama lengkap sesuai identitas" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">3. Kelas / Jenjang *</label>
+          <select id="reg-kelas" class="form-select">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="I'dad (Pemula)">I'dad (Pemula)</option>
+            <option value="Ula A">Ula A</option>
+            <option value="Ula B">Ula B</option>
+            <option value="Wustho">Wustho</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">4. Nama Ibu Sesuai KTP *</label>
+          <input type="text" id="reg-ibu" class="form-input" placeholder="Nama lengkap ibu kandung" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">5. Nomor WhatsApp Aktif *</label>
+          <input type="tel" id="reg-wa" class="form-input" placeholder="Contoh: 081234567890" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">6. Password Akun *</label>
+          <input type="password" id="reg-pass" class="form-input" placeholder="Buat password kuat" oninput="validatePasswordLive(this.value)" required />
+          <div class="pwd-rules">
+            <span id="rule-len">• Min. 8 karakter</span>
+            <span id="rule-upper">• Huruf Besar (A-Z)</span>
+            <span id="rule-lower">• Huruf Kecil (a-z)</span>
+            <span id="rule-num">• Angka (0-9)</span>
+            <span id="rule-sym" style="grid-column: span 2;">• Simbol unik (. , @ # ! dll)</span>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-press" onclick="handleRegister()">Kirim Pendaftaran (Minta ACC Ustadz)</button>
+        <div class="auth-switch">
+          Sudah punya akun & sudah di-ACC? <a onclick="toggleAuthMode('login')">Kembali ke Login</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. APLIKASI UTAMA (SANTRI & USTADZ) ==================== -->
+    <div id="view-app" class="hidden">
+      <!-- STICKY HEADER -->
+      <header class="sticky-header">
+        <div class="top-row">
+          <div>
+            <span class="role-pill arab-display" id="ui-role-badge">طَالِبُ أَمْثِلَاتِي</span>
+            <h2 id="ui-user-name" class="arab-display" style="font-size:21px; font-weight:700; margin-top:4px; color:#fef3c7;">Assalamu'alaikum</h2>
+            <p id="ui-user-meta" style="font-size:11.5px; opacity:0.92;">NIS: - • Kelas: -</p>
+          </div>
+          <div class="header-actions-right">
+            <button id="btn-install-pwa" class="btn-press hidden" onclick="installPWA()" style="background:#fef3c7; color:#064e3b; border:none; padding:8px 11px; border-radius:12px; font-weight:800; font-size:11px;">📲 Install</button>
+            <button id="btn-theme-toggle" class="theme-toggle-btn btn-press" onclick="toggleNightDayMode()" aria-label="Mode Night / Day" title="Mode Night / Day">🌙</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-body" id="main-body">
+        <!-- TAB 1: BERANDA -->
+        <div id="tab-home" class="screen">
+          <div class="hero-progress stagger-1">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="arab-display" style="font-size:15px; font-weight:700; color:var(--emerald-deep);">🎯 TARGET KHATAM AMTSILATI</span>
+              <span id="ui-progress-pct" style="font-size:13px; font-weight:800; color:var(--gold-lux);">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="ui-progress-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p id="ui-progress-text" style="font-size:11.5px; color:var(--muted);">Selesaikan Rumus Qoidah terlebih dahulu sebelum masuk Jilid 1–2.</p>
+          </div>
+
+          <div class="section-title stagger-2">
+            <span class="arab-display">Kurikulum Metode Amtsilati</span>
+            <span style="font-size:11px; font-weight:700; color:var(--gold-lux);">Interaktif</span>
+          </div>
+
+          <div class="subject-grid stagger-2">
+            <div class="subject-card btn-press" onclick="openCategory('rumus_qoidah')">
+              <div class="subject-icon" style="background:#d1fae5; color:#065f46;">🧭</div>
+              <h4 class="arab-display">Rumus Qoidah</h4>
+              <p>Rumus wajib dikuasai sebelum merangkul Jilid 1–6</p>
+            </div>
+            <div class="subject-card btn-press" onclick="openCategory('jilid_1')">
+              <div class="subject-icon" style="background:#fef3c7; color:#b45309;">📘</div>
+              <h4 class="arab-display">Kitab Jilid 1</h4>
+              <p>Kelas dasar pengenalan Isim, Huruf Jar & tanda baca</p>
+            </div>
+            <div class="subject-card btn-press" onclick="openCategory('jilid_2')">
+              <div class="subject-icon" style="background:#ccfbf1; color:#0f766e;">📙</div>
+              <h4 class="arab-display">Kitab Jilid 2</h4>
+              <p>Kelas lanjutan Dhomir, Isim Isyarah & Maushul</p>
+            </div>
+            <div class="subject-card btn-press" onclick="openCategory('tatimmah')">
+              <div class="subject-icon" style="background:#fde68a; color:#92400e;">🧪</div>
+              <h4 class="arab-display">Tatimmah</h4>
+              <p>Resep praktis penerapan jilid ke teks kitab gundul</p>
+            </div>
+          </div>
+
+          <div id="ustadz-quick-banner" class="card-box hidden stagger-3" style="border:1.5px solid rgba(217,119,6,0.4);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <h4 class="arab-display" style="font-size:16px; font-weight:700; color:var(--emerald-deep);">🛡️ Panel Persetujuan Ustadz</h4>
+                <p id="pending-count-text" style="font-size:12px; color:var(--muted); margin-top:2px;">Memeriksa pendaftaran santri baru...</p>
+              </div>
+              <button class="btn-press" onclick="switchTab('ustadz')" style="background:var(--emerald-deep); color:#fef3c7; border:none; padding:8px 14px; border-radius:12px; font-weight:700; font-size:12px;">Kelola</button>
+            </div>
+          </div>
+
+          <div class="section-title stagger-3">
+            <span id="active-cat-title" class="arab-display">Semua Materi Pilihan</span>
+          </div>
+          <div id="module-list" class="stagger-4"></div>
+        </div>
+
+        <!-- TAB 2: RUANG BELAJAR INTERAKTIF -->
+        <div id="tab-learn" class="screen hidden">
+          <div class="card-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+              <span id="learn-cat-badge" class="badge-status badge-approved">RUMUS QOIDAH</span>
+            </div>
+            <h3 id="learn-title" class="arab-display" style="font-size:21px; font-weight:700; margin-top:4px; color:var(--emerald-deep);">Judul Materi</h3>
+            <p id="learn-sub" style="font-size:12px; color:var(--muted); margin-bottom:12px;">Subjudul</p>
+            <p id="learn-summary" style="font-size:13.5px; line-height:1.65; color:#334155;"></p>
+
+            <div class="arab-stage">
+              <div style="font-size:11px; font-weight:700; color:var(--emerald-deep); margin-bottom:8px;">✨ KLIK SETIAP KATA ARAB UNTUK MEMBEDAH RUMUSNYA</div>
+              <div id="learn-arab-words" class="arabic"></div>
+              <div id="learn-bedah-detail" class="bedah-panel hidden"></div>
+            </div>
+
+            <div id="learn-tatimmah" class="tatimmah-box"></div>
+
+            <button id="btn-complete-module" class="btn-primary btn-press" style="margin-top:16px;" onclick="markModuleComplete()">✅ Tandai Paham & Lanjut Latihan</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: LATIHAN INTERAKTIF -->
+        <div id="tab-quiz" class="screen hidden">
+          <div class="card-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="arab-display" style="font-size:15px; font-weight:700; color:var(--emerald-deep);">⚡ UJI PEMAHAMAN</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:12px; font-weight:700; color:var(--muted);">Filter Kategori Soal</span>
+              <select id="quiz-filter" class="form-select" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderQuiz()">
+                <option value="all">Semua Materi</option>
+                <option value="rumus_qoidah">Rumus Qoidah</option>
+                <option value="jilid_1">Jilid 1</option>
+                <option value="jilid_2">Jilid 2</option>
+                <option value="tatimmah">Tatimmah</option>
+              </select>
+            </div>
+            <div id="quiz-container"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SESI USTADZ -->
+        <div id="tab-ustadz" class="screen hidden">
+          <div class="card-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+              <span class="badge-status badge-approved">PANEL USTADZ</span>
+            </div>
+            <h3 class="arab-display" style="font-size:18px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">📋 Persetujuan Registrasi Santri</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Santri baru hanya bisa login setelah Anda tekan tombol ACC.</p>
+            <div id="ustadz-santri-list"></div>
+          </div>
+
+          <div class="card-box">
+            <h3 class="arab-display" style="font-size:18px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">💬 Su'alun lil-Ustadz (Tanya Jawab Santri)</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Hanya Ustadz yang dapat menghapus pesan santri maupun balasan sendiri.</p>
+            <div id="ustadz-chat-list"></div>
+          </div>
+
+          <div class="card-box">
+            <h3 class="arab-display" style="font-size:18px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">➕ Tambah Materi Amtsilati Baru</h3>
+            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Materi langsung tampil di aplikasi seluruh santri.</p>
+            <div class="form-group">
+              <label class="form-label">Kategori Kurikulum</label>
+              <select id="new-mod-cat" class="form-select">
+                <option value="rumus_qoidah">Rumus Qoidah</option>
+                <option value="jilid_1">Jilid 1</option>
+                <option value="jilid_2">Jilid 2</option>
+                <option value="tatimmah">Tatimmah</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Judul Bab / Pelajaran</label>
+              <input type="text" id="new-mod-title" class="form-input" placeholder="Misal: Jilid 1 - Bab 2: Tanda-tanda Isim" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Penjelasan Qoidah</label>
+              <textarea id="new-mod-summary" class="form-input" rows="3" placeholder="Tuliskan penjelasan ringkas dan mudah dipahami anak SD..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contoh Lafadz Arab</label>
+              <input type="text" id="new-mod-arab" class="form-input arabic" placeholder="اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Resep Tatimmah / Kunci Cepat</label>
+              <input type="text" id="new-mod-tatimmah" class="form-input" placeholder="Tips cepat membaca contoh di atas..." />
+            </div>
+            <button class="btn-primary btn-press" onclick="addNewModule()">Simpan Materi ke Database</button>
+          </div>
+        </div>
+
+        <!-- TAB 5: PROFIL -->
+        <div id="tab-profile" class="screen hidden">
+          <div class="card-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="badge-status badge-pending">PROFIL AKUN</span>
+              <button id="btn-info-app" class="info-icon-btn btn-press" onclick="toggleAppInfoPopup(true)" aria-label="Info App" title="Info App">i</button>
+            </div>
+            <h3 class="arab-display" style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--emerald-deep);">🪪 Kartu Identitas Digital</h3>
+            <div id="profile-details" style="font-size:13px; line-height:2;"></div>
+            <button class="btn-press" onclick="logout()" style="width:100%; margin-top:16px; padding:12px; border:none; border-radius:14px; background:#fee2e2; color:#b91c1c; font-weight:800;">Keluar Akun (Logout)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- POPUP MENU FAB KANAN (HANYA IKON BULAT, MUNCUL KE ATAS SECARA URUT) -->
+      <div id="fab-backdrop" class="fab-backdrop hidden" onclick="closeHomeMenuPopup()"></div>
+      <div id="fab-stack-wrap" class="fab-stack-wrap hidden">
+        <div class="fab-items-col">
+          <!-- 1 (Paling Atas): Tatimmah -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('tatimmah')" aria-label="Tatimmah">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M8.5 14h7"/></svg>
+          </button>
+          <!-- 2: Kitab Jilid 2 -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('jilid_2')" aria-label="Jilid 2">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>
+          </button>
+          <!-- 3: Kitab Jilid 1 -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('jilid_1')" aria-label="Jilid 1">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6"/></svg>
+          </button>
+          <!-- 4: Rumus Qoidah -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('rumus_qoidah')" aria-label="Rumus Qoidah">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </button>
+          <!-- 5 (Paling Bawah / Muncul Pertama): Beranda Semua Materi -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('all')" aria-label="Semua Materi">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+          </button>
+        </div>
+
+        <button class="fab-trigger-btn btn-press" onclick="toggleHomeMenuPopup()" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <!-- BUBBLE MELAYANG "SU'ALUN LIL-USTADZ" (KHUSUS SESI SANTRI DI BERANDA) -->
+      <button id="btn-ask-bubble" class="ask-bubble btn-press hidden" onclick="toggleAskPopup()">
+        <span>💬</span>
+        <span class="arab-display" style="font-size:15px;">Su'alun Ustadz</span>
+      </button>
+
+      <!-- POPUP CHAT KECIL ALA MESSENGER -->
+      <div id="ask-popup" class="chat-popup hidden">
+        <div class="chat-popup-head">
+          <div>
+            <div class="arab-display" style="font-size:16px; font-weight:700; color:#fef3c7;">Su'alun lil-Ustadz</div>
+            <div style="font-size:10.5px; opacity:0.88;">Pesan terkirim tidak dapat dihapus santri</div>
+          </div>
+          <button class="btn-press" onclick="toggleAskPopup()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
+        </div>
+        <div id="santri-chat-messages" class="chat-messages"></div>
+        <div class="chat-popup-foot">
+          <input type="text" id="santri-chat-input" class="form-input" style="padding:9px 12px; font-size:12.5px;" placeholder="Tulis pertanyaan qoidah..." />
+          <button class="btn-press" onclick="sendSantriQuestion()" style="background:var(--emerald-deep); color:#fef3c7; border:none; padding:0 13px; border-radius:12px; font-weight:700; font-size:12px;">Kirim</button>
+        </div>
+      </div>
+
+      <!-- MINI POPUP INFO APP (MENU PROFIL) -->
+      <div id="app-info-backdrop" class="mini-popup-backdrop hidden" onclick="toggleAppInfoPopup(false)">
+        <div class="mini-info-popup" onclick="event.stopPropagation()">
+          <div class="mini-info-head">
+            <div>
+              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.7</span></div>
+            </div>
+            <button class="btn-press" onclick="toggleAppInfoPopup(false)" style="background:rgba(100,116,139,0.16); color:inherit; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
+          </div>
+          <div class="mini-info-list">
+            <div style="margin-bottom:8px;"><strong>Ditambahkan;</strong> peningkatan fitur.</div>
+            <div><strong>Diperbaiki;</strong> perbaikan bug dan pengingkatan performa.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAVIGATION BAR DENGAN NOTCH / COAKAN + FLOATING CIRCLE (REFERENSI GAMBAR 1) -->
+      <div class="bottom-nav-dock">
+        <div class="bottom-nav-shell" id="bottom-nav-shell">
+          <svg class="nav-notch-svg" id="nav-notch-svg" preserveAspectRatio="none"></svg>
+          <div class="nav-floating-bubble" id="nav-floating-bubble"></div>
+
+          <div class="nav-items-row" id="nav-items-row">
+            <button class="nav-tab-btn active" id="nav-home" onclick="switchTab('home')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+              </span>
+              <span class="nav-label">Beranda</span>
+            </button>
+            <button class="nav-tab-btn" id="nav-learn" onclick="switchTab('learn')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+              </span>
+              <span class="nav-label">Bedah Kitab</span>
+            </button>
+            <button class="nav-tab-btn" id="nav-quiz" onclick="switchTab('quiz')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              </span>
+              <span class="nav-label">Latihan</span>
+            </button>
+            <button class="nav-tab-btn hidden" id="nav-ustadz" onclick="switchTab('ustadz')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>
+              </span>
+              <span class="nav-label">Ustadz</span>
+            </button>
+            <button class="nav-tab-btn" id="nav-profile" onclick="switchTab('profile')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6.8 18.2a6 6 0 0 1 10.4 0"/></svg>
+              </span>
+              <span class="nav-label">Profil</span>
+            </button>
+          </div>
+
+          <div class="nav-home-indicator"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    // =========================================================================
+    // KONFIGURASI SUPABASE (Ganti dengan URL & ANON KEY dari project Supabase)
+    // =========================================================================
+    const SUPABASE_URL = 'https://ldkpkbobzfbtkozydazh.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxka3BrYm9iemZidGtvenlkYXpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTEzNTIsImV4cCI6MjExMjI4NzM1Mn0.VLLXvJs4ybJzLj8ew61eBZbH0f1DqugxjGZ6HGUCahg';
+    const isSupabaseConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID');
+    const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const FALLBACK_MODULES = [
+      {
+        id: 'm1', kategori: 'rumus_qoidah', urutan: 1,
+        judul: 'Rumus Utama: Pembagian Kalimah (Kata)',
+        subjudul: 'Wajib dikuasai sebelum masuk Jilid 1',
+        ringkasan_materi: 'Setiap kata dalam bahasa Arab (Kalimah) hanya terbagi menjadi 3 jenis: ISIM (kata benda/sifat), FI\'IL (kata kerja), dan HURUF (kata penghubung).',
+        teks_arab: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
+        bedah_kata: [
+          { kata: 'بِ', arti: 'Dengan', rumus: 'Huruf Jar (menyebabkan kata setelahnya dibaca kasrah/jer)' },
+          { kata: 'اسْمِ', arti: 'Nama', rumus: 'Isim Mufrad (dibaca jer karena kemasukan huruf jar بِ)' },
+          { kata: 'اللّٰهِ', arti: 'Allah', rumus: 'Isim Jalalah (Mudhaf Ilaih, dibaca jer dengan kasrah)' },
+          { kata: 'الرَّحْمٰنِ', arti: 'Yang Maha Pengasih', rumus: 'Isim Sifat (Na\'at mengikuti harakat lafadz Allah)' }
+        ],
+        catatan_tatimmah: 'Rumus Cepat: Jika kata diawali AL (ال), berakhiran TANWIN, atau didahului HURUF JAR, pastikan itu ISIM.'
+      },
+      {
+        id: 'm2', kategori: 'jilid_1', urutan: 1,
+        judul: 'Jilid 1 - Bab 1: Huruf Jar & Isim yang Dijerkan',
+        subjudul: 'Kelas Dasar Perubahan Harakat Akhir',
+        ringkasan_materi: 'Huruf Jar membuat isim setelahnya dibaca Jer (tanda aslinya kasrah). Contoh huruf jar: مِنْ، إِلٰى، عَنْ، عَلٰى، فِيْ، بِ، كَ، لِ.',
+        teks_arab: 'الْعِلْمُ فِي الصُّدُوْرِ لَا فِي السُّطُوْرِ',
+        bedah_kata: [
+          { kata: 'الْعِلْمُ', arti: 'Ilmu itu', rumus: 'Isim (diawali ال), kedudukan Mubtada (dibaca Rafa\' / dhammah)' },
+          { kata: 'فِي', arti: 'Di dalam', rumus: 'Huruf Jar' },
+          { kata: 'الصُّدُوْرِ', arti: 'Dada-dada (hati)', rumus: 'Isim Jamak Taksir (dibaca Jer dengan kasrah karena didahului فِي)' }
+        ],
+        catatan_tatimmah: 'Resep Tatimmah Jilid 1: Setiap melihat huruf فِي atau عَلٰى di teks gundul, langsung kasrahkan akhir isim setelahnya.'
+      },
+      {
+        id: 'm3', kategori: 'jilid_2', urutan: 1,
+        judul: 'Jilid 2 - Bab 1: Dhomir (Kata Ganti)',
+        subjudul: 'Kata Ganti Terpisah & Bersambung',
+        ringkasan_materi: 'Dhomir adalah kata ganti orang (هُوَ، هُمَا، هُمْ dst.) dan termasuk Isim Mabni (harakat akhirnya tetap tidak berubah).',
+        teks_arab: 'هُوَ طَالِبٌ مُجْتَهِدٌ',
+        bedah_kata: [
+          { kata: 'هُوَ', arti: 'Dia (laki-laki)', rumus: 'Dhomir Munfashil (Isim Mabni, kedudukan Mubtada)' },
+          { kata: 'طَالِبٌ', arti: 'Seorang santri', rumus: 'Isim Mufrad (Khabar, dibaca Rafa\' dengan dhammah tanwin)' },
+          { kata: 'مُجْتَهِدٌ', arti: 'Yang bersungguh-sungguh', rumus: 'Isim Fa\'il (Sifat bagi طَالِبٌ)' }
+        ],
+        catatan_tatimmah: 'Resep Tatimmah Jilid 2: Hafalkan urutan 14 dhomir agar mudah mengenali pelaku kata kerja.'
+      },
+      {
+        id: 'm4', kategori: 'tatimmah', urutan: 1,
+        judul: 'Tatimmah 1: Resep Membaca Teks Kitab Gundul',
+        subjudul: 'Penerapan Terpadu Jilid 1 & Jilid 2',
+        ringkasan_materi: 'Saat menghadapi kalimat tanpa harakat: (1) Tentukan jenis kata (Isim/Fi\'il/Huruf), (2) Cek huruf jar atau dhomir, (3) Tentukan harakat akhir.',
+        teks_arab: 'مَنْ سَلَكَ طَرِيْقًا يَلْتَمِسُ فِيْهِ عِلْمًا',
+        bedah_kata: [
+          { kata: 'مَنْ', arti: 'Barangsiapa', rumus: 'Isim Syarat (Mabni sukun)' },
+          { kata: 'سَلَكَ', arti: 'Menempuh', rumus: 'Fi\'il Madhi (mabni fathah)' },
+          { kata: 'طَرِيْقًا', arti: 'Suatu jalan', rumus: 'Isim Mufrad (Maf\'ul Bih / objek, dibaca Nashab dengan fathah tanwin)' }
+        ],
+        catatan_tatimmah: 'Kunci Utama Tatimmah: Tentukan jenis katanya dulu sebelum menerjemahkan!'
+      },
+      {
+        id: 'm_q2', kategori: 'rumus_qoidah', urutan: 2,
+        judul: 'Rumus 2: Ciri-ciri Isim & Fi'il',
+        subjudul: 'Cara praktis membedakan kata benda dan kata kerja',
+        ringkasan_materi: 'Isim dikenali lewat khafad/jer, tanwin, nida' (panggilan), alif-lam, atau isnad. Fi'il dikenali lewat qad, sin/saufa, dan ta' ta'nits sakinah.',
+        teks_arab: 'قَدْ أَفْلَحَ الْمُؤْمِنُوْنَ',
+        bedah_kata: [
+          { kata: 'قَدْ', arti: 'Sungguh', rumus: 'Huruf Tahqiq (biasanya masuk pada fi'il madhi/mudhari)' },
+          { kata: 'أَفْلَحَ', arti: 'Telah beruntung', rumus: 'Fi'il Madhi (kata kerja lampau, mabni fathah)' },
+          { kata: 'الْمُؤْمِنُوْنَ', arti: 'Orang-orang beriman', rumus: 'Isim Jamak Mudzakkar Salim (berakhiran وْنَ, dibaca rafa')' }
+        ],
+        catatan_tatimmah: 'Rumus Cepat: Kalau bisa dimasuki قَدْ atau سَوْفَ, langsung tandai sebagai FI'IL.'
+      },
+      {
+        id: 'm_q3', kategori: 'rumus_qoidah', urutan: 3,
+        judul: 'Rumus 3: Mu'rab & Mabni',
+        subjudul: 'Harakat akhir berubah vs tetap',
+        ringkasan_materi: 'Mu'rab adalah kata yang akhir harakatnya bisa berubah sesuai amil (Rafa', Nashab, Jer). Mabni adalah kata yang akhir harakatnya tetap tidak berubah.',
+        teks_arab: 'هٰذَا كِتَابٌ مُبَارَكٌ',
+        bedah_kata: [
+          { kata: 'هٰذَا', arti: 'Ini', rumus: 'Isim Isyarah (Mabni sukun, kedudukan mubtada)' },
+          { kata: 'كِتَابٌ', arti: 'Kitab', rumus: 'Isim Mufrad (Mu'rab, dibaca rafa' dhammah tanwin)' },
+          { kata: 'مُبَارَكٌ', arti: 'Yang diberkahi', rumus: 'Isim Maf'ul (Na'at/sifat mengikuti kitab)' }
+        ],
+        catatan_tatimmah: 'Rumus Cepat: Dhomir, Isim Isyarah, dan Isim Maushul umumnya MABNI.'
+      },
+      {
+        id: 'm_j1_2', kategori: 'jilid_1', urutan: 5,
+        judul: 'Jilid 1 - Bab 2: Mubtada & Khabar',
+        subjudul: 'Susunan pokok kalimat nominal (Jumlah Ismiyyah)',
+        ringkasan_materi: 'Mubtada adalah isim di awal kalimat yang umumnya dibaca Rafa', sedangkan Khabar adalah penyempurna maknanya yang juga dibaca Rafa'.',
+        teks_arab: 'اَللّٰهُ غَفُوْرٌ رَحِيْمٌ',
+        bedah_kata: [
+          { kata: 'اَللّٰهُ', arti: 'Allah', rumus: 'Mubtada (dibaca rafa' dengan dhammah)' },
+          { kata: 'غَفُوْرٌ', arti: 'Maha Pengampun', rumus: 'Khabar (dibaca rafa' dengan dhammah tanwin)' },
+          { kata: 'رَحِيْمٌ', arti: 'Maha Penyayang', rumus: 'Khabar kedua / sifat (dibaca rafa')' }
+        ],
+        catatan_tatimmah: 'Resep Jilid 1: Kalimat dimulai isim murni tanpa amil nawasikh? Cari pasangan Mubtada + Khabar!'
+      },
+      {
+        id: 'm_j1_3', kategori: 'jilid_1', urutan: 6,
+        judul: 'Jilid 1 - Bab 3: Tanda-tanda I'rab Rafa' & Nashab',
+        subjudul: 'Mengenali tanda asli dan tanda pengganti',
+        ringkasan_materi: 'Tanda asli Rafa' adalah Dhammah (ُ), sedangkan tanda asli Nashab adalah Fathah (َ). Pada isim tertentu seperti Jamak Mudzakkar Salim, rafa' pakai وْ dan nashab/jer pakai يْ.',
+        teks_arab: 'نَصَرَ اللّٰهُ الْمُسْلِمِيْنَ',
+        bedah_kata: [
+          { kata: 'نَصَرَ', arti: 'Telah menolong', rumus: 'Fi'il Madhi (mabni fathah)' },
+          { kata: 'اللّٰهُ', arti: 'Allah', rumus: 'Fa'il / pelaku (dibaca rafa' dhammah)' },
+          { kata: 'الْمُسْلِمِيْنَ', arti: 'Kaum muslimin', rumus: 'Maf'ul Bih / objek (Jamak Mudzakkar Salim, nashab dengan يْ)' }
+        ],
+        catatan_tatimmah: 'Resep Jilid 1: Jangan terkecoh akhiran ـِيْنَ; cek konteksnya apakah nashab atau jer.'
+      },
+      {
+        id: 'm_j2_2', kategori: 'jilid_2', urutan: 8,
+        judul: 'Jilid 2 - Bab 2: Isim Isyarah (Kata Tunjuk)',
+        subjudul: 'Menunjuk jarak dekat dan jarak jauh',
+        ringkasan_materi: 'Isim Isyarah dipakai untuk menunjuk sesuatu, seperti هٰذَا، هٰذِهِ، ذٰلِكَ، تِلْكَ. Isim ber-AL setelah isim isyarah sering menjadi Badal atau 'Athaf Bayan.',
+        teks_arab: 'ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيْهِ',
+        bedah_kata: [
+          { kata: 'ذٰلِكَ', arti: 'Kitab itu / yang itu', rumus: 'Isim Isyarah untuk jarak jauh (Mabni, mubtada)' },
+          { kata: 'الْكِتَابُ', arti: 'Kitab', rumus: 'Isim Mufrad ber-AL (Badal / 'Athaf Bayan, dibaca rafa')' },
+          { kata: 'فِيْهِ', arti: 'Di dalamnya', rumus: 'Huruf Jar فِي + Dhomir Muttashil هُ (majrur)' }
+        ],
+        catatan_tatimmah: 'Resep Jilid 2: Perhatikan muzakkar/muannats-nya (هٰذَا / تِلْكَ untuk muannats).'
+      },
+      {
+        id: 'm_j2_3', kategori: 'jilid_2', urutan: 9,
+        judul: 'Jilid 2 - Bab 3: Isim Maushul (Kata Sambung)',
+        subjudul: 'Penghubung kalimat dengan Shilah Maushul',
+        ringkasan_materi: 'Isim Maushul seperti اَلَّذِيْ، اَلَّتِيْ، الَّذِيْنَ، مَنْ، مَا membutuhkan kalimat penyambung (Shilah Maushul) dan dhomir pengembali ('Aid).',
+        teks_arab: 'اَلْحَمْدُ لِلّٰهِ الَّذِيْ هَدَانَا',
+        bedah_kata: [
+          { kata: 'الَّذِيْ', arti: 'Yang', rumus: 'Isim Maushul Mufrad Mudzakkar (Na'at/sifat bagi lafadz Allah)' },
+          { kata: 'هَدَى', arti: 'Telah memberi petunjuk', rumus: 'Fi'il Madhi Mu'tal Akhir (bagian Shilah Maushul)' },
+          { kata: 'نَا', arti: 'Kami', rumus: 'Dhomir Muttashil (Maf'ul Bih, mabni sukun)' }
+        ],
+        catatan_tatimmah: 'Resep Jilid 2: Setelah اَلَّذِيْ atau اَلَّتِيْ, pasti ada kalimat penjelas yang menyambung maknanya.'
+      },
+      {
+        id: 'm_t_2', kategori: 'tatimmah', urutan: 11,
+        judul: 'Tatimmah 2: Membedakan Fi'il Madhi, Mudhari' & Amr',
+        subjudul: 'Trik cepat membaca kata kerja di kitab kuning',
+        ringkasan_materi: 'Fi'il Madhi menunjukkan waktu lampau, Fi'il Mudhari' menunjukkan sedang/akan terjadi (sering diawali huruf mudhara'ah أ، ن، ي، ت), dan Fi'il Amr menunjukkan perintah.',
+        teks_arab: 'اُطْلُبِ الْعِلْمَ مِنَ الْمَهْدِ إِلَى اللَّحْدِ',
+        bedah_kata: [
+          { kata: 'اُطْلُبْ', arti: 'Tuntutlah', rumus: 'Fi'il Amr (kata kerja perintah, mabni sukun)' },
+          { kata: 'الْعِلْمَ', arti: 'Ilmu', rumus: 'Isim Mufrad (Maf'ul Bih, dibaca nashab fathah)' },
+          { kata: 'مِنَ', arti: 'Dari', rumus: 'Huruf Jar (menyebabkan الْمَهْدِ dibaca jer/kasrah)' }
+        ],
+        catatan_tatimmah: 'Kunci Tatimmah: Kata perintah (Amr) umumnya berharakat sukun di akhirnya jika shahih akhir.'
+      },
+      {
+        id: 'm_t_3', kategori: 'tatimmah', urutan: 12,
+        judul: 'Tatimmah 3: Susunan Idhafah (Mudhaf & Mudhaf Ilaih)',
+        subjudul: 'Menggabungkan dua isim menjadi satu makna kepemilikan/sandaran',
+        ringkasan_materi: 'Pada susunan Idhafah, kata pertama (Mudhaf) tidak boleh memakai AL dan tidak boleh bertanwin, sedangkan kata kedua (Mudhaf Ilaih) selalu dibaca Jer.',
+        teks_arab: 'كِتَابُ اللّٰهِ نُوْرٌ مُبِيْنٌ',
+        bedah_kata: [
+          { kata: 'كِتَابُ', arti: 'Kitab', rumus: 'Mudhaf (tanpa AL & tanwin, mubtada rafa' dhammah)' },
+          { kata: 'اللّٰهِ', arti: 'Allah', rumus: 'Mudhaf Ilaih (dibaca jer kasrah)' },
+          { kata: 'نُوْرٌ', arti: 'Cahaya', rumus: 'Khabar (dibaca rafa' dhammah tanwin)' }
+        ],
+        catatan_tatimmah: 'Kunci Tatimmah: Lihat isim gundul tanpa AL dan tanpa tanwin lalu diikuti isim majrur? Besar kemungkinan itu Idhafah!'
+      }
+    ];
+
+    const FALLBACK_QUIZZES = [
+      { id: 'q1', kategori: 'rumus_qoidah', pertanyaan: 'Ada berapakah pembagian Kalimah (kata) dalam kaidah Amtsilati?', teks_arab: '', opsi_a: '2 (Isim dan Fi\'il)', opsi_b: '3 (Isim, Fi\'il, dan Huruf)', opsi_c: '4 macam', opsi_d: '5 macam', jawaban_benar: 'B', pembahasan: 'Kalimah dalam bahasa Arab terbagi menjadi 3: Isim, Fi\'il, dan Huruf.' },
+      { id: 'q2', kategori: 'jilid_1', pertanyaan: 'Mengapa lafadz الصُّدُوْرِ dibaca kasrah di huruf akhirnya?', teks_arab: 'الْعِلْمُ فِي الصُّدُوْرِ', opsi_a: 'Karena menjadi subjek', opsi_b: 'Karena didahului Huruf Jar فِي', opsi_c: 'Karena kata kerja lampau', opsi_d: 'Karena diawali Alif Lam', jawaban_benar: 'B', pembahasan: 'Huruf Jar فِي menyebabkan isim setelahnya dibaca Jer (kasrah).' },
+      { id: 'q3', kategori: 'jilid_2', pertanyaan: 'Termasuk jenis kata apakah lafadz هُوَ ?', teks_arab: 'هُوَ طَالِبٌ', opsi_a: 'Fi\'il Madhi', opsi_b: 'Huruf Jar', opsi_c: 'Dhomir (Isim Mabni)', opsi_d: 'Huruf Athaf', jawaban_benar: 'C', pembahasan: 'هُوَ adalah Dhomir Munfashil (kata ganti terpisah) yang termasuk Isim Mabni.' },
+      { id: 'q4', kategori: 'tatimmah', pertanyaan: 'Langkah pertama dalam resep Tatimmah saat membaca teks gundul adalah...', teks_arab: '', opsi_a: 'Menebak artinya', opsi_b: 'Menentukan jenis kata (Isim, Fi\'il, atau Huruf)', opsi_c: 'Membaca dari akhir kalimat', opsi_d: 'Menghafal kamus', jawaban_benar: 'B', pembahasan: 'Menentukan jenis kata adalah kunci menentukan harakat akhir.' }
+    ];
+
+    const NAV_BUBBLE_ICONS = {
+      home: '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>',
+      learn: '<svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
+      quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+      ustadz: '<svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>',
+      profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6.8 18.2a6 6 0 0 1 10.4 0"/></svg>'
+    };
+
+    let currentUser = null;
+    let modulesData = [];
+    let quizzesData = [];
+    let completedIds = [];
+    let chatsData = [];
+    let activeModule = null;
+    let activeCategoryFilter = 'all';
+    let currentTab = 'home';
+    let tabHistory = ['home'];
+    let isHandlingPopState = false;
+    let notchCurrentCx = null;
+    let notchAnimFrame = null;
+
+    function buildNotchPath(w, h, cx) {
+      const r = 20;
+      const notchHalf = 42;
+      const depth = 25;
+      const c1 = Math.max(r + 6, cx - notchHalf);
+      const c2 = Math.min(w - r - 6, cx + notchHalf);
+      const mid = (c1 + c2) / 2;
+
+      return [
+        `M ${r} 0`,
+        `L ${c1 - 14} 0`,
+        `C ${c1 - 2} 0, ${c1 + 4} ${depth}, ${mid} ${depth}`,
+        `C ${c2 - 4} ${depth}, ${c2 + 2} 0, ${c2 + 14} 0`,
+        `L ${w - r} 0`,
+        `Q ${w} 0 ${w} ${r}`,
+        `L ${w} ${h - r}`,
+        `Q ${w} ${h} ${w - r} ${h}`,
+        `L ${r} ${h}`,
+        `Q 0 ${h} 0 ${h - r}`,
+        `L 0 ${r}`,
+        `Q 0 0 ${r} 0`,
+        `Z`
+      ].join(' ');
+    }
+
+    function renderNotchShape(cx) {
+      const shell = document.getElementById('bottom-nav-shell');
+      const svg = document.getElementById('nav-notch-svg');
+      if (!shell || !svg) return;
+      const w = shell.offsetWidth || 456;
+      const h = shell.offsetHeight || 76;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const d = buildNotchPath(w, h, cx);
+      const isNight = document.body.classList.contains('night-mode');
+      const barFill = isNight ? '#132c25' : '#ffffff';
+      const barStroke = isNight ? 'rgba(245,158,11,0.22)' : 'rgba(6,78,59,0.08)';
+      svg.innerHTML = `<path d="${d}" fill="${barFill}" stroke="${barStroke}" stroke-width="1"/>`;
+    }
+
+    function updateBottomNavNotch(instant = false) {
+      const shell = document.getElementById('bottom-nav-shell');
+      const activeBtn = document.getElementById('nav-' + currentTab);
+      const bubble = document.getElementById('nav-floating-bubble');
+      if (!shell || !activeBtn || !bubble) return;
+
+      const shellRect = shell.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      if (!shellRect.width || !btnRect.width) return;
+
+      const targetCx = (btnRect.left - shellRect.left) + (btnRect.width / 2);
+      bubble.style.left = targetCx + 'px';
+      bubble.innerHTML = NAV_BUBBLE_ICONS[currentTab] || NAV_BUBBLE_ICONS.home;
+
+      if (instant || notchCurrentCx === null) {
+        notchCurrentCx = targetCx;
+        renderNotchShape(targetCx);
+        return;
+      }
+
+      if (notchAnimFrame) cancelAnimationFrame(notchAnimFrame);
+      notchCurrentCx = targetCx;
+      notchAnimFrame = requestAnimationFrame(() => renderNotchShape(targetCx));
+    }
+
+    const APP_VERSION = 'Ver. 1.7';
+
+    function toggleAppInfoPopup(show) {
+      const backdrop = document.getElementById('app-info-backdrop');
+      const verEl = document.getElementById('ui-app-version');
+      if (verEl) verEl.textContent = APP_VERSION;
+      if (!backdrop) return;
+      backdrop.classList.toggle('hidden', !show);
+    }
+
+    function applyNightDayUI(isNight) {
+      document.body.classList.toggle('night-mode', isNight);
+      const btn = document.getElementById('btn-theme-toggle');
+      if (btn) btn.textContent = isNight ? '☀️' : '🌙';
+      updateBottomNavNotch(true);
+    }
+
+    function toggleNightDayMode() {
+      const nextNight = !document.body.classList.contains('night-mode');
+      localStorage.setItem('amtsilati_night_mode', nextNight ? '1' : '0');
+      applyNightDayUI(nextNight);
+    }
+
+    window.addEventListener('resize', () => updateBottomNavNotch(true));
+
+    function smoothScrollTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const shell = document.getElementById('app-shell');
+      if (shell) shell.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function pushAppHistoryState(tab) {
+      if (isHandlingPopState) return;
+      try {
+        history.pushState({ amtsilatiApp: true, tab }, '', '#tab-' + tab);
+      } catch (_) {}
+    }
+
+    function goBack() {
+      closeHomeMenuPopup();
+      document.getElementById('ask-popup').classList.add('hidden');
+
+      if (!currentUser) {
+        const regVisible = !document.getElementById('box-register').classList.contains('hidden');
+        if (regVisible) toggleAuthMode('login');
+        return;
+      }
+
+      if (tabHistory.length > 1) {
+        tabHistory.pop();
+        const prevTab = tabHistory[tabHistory.length - 1] || 'home';
+        switchTab(prevTab, { fromBack: true });
+      } else if (currentTab !== 'home') {
+        switchTab('home', { fromBack: true });
+      } else {
+        showToast('🏠 Anda berada di halaman Beranda.');
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      isHandlingPopState = true;
+      try {
+        if (!currentUser) {
+          const regVisible = !document.getElementById('box-register').classList.contains('hidden');
+          if (regVisible) {
+            toggleAuthMode('login');
+            try { history.pushState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+          }
+          return;
+        }
+
+        const fabWrap = document.getElementById('fab-stack-wrap');
+        const askPopup = document.getElementById('ask-popup');
+        if ((fabWrap && fabWrap.classList.contains('open')) || !askPopup.classList.contains('hidden')) {
+          closeHomeMenuPopup();
+          askPopup.classList.add('hidden');
+          try { history.pushState({ amtsilatiApp: true, tab: currentTab }, '', '#tab-' + currentTab); } catch (_) {}
+          return;
+        }
+
+        if (tabHistory.length > 1) {
+          tabHistory.pop();
+          const prevTab = tabHistory[tabHistory.length - 1] || 'home';
+          switchTab(prevTab, { fromBack: true });
+        } else if (currentTab !== 'home') {
+          switchTab('home', { fromBack: true });
+        } else {
+          try { history.pushState({ amtsilatiApp: true, tab: 'home' }, '', '#tab-home'); } catch (_) {}
+          showToast('🏠 Anda berada di halaman Beranda.');
+        }
+      } finally {
+        isHandlingPopState = false;
+      }
+    });
+
+    function toggleAuthMode(mode) {
+      const loginBox = document.getElementById('box-login');
+      const regBox = document.getElementById('box-register');
+      if (mode === 'register') {
+        loginBox.classList.add('hidden');
+        regBox.classList.remove('hidden');
+        regBox.classList.remove('stagger-1');
+        void regBox.offsetWidth;
+        regBox.classList.add('stagger-1');
+        if (!isHandlingPopState) {
+          try { history.pushState({ amtsilatiAuth: true, mode: 'register' }, '', '#register'); } catch (_) {}
+        }
+      } else {
+        regBox.classList.add('hidden');
+        loginBox.classList.remove('hidden');
+        loginBox.classList.remove('stagger-1');
+        void loginBox.offsetWidth;
+        loginBox.classList.add('stagger-1');
+        if (!isHandlingPopState) {
+          try { history.pushState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+        }
+      }
+      smoothScrollTop();
+    }
+
+    function checkPasswordRules(pwd) {
+      return {
+        len: pwd.length >= 8,
+        upper: /[A-Z]/.test(pwd),
+        lower: /[a-z]/.test(pwd),
+        num: /[0-9]/.test(pwd),
+        sym: /[^A-Za-z0-9]/.test(pwd)
+      };
+    }
+
+    function validatePasswordLive(pwd) {
+      const r = checkPasswordRules(pwd);
+      document.getElementById('rule-len').classList.toggle('valid', r.len);
+      document.getElementById('rule-upper').classList.toggle('valid', r.upper);
+      document.getElementById('rule-lower').classList.toggle('valid', r.lower);
+      document.getElementById('rule-num').classList.toggle('valid', r.num);
+      document.getElementById('rule-sym').classList.toggle('valid', r.sym);
+    }
+
+    function getLocalUsers() {
+      const saved = JSON.parse(localStorage.getItem('amtsilati_users') || 'null');
+      if (saved) return saved;
+      const seed = [
+        { nis: 'UST2026', nama_lengkap: 'Ustadz Master Amtsilati', kelas: 'Pengampu', nama_ibu: 'Admin', no_wa: '081234567890', password: 'Amtsilati@1', role: 'ustadz', status: 'approved' }
+      ];
+      localStorage.setItem('amtsilati_users', JSON.stringify(seed));
+      return seed;
+    }
+
+    async function handleRegister() {
+      const nis = document.getElementById('reg-nis').value.trim();
+      const nama = document.getElementById('reg-nama').value.trim();
+      const kelas = document.getElementById('reg-kelas').value.trim();
+      const ibu = document.getElementById('reg-ibu').value.trim();
+      const wa = document.getElementById('reg-wa').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+
+      if (!nis || !nama || !kelas || !ibu || !wa || !pass) {
+        return showToast('⚠️ Semua kolom wajib diisi lengkap!');
+      }
+
+      const rules = checkPasswordRules(pass);
+      if (!rules.len || !rules.upper || !rules.lower || !rules.num || !rules.sym) {
+        return showToast('⚠️ Password wajib gabungan huruf besar, kecil, angka & simbol!');
+      }
+
+      const payload = {
+        nis, nama_lengkap: nama, kelas, nama_ibu: ibu, no_wa: wa, password: pass,
+        role: 'santri', status: 'pending'
+      };
+
+      if (sb) {
+        const { error } = await sb.from('amtsilati_users').insert([payload]);
+        if (error) return showToast('❌ Gagal daftar: ' + error.message);
+      } else {
+        const users = getLocalUsers();
+        if (users.some(u => u.nis.toLowerCase() === nis.toLowerCase())) return showToast('❌ NIS sudah terdaftar!');
+        users.push(payload);
+        localStorage.setItem('amtsilati_users', JSON.stringify(users));
+      }
+
+      playEntryTransition(nama, async () => {
+        toggleAuthMode('login');
+        document.getElementById('login-nis').value = nis;
+        showToast('✅ Registrasi terkirim! Menunggu persetujuan (ACC) Ustadz.');
+      });
+    }
+
+    function playEntryTransition(userName, callback) {
+      const overlay = document.getElementById('entry-transition');
+      const statusText = document.getElementById('entry-status-text');
+      statusText.textContent = `Ahlan wa sahlan, ${userName}...`;
+      overlay.classList.remove('fade-out', 'hidden');
+
+      setTimeout(async () => {
+        statusText.textContent = 'Menyiapkan qoidah, kitab & modul interaktif...';
+        await callback();
+        overlay.classList.add('fade-out');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('fade-out');
+          smoothScrollTop();
+        }, 440);
+      }, 650);
+    }
+
+    async function handleLogin() {
+      const nis = document.getElementById('login-nis').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+
+      if (!nis || !pass) return showToast('⚠️ Masukkan NIS dan Password!');
+
+      let user = null;
+      if (sb) {
+        const { data, error } = await sb
+          .from('amtsilati_users')
+          .select('*')
+          .ilike('nis', nis)
+          .maybeSingle();
+
+        if (error) {
+          return showToast('❌ Error database: ' + error.message);
+        }
+        if (!data || data.password !== pass) {
+          return showToast('❌ NIS atau Password salah!');
+        }
+        user = data;
+      } else {
+        const users = getLocalUsers();
+        user = users.find(u => u.nis.toLowerCase() === nis.toLowerCase() && u.password === pass);
+        if (!user) return showToast('❌ NIS atau Password salah!');
+      }
+
+      if (user.status === 'pending') {
+        return showToast('⏳ Akun Anda menunggu persetujuan (ACC) dari Ustadz.');
+      }
+      if (user.status === 'rejected') {
+        return showToast('❌ Pendaftaran akun Anda ditolak oleh Ustadz.');
+      }
+
+      currentUser = user;
+      localStorage.setItem('amtsilati_session', JSON.stringify(user));
+
+      playEntryTransition(user.nama_lengkap, async () => {
+        await initApp();
+      });
+    }
+
+    function logout() {
+      const authView = document.getElementById('view-auth');
+      const appView = document.getElementById('view-app');
+      closeHomeMenuPopup();
+      document.getElementById('ask-popup').classList.add('hidden');
+      appView.classList.add('screen-exit');
+
+      setTimeout(() => {
+        localStorage.removeItem('amtsilati_session');
+        currentUser = null;
+        tabHistory = ['home'];
+        currentTab = 'home';
+        notchCurrentCx = null;
+        appView.classList.add('hidden');
+        appView.classList.remove('screen-exit');
+        authView.classList.remove('hidden');
+        try { history.pushState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+        smoothScrollTop();
+      }, 300);
+    }
+
+    async function initApp() {
+      document.getElementById('view-auth').classList.add('hidden');
+      document.getElementById('view-app').classList.remove('hidden');
+
+      const isUstadz = currentUser.role === 'ustadz';
+      document.getElementById('ui-role-badge').textContent = isUstadz ? '🛡️ USTADZ PENGAMPU' : '🎓 THOLIB AMTSILATI';
+      document.getElementById('ui-user-name').textContent = currentUser.nama_lengkap;
+      document.getElementById('ui-user-meta').textContent = `NIS: ${currentUser.nis} • Kelas: ${currentUser.kelas}`;
+
+      document.getElementById('nav-ustadz').classList.toggle('hidden', !isUstadz);
+      document.getElementById('ustadz-quick-banner').classList.toggle('hidden', !isUstadz);
+
+      document.getElementById('profile-details').innerHTML = `
+        <div><strong>NIS:</strong> ${currentUser.nis}</div>
+        <div><strong>Nama Lengkap:</strong> ${currentUser.nama_lengkap}</div>
+        <div><strong>Peran:</strong> ${currentUser.role.toUpperCase()}</div>
+        <div><strong>Kelas:</strong> ${currentUser.kelas}</div>
+        <div><strong>Nama Ibu:</strong> ${currentUser.nama_ibu}</div>
+        <div><strong>No. WhatsApp:</strong> ${currentUser.no_wa}</div>
+      `;
+
+      tabHistory = ['home'];
+      currentTab = 'home';
+      notchCurrentCx = null;
+      try { history.replaceState({ amtsilatiApp: true, tab: 'home' }, '', '#tab-home'); } catch (_) {}
+
+      await loadContentData();
+      await loadChatsData();
+      if (isUstadz) await loadUstadzDashboard();
+      switchTab('home', { fromBack: true, instantNotch: true });
+    }
+
+    function updateFloatingControlsVisibility() {
+      const isSantri = currentUser && currentUser.role !== 'ustadz';
+      const isInOtherFeature = currentTab !== 'home';
+
+      const fabWrap = document.getElementById('fab-stack-wrap');
+      const askBubble = document.getElementById('btn-ask-bubble');
+
+      if (fabWrap) fabWrap.classList.toggle('hidden', !isInOtherFeature);
+      if (askBubble) askBubble.classList.toggle('hidden', !isSantri || isInOtherFeature);
+
+      if (!isInOtherFeature) {
+        closeHomeMenuPopup();
+      } else {
+        document.getElementById('ask-popup').classList.add('hidden');
+      }
+    }
+
+    function toggleHomeMenuPopup() {
+      const wrap = document.getElementById('fab-stack-wrap');
+      const backdrop = document.getElementById('fab-backdrop');
+      if (!wrap) return;
+      const willOpen = !wrap.classList.contains('open');
+      wrap.classList.toggle('open', willOpen);
+      if (backdrop) backdrop.classList.toggle('hidden', !willOpen);
+    }
+
+    function closeHomeMenuPopup() {
+      const wrap = document.getElementById('fab-stack-wrap');
+      const backdrop = document.getElementById('fab-backdrop');
+      if (wrap) wrap.classList.remove('open');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function selectHomeMenuAction(cat) {
+      closeHomeMenuPopup();
+      switchTab('home');
+      openCategory(cat);
+    }
+
+    async function loadContentData() {
+      if (sb) {
+        const { data: mods } = await sb.from('amtsilati_modules').select('*').order('urutan', { ascending: true });
+        const { data: qzs } = await sb.from('amtsilati_quizzes').select('*');
+        const { data: prog } = await sb.from('amtsilati_progress').select('module_id').eq('nis', currentUser.nis);
+        modulesData = (mods && mods.length) ? mods : FALLBACK_MODULES;
+        quizzesData = (qzs && qzs.length) ? qzs : FALLBACK_QUIZZES;
+        completedIds = (prog || []).map(p => p.module_id);
+      } else {
+        const customMods = JSON.parse(localStorage.getItem('amtsilati_custom_mods') || '[]');
+        modulesData = [...FALLBACK_MODULES, ...customMods];
+        quizzesData = FALLBACK_QUIZZES;
+        completedIds = JSON.parse(localStorage.getItem('amtsilati_prog_' + currentUser.nis) || '[]');
+      }
+
+      updateProgressUI();
+      renderModuleList();
+      renderQuiz();
+    }
+
+    function updateProgressUI() {
+      const total = modulesData.length || 1;
+      const done = completedIds.length;
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      document.getElementById('ui-progress-pct').textContent = pct + '%';
+      document.getElementById('ui-progress-bar').style.width = pct + '%';
+      document.getElementById('ui-progress-text').textContent =
+        `${done} dari ${total} bab selesai dikuasai. Terus istiqamah!`;
+    }
+
+    function openCategory(cat) {
+      activeCategoryFilter = cat;
+      const labels = {
+        all: 'Semua Materi Pilihan',
+        rumus_qoidah: '🧭 Materi Rumus Qoidah',
+        jilid_1: '📘 Materi Kitab Jilid 1',
+        jilid_2: '📙 Materi Kitab Jilid 2',
+        tatimmah: '🧪 Resep Tatimmah'
+      };
+      document.getElementById('active-cat-title').textContent = labels[cat] || 'Materi';
+      renderModuleList();
+    }
+
+    function renderModuleList() {
+      const listEl = document.getElementById('module-list');
+      const filtered = activeCategoryFilter === 'all'
+        ? modulesData
+        : modulesData.filter(m => m.kategori === activeCategoryFilter);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card-box" style="text-align:center; color:var(--muted); font-size:13px;">Belum ada materi pada kategori ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(m => {
+        const isDone = completedIds.includes(m.id);
+        return `
+          <div class="card-box btn-press" onclick="openModuleDetail('${m.id}')" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <span class="badge-status ${isDone ? 'badge-approved' : 'badge-pending'}">${m.kategori.replace('_', ' ').toUpperCase()}</span>
+              <h4 class="arab-display" style="font-size:17px; font-weight:700; margin-top:6px; color:var(--emerald-deep);">${m.judul}</h4>
+              <p style="font-size:12px; color:var(--muted); margin-top:2px;">${m.subjudul || ''}</p>
+            </div>
+            <div style="font-size:20px;">${isDone ? '✅' : '➡️'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModuleDetail(id) {
+      const mod = modulesData.find(m => m.id === id);
+      if (!mod) return;
+      activeModule = mod;
+
+      document.getElementById('learn-cat-badge').textContent = mod.kategori.replace('_', ' ').toUpperCase();
+      document.getElementById('learn-title').textContent = mod.judul;
+      document.getElementById('learn-sub').textContent = mod.subjudul || '';
+      document.getElementById('learn-summary').textContent = mod.ringkasan_materi;
+      document.getElementById('learn-tatimmah').innerHTML = `<strong>🧪 Resep Tatimmah:</strong> ${mod.catatan_tatimmah || 'Terapkan rumus qoidah sesuai posisi kata.'}`;
+
+      const words = Array.isArray(mod.bedah_kata) && mod.bedah_kata.length
+        ? mod.bedah_kata
+        : (mod.teks_arab || '').split(' ').filter(Boolean).map(w => ({ kata: w, arti: 'Lafadz Arab', rumus: 'Analisis jenis kata (Isim / Fi\'il / Huruf)' }));
+
+      const wordsEl = document.getElementById('learn-arab-words');
+      const detailEl = document.getElementById('learn-bedah-detail');
+      detailEl.classList.add('hidden');
+
+      wordsEl.innerHTML = words.map((w, idx) => `
+        <span class="word-chip" onclick="inspectWord(${idx})">${w.kata}</span>
+      `).join('');
+
+      window._currentBedahWords = words;
+      switchTab('learn');
+    }
+
+    function inspectWord(idx) {
+      const item = window._currentBedahWords[idx];
+      if (!item) return;
+      document.querySelectorAll('.word-chip').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const detailEl = document.getElementById('learn-bedah-detail');
+      detailEl.classList.remove('hidden');
+      detailEl.innerHTML = `
+        <div style="font-size:11px; color:#fbbf24; font-weight:700;">BEDAH LAFADZ AMTSILATI</div>
+        <div style="font-size:15px; font-weight:800; margin:4px 0;">Arti: "${item.arti}"</div>
+        <div style="font-size:12.5px; color:#ecfdf5;">📌 <strong>Rumus Qoidah:</strong> ${item.rumus}</div>
+      `;
+    }
+
+    async function markModuleComplete() {
+      if (!activeModule) return;
+      if (!completedIds.includes(activeModule.id)) {
+        completedIds.push(activeModule.id);
+        if (sb) {
+          await sb.from('amtsilati_progress').upsert([{ nis: currentUser.nis, module_id: activeModule.id, selesai: true }]);
+        } else {
+          localStorage.setItem('amtsilati_prog_' + currentUser.nis, JSON.stringify(completedIds));
+        }
+        updateProgressUI();
+        renderModuleList();
+      }
+      showToast('🎉 Alhamdulillah! Materi ditandai paham.');
+      switchTab('quiz');
+    }
+
+    function renderQuiz() {
+      const filter = document.getElementById('quiz-filter').value;
+      const list = filter === 'all' ? quizzesData : quizzesData.filter(q => q.kategori === filter);
+      const container = document.getElementById('quiz-container');
+
+      if (!list.length) {
+        container.innerHTML = `<p style="font-size:13px; color:var(--muted);">Belum ada soal untuk kategori ini.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((q, idx) => `
+        <div style="padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid var(--border);">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald-mid); margin-bottom:4px;">Soal #${idx + 1} (${q.kategori.replace('_', ' ').toUpperCase()})</div>
+          <p style="font-size:13.5px; font-weight:700; margin-bottom:8px;">${q.pertanyaan}</p>
+          ${q.teks_arab ? `<div class="arabic" style="font-size:24px; text-align:center; background:#f8fafc; padding:10px; border-radius:12px; margin-bottom:10px;">${q.teks_arab}</div>` : ''}
+          ${['A', 'B', 'C', 'D'].map(opt => `
+            <button class="quiz-opt btn-press" onclick="answerQuiz(this, '${q.id}', '${opt}', '${q.jawaban_benar}')">
+              ${opt}. ${q['opsi_' + opt.toLowerCase()]}
+            </button>
+          `).join('')}
+          <div id="explain-${q.id}" class="tatimmah-box hidden">💡 <strong>Pembahasan:</strong> ${q.pembahasan || ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(btn, qId, chosen, correct) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        showToast('✅ Jawaban Tepat! Mumtaz!');
+      } else {
+        btn.classList.add('wrong');
+        showToast('❌ Kurang tepat, cek pembahasannya ya.');
+      }
+      document.getElementById('explain-' + qId).classList.remove('hidden');
+    }
+
+    // ==================== FITUR SU'ALUN LIL-USTADZ ====================
+    function toggleAskPopup() {
+      const popup = document.getElementById('ask-popup');
+      popup.classList.toggle('hidden');
+      if (!popup.classList.contains('hidden')) {
+        renderSantriChat();
+      }
+    }
+
+    async function loadChatsData() {
+      if (sb) {
+        const { data } = await sb.from('amtsilati_chats').select('*').order('created_at', { ascending: true });
+        chatsData = data || [];
+      } else {
+        chatsData = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]');
+      }
+      renderSantriChat();
+      if (currentUser && currentUser.role === 'ustadz') {
+        renderUstadzChats();
+      }
+    }
+
+    function renderSantriChat() {
+      if (!currentUser) return;
+      const box = document.getElementById('santri-chat-messages');
+      const myChats = chatsData.filter(c => c.santri_nis === currentUser.nis);
+      if (!myChats.length) {
+        box.innerHTML = `<div style="text-align:center; font-size:12px; color:var(--muted); padding:20px 8px;">Belum ada pertanyaan. Silakan tanya rumus atau kitab kepada Ustadz.</div>`;
+        return;
+      }
+      box.innerHTML = myChats.map(c => `
+        <div class="msg-item ${c.pengirim_role === 'ustadz' ? 'msg-ustadz' : 'msg-santri'}">
+          <div style="font-size:10px; opacity:0.75; font-weight:700; margin-bottom:2px;">${c.pengirim_role === 'ustadz' ? 'Ustadz' : 'Anda'}</div>
+          <div>${c.pesan}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendSantriQuestion() {
+      const input = document.getElementById('santri-chat-input');
+      const pesan = input.value.trim();
+      if (!pesan || !currentUser) return;
+
+      const row = {
+        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        santri_nis: currentUser.nis,
+        santri_nama: currentUser.nama_lengkap,
+        pengirim_role: 'santri',
+        pesan
+      };
+
+      if (sb) {
+        const { data, error } = await sb.from('amtsilati_chats').insert([{
+          santri_nis: row.santri_nis,
+          santri_nama: row.santri_nama,
+          pengirim_role: 'santri',
+          pesan: row.pesan
+        }]).select();
+        if (error) return showToast('❌ Gagal mengirim pesan: ' + error.message);
+        if (data && data[0]) row.id = data[0].id;
+      } else {
+        const list = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]');
+        list.push(row);
+        localStorage.setItem('amtsilati_chats', JSON.stringify(list));
+      }
+
+      input.value = '';
+      await loadChatsData();
+      showToast('📩 Pertanyaan terkirim ke Ustadz.');
+    }
+
+    function renderUstadzChats() {
+      const box = document.getElementById('ustadz-chat-list');
+      if (!box) return;
+      if (!chatsData.length) {
+        box.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Belum ada chat dari santri.</p>`;
+        return;
+      }
+      box.innerHTML = chatsData.map(c => `
+        <div style="border:1px solid var(--border); border-radius:14px; padding:11px; margin-bottom:9px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:11.5px; font-weight:800; color:var(--emerald-deep);">
+              ${c.pengirim_role === 'ustadz' ? '🛡️ Ustadz → ' + c.santri_nama : '🎓 ' + c.santri_nama + ' (' + c.santri_nis + ')'}
+            </span>
+            <button class="btn-press" onclick="deleteChatByUstadz('${c.id}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 9px; border-radius:8px; font-size:11px; font-weight:700;">Hapus</button>
+          </div>
+          <p style="font-size:13px; margin:6px 0 8px; color:var(--text);">${c.pesan}</p>
+          ${c.pengirim_role === 'santri' ? `
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="reply-input-${c.id}" class="form-input" style="padding:7px 10px; font-size:12px;" placeholder="Balas pertanyaan santri..." />
+              <button class="btn-press" onclick="replyChatByUstadz('${c.id}', '${c.santri_nis}', '${c.santri_nama.replace(/'/g, "\\'")}')" style="background:var(--emerald-deep); color:#fef3c7; border:none; padding:0 11px; border-radius:10px; font-size:11.5px; font-weight:700;">Balas</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function replyChatByUstadz(refId, santriNis, santriNama) {
+      const inp = document.getElementById('reply-input-' + refId);
+      const balasan = inp ? inp.value.trim() : '';
+      if (!balasan) return showToast('⚠️ Tulis balasan terlebih dahulu.');
+
+      const row = {
+        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        santri_nis: santriNis,
+        santri_nama: santriNama,
+        pengirim_role: 'ustadz',
+        pesan: balasan
+      };
+
+      if (sb) {
+        const { error } = await sb.from('amtsilati_chats').insert([{
+          santri_nis: row.santri_nis,
+          santri_nama: row.santri_nama,
+          pengirim_role: 'ustadz',
+          pesan: row.pesan
+        }]);
+        if (error) return showToast('❌ Gagal membalas: ' + error.message);
+      } else {
+        const list = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]');
+        list.push(row);
+        localStorage.setItem('amtsilati_chats', JSON.stringify(list));
+      }
+
+      showToast('✅ Balasan terkirim ke santri.');
+      await loadChatsData();
+    }
+
+    async function deleteChatByUstadz(chatId) {
+      if (!currentUser || currentUser.role !== 'ustadz') return;
+      if (sb) {
+        const { error } = await sb.from('amtsilati_chats').delete().eq('id', chatId);
+        if (error) return showToast('❌ Gagal menghapus pesan: ' + error.message);
+      } else {
+        const list = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]').filter(item => String(item.id) !== String(chatId));
+        localStorage.setItem('amtsilati_chats', JSON.stringify(list));
+      }
+      showToast('🗑️ Pesan dihapus oleh Ustadz.');
+      await loadChatsData();
+    }
+
+    // ==================== FUNGSI SESI USTADZ ====================
+    async function loadUstadzDashboard() {
+      let users = [];
+      if (sb) {
+        const { data } = await sb.from('amtsilati_users').select('*').eq('role', 'santri').order('created_at', { ascending: false });
+        users = data || [];
+      } else {
+        users = getLocalUsers().filter(u => u.role === 'santri');
+      }
+
+      const pending = users.filter(u => u.status === 'pending');
+      document.getElementById('pending-count-text').textContent = pending.length
+        ? `Ada ${pending.length} santri baru menunggu ACC Anda.`
+        : 'Semua pendaftaran santri sudah diproses.';
+
+      const listEl = document.getElementById('ustadz-santri-list');
+      if (!users.length) {
+        listEl.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Belum ada santri yang mendaftar.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = users.map(s => `
+        <div style="border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${s.nama_lengkap}</strong>
+            <span class="badge-status ${s.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${s.status.toUpperCase()}</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0;">
+            NIS: <b>${s.nis}</b> • Kelas: <b>${s.kelas}</b><br/>
+            Ibu: ${s.nama_ibu} • WA: ${s.no_wa}
+          </div>
+          ${s.status === 'pending' ? `
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn-press" onclick="approveSantri('${s.nis}', 'approved')" style="flex:1; background:#059669; color:#fff; border:none; padding:8px; border-radius:10px; font-weight:700; font-size:12px;">✅ ACC Santri</button>
+              <button class="btn-press" onclick="approveSantri('${s.nis}', 'rejected')" style="background:#fee2e2; color:#b91c1c; border:none; padding:8px 12px; border-radius:10px; font-weight:700; font-size:12px;">Tolak</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function approveSantri(nis, newStatus) {
+      if (sb) {
+        await sb.from('amtsilati_users').update({ status: newStatus }).eq('nis', nis);
+      } else {
+        const users = getLocalUsers().map(u => u.nis === nis ? { ...u, status: newStatus } : u);
+        localStorage.setItem('amtsilati_users', JSON.stringify(users));
+      }
+      showToast(newStatus === 'approved' ? '✅ Santri berhasil di-ACC!' : 'Pendaftaran ditolak.');
+      await loadUstadzDashboard();
+    }
+
+    async function addNewModule() {
+      const kategori = document.getElementById('new-mod-cat').value;
+      const judul = document.getElementById('new-mod-title').value.trim();
+      const ringkasan_materi = document.getElementById('new-mod-summary').value.trim();
+      const teks_arab = document.getElementById('new-mod-arab').value.trim();
+      const catatan_tatimmah = document.getElementById('new-mod-tatimmah').value.trim();
+
+      if (!judul || !ringkasan_materi) return showToast('⚠️ Judul dan Penjelasan Qoidah wajib diisi!');
+
+      const payload = {
+        kategori,
+        urutan: modulesData.length + 1,
+        judul,
+        subjudul: 'Materi Tambahan Ustadz',
+        ringkasan_materi,
+        teks_arab,
+        catatan_tatimmah
+      };
+
+      if (sb) {
+        await sb.from('amtsilati_modules').insert([payload]);
+      } else {
+        payload.id = 'custom_' + Date.now();
+        const saved = JSON.parse(localStorage.getItem('amtsilati_custom_mods') || '[]');
+        saved.push(payload);
+        localStorage.setItem('amtsilati_custom_mods', JSON.stringify(saved));
+      }
+
+      showToast('✅ Materi baru berhasil ditambahkan!');
+      document.getElementById('new-mod-title').value = '';
+      document.getElementById('new-mod-summary').value = '';
+      document.getElementById('new-mod-arab').value = '';
+      document.getElementById('new-mod-tatimmah').value = '';
+      await loadContentData();
+    }
+
+    function switchTab(tab, opts = {}) {
+      const fromBack = Boolean(opts && opts.fromBack);
+      const instantNotch = Boolean(opts && opts.instantNotch);
+      closeHomeMenuPopup();
+      document.getElementById('ask-popup').classList.add('hidden');
+
+      currentTab = tab;
+      if (!fromBack) {
+        if (tabHistory[tabHistory.length - 1] !== tab) {
+          tabHistory.push(tab);
+        }
+        pushAppHistoryState(tab);
+      }
+
+      ['home', 'learn', 'quiz', 'ustadz', 'profile'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        const isActive = t === tab;
+        el.classList.toggle('hidden', !isActive);
+        if (isActive) {
+          el.classList.remove('screen');
+          void el.offsetWidth;
+          el.classList.add('screen');
+        }
+        const nav = document.getElementById('nav-' + t);
+        if (nav) nav.classList.toggle('active', isActive);
+      });
+
+      updateFloatingControlsVisibility();
+      requestAnimationFrame(() => updateBottomNavNotch(instantNotch));
+
+      if (tab === 'ustadz' && currentUser && currentUser.role === 'ustadz') {
+        loadChatsData();
+        loadUstadzDashboard();
+      }
+      smoothScrollTop();
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btn-install-pwa').classList.remove('hidden');
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('btn-install-pwa').classList.add('hidden');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    function hideSplashScreen() {
+      const splash = document.getElementById('app-splash');
+      if (!splash || splash.classList.contains('hidden')) return;
+      splash.classList.add('hide-splash');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        updateBottomNavNotch(true);
+      }, 280);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      applyNightDayUI(localStorage.getItem('amtsilati_night_mode') === '1');
+      const saved = localStorage.getItem('amtsilati_session');
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        await initApp();
+      } else {
+        try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+      }
+      setTimeout(hideSplashScreen, 650);
+    });
+  </script>
 </body>
 </html>
