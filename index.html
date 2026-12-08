@@ -139,7 +139,7 @@
       padding: 28px;
       text-align: center;
       z-index: 260;
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .splash-overlay.hide-splash {
       opacity: 0;
@@ -2473,26 +2473,42 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    let _splashDismissed = false;
     function hideSplashScreen() {
+      if (_splashDismissed) return;
+      _splashDismissed = true;
       const splash = document.getElementById('app-splash');
-      if (!splash || splash.classList.contains('hidden')) return;
+      if (!splash) return;
       splash.classList.add('hide-splash');
       setTimeout(() => {
         splash.classList.add('hidden');
         updateBottomNavNotch(true);
-      }, 280);
+      }, 240);
     }
+
+    // Safety timer: splash screen pasti hilang otomatis paling lambat 750ms
+    setTimeout(hideSplashScreen, 750);
 
     window.addEventListener('DOMContentLoaded', async () => {
       applyNightDayUI(localStorage.getItem('amtsilati_night_mode') === '1');
       const saved = localStorage.getItem('amtsilati_session');
       if (saved) {
-        currentUser = JSON.parse(saved);
-        await initApp();
+        try {
+          currentUser = JSON.parse(saved);
+          if (currentUser && currentUser.nis) {
+            await initApp();
+          } else {
+            currentUser = null;
+            try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+          }
+        } catch (_) {
+          currentUser = null;
+          try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+        }
       } else {
         try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
       }
-      setTimeout(hideSplashScreen, 650);
+      setTimeout(hideSplashScreen, 350);
     });
   </script>
 </body>
