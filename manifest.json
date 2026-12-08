@@ -1,11 +1,11 @@
 {
-  "name": "Amtsilati Digital - Belajar Kitab Kuning",
+  "name": "Amtsilati Digital",
   "short_name": "Amtsilati",
-  "description": "Aplikasi belajar Metode Amtsilati interaktif untuk santri dan ustadz",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0284c7",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
   "orientation": "portrait",
   "icons": [
     {

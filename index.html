@@ -55,7 +55,7 @@
 
     #view-app {
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 118px;
     }
 
     .arabic {
@@ -70,28 +70,28 @@
     }
 
     .screen {
-      animation: luxEnter 0.52s var(--ease-lux) both;
+      animation: luxEnter 0.45s var(--ease-lux) both;
     }
     .screen-exit {
-      animation: luxExit 0.32s var(--ease-lux) forwards;
+      animation: luxExit 0.3s var(--ease-lux) forwards;
     }
 
     @keyframes luxEnter {
-      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes luxExit {
       from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(-14px) scale(0.98); }
+      to { opacity: 0; transform: translateY(-12px) scale(0.985); }
     }
 
-    .stagger-1 { animation: slideUpLux 0.5s var(--ease-lux) 0.06s both; }
-    .stagger-2 { animation: slideUpLux 0.5s var(--ease-lux) 0.13s both; }
-    .stagger-3 { animation: slideUpLux 0.5s var(--ease-lux) 0.2s both; }
-    .stagger-4 { animation: slideUpLux 0.5s var(--ease-lux) 0.27s both; }
+    .stagger-1 { animation: slideUpLux 0.48s var(--ease-lux) 0.05s both; }
+    .stagger-2 { animation: slideUpLux 0.48s var(--ease-lux) 0.12s both; }
+    .stagger-3 { animation: slideUpLux 0.48s var(--ease-lux) 0.18s both; }
+    .stagger-4 { animation: slideUpLux 0.48s var(--ease-lux) 0.24s both; }
 
     @keyframes slideUpLux {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -104,7 +104,7 @@
 
     .hidden { display: none !important; }
 
-    /* Overlay Animasi Proses Masuk (Login -> App) */
+    /* Overlay Animasi Proses Masuk */
     .entry-overlay {
       position: fixed;
       inset: 0;
@@ -256,7 +256,7 @@
       cursor: pointer;
     }
 
-    /* Sticky Header Setelah Login */
+    /* Sticky Header */
     .sticky-header {
       position: sticky;
       top: 0;
@@ -362,6 +362,27 @@
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
       border: 1px solid #edf2f0;
     }
+
+    .top-subnav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: var(--emerald-deep);
+      border: 1.5px solid rgba(4, 120, 87, 0.28);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
     .arab-stage {
       background: linear-gradient(135deg, #ecfdf5, #fffbeb);
       border: 1.5px solid rgba(217, 119, 6, 0.35);
@@ -423,10 +444,10 @@
     .quiz-opt.correct { background: #ecfdf5; border-color: #059669; color: #065f46; }
     .quiz-opt.wrong { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
 
-    /* Bubble Melayang "Tanya Ustadz" (Ala Messenger) */
+    /* Bubble Melayang "Su'alun Ustadz" (Di Beranda Santri) */
     .ask-bubble {
       position: fixed;
-      bottom: 88px;
+      bottom: 112px;
       right: max(16px, calc(50% - 224px));
       z-index: 80;
       display: flex;
@@ -435,7 +456,7 @@
       background: linear-gradient(135deg, var(--gold-lux), #b45309);
       color: #fff;
       border: 2px solid #fef3c7;
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 99px;
       font-weight: 700;
       font-size: 13px;
@@ -450,7 +471,7 @@
     /* Popup Chat Kecil ala Messenger */
     .chat-popup {
       position: fixed;
-      bottom: 88px;
+      bottom: 112px;
       right: max(14px, calc(50% - 226px));
       width: min(330px, calc(100vw - 28px));
       max-height: 410px;
@@ -510,41 +531,416 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Fixed Bottom Navigation — Selalu Mentok di Dasar Layar */
-    .sticky-footer {
+    /* =====================================================================
+       2. POPUP MENU FAB (REFERENSI GAMBAR 2: ICON SAJA, MUNCUL KE ATAS URUT)
+       ===================================================================== */
+    .fab-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(6, 46, 36, 0.14);
+      z-index: 84;
+    }
+    .fab-stack-wrap {
+      position: fixed;
+      bottom: 114px;
+      right: max(18px, calc(50% - 222px));
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .fab-items-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      pointer-events: none;
+    }
+    .fab-stack-wrap.open .fab-items-col {
+      pointer-events: auto;
+    }
+    .fab-circle-item {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: var(--gold-soft);
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(18px) scale(0.45);
+      transition:
+        opacity 0.24s var(--ease-lux),
+        transform 0.32s var(--ease-bounce),
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .fab-circle-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fab-circle-item:hover {
+      background: var(--emerald-deep);
+      color: #fef3c7;
+    }
+
+    /* Muncul ke atas secara urut dari bawah ke atas saat .open */
+    .fab-stack-wrap.open .fab-circle-item:nth-child(5) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.03s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(4) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.09s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.15s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.21s;
+    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0.27s;
+    }
+
+    /* Tutup berurutan dari atas ke bawah */
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(1) { transition-delay: 0.00s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(2) { transition-delay: 0.03s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(3) { transition-delay: 0.06s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(4) { transition-delay: 0.09s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(5) { transition-delay: 0.12s; }
+
+    .fab-trigger-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2.5px solid #fef3c7;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--teal-lux));
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(6, 78, 59, 0.35);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-bounce), background 0.25s ease;
+    }
+    .fab-trigger-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.3s var(--ease-bounce);
+    }
+    .fab-stack-wrap.open .fab-trigger-btn {
+      background: linear-gradient(135deg, var(--gold-lux), #b45309);
+    }
+    .fab-stack-wrap.open .fab-trigger-btn svg {
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       1. BOTTOM NAVIGATION BAR (REFERENSI GAMBAR 1: NOTCH / COAKAN + FLOATING CIRCLE)
+       ===================================================================== */
+    .bottom-nav-dock {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 6px calc(12px + env(safe-area-inset-bottom));
-      box-shadow: 0 -8px 24px rgba(6, 78, 59, 0.08);
+      z-index: 70;
+      padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 68%, rgba(244, 246, 245, 0) 100%);
+      pointer-events: none;
+      transition: background 0.3s var(--ease-lux);
     }
-    .nav-item {
+    .bottom-nav-shell {
+      position: relative;
+      height: 76px;
+      pointer-events: auto;
+    }
+    .nav-notch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 -6px 18px rgba(6, 78, 59, 0.14));
+      overflow: visible;
+    }
+    .nav-floating-bubble {
+      position: absolute;
+      top: -18px;
+      left: 0;
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--emerald-deep);
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.24), inset 0 0 0 2px rgba(217, 119, 6, 0.28);
+      transition: left 0.38s var(--ease-bounce), transform 0.3s var(--ease-bounce);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .nav-floating-bubble svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--emerald-deep);
+      fill: rgba(4, 120, 87, 0.14);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-items-row {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+      padding: 0 4px;
+    }
+    .nav-tab-btn {
+      flex: 1;
       border: none;
-      background: none;
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
+      justify-content: center;
+      padding-bottom: 4px;
+      gap: 2px;
       cursor: pointer;
-      transition: color 0.2s ease, transform 0.2s var(--ease-bounce);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: color 0.25s ease;
     }
-    .nav-item.active {
-      color: var(--emerald-mid);
-      transform: translateY(-2px);
+    .nav-tab-btn .nav-label {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-bounce), max-height 0.25s ease;
+      pointer-events: none;
     }
-    .nav-item span.ico { font-size: 20px; }
+    .nav-tab-btn.active .nav-label {
+      opacity: 1;
+      max-height: 16px;
+      transform: translateY(0);
+    }
+    .nav-tab-btn .nav-ico-wrap {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-bounce);
+    }
+    .nav-tab-btn .nav-ico-wrap svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-tab-btn.active {
+      color: var(--emerald-deep);
+      font-weight: 800;
+    }
+    .nav-tab-btn.active .nav-ico-wrap {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      transform: translateY(-14px) scale(0.5);
+    }
+    .nav-home-indicator {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 104px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(6, 78, 59, 0.24);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .header-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+    }
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(254, 243, 199, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      backdrop-filter: blur(6px);
+    }
+    .info-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--emerald-mid);
+      background: #ecfdf5;
+      color: var(--emerald-deep);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 140;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .mini-info-popup {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+      box-shadow: 0 20px 48px rgba(6, 78, 59, 0.28);
+      animation: luxEnter 0.25s var(--ease-bounce);
+    }
+    .mini-info-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .mini-info-list {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .mini-info-list strong {
+      color: var(--text);
+    }
+
+    /* NIGHT MODE (hanya mengubah permukaan terang/gelap sambil mempertahankan warna Amtsilati) */
+    body.night-mode {
+      background: #071310;
+    }
+    body.night-mode .app-shell {
+      background: #0c1f1a;
+      color: #f1f5f9;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    body.night-mode .bottom-nav-dock {
+      background: linear-gradient(to top, #0c1f1a 68%, rgba(12, 31, 26, 0) 100%);
+    }
+    body.night-mode .hero-progress,
+    body.night-mode .subject-card,
+    body.night-mode .card-box,
+    body.night-mode .auth-card,
+    body.night-mode .mini-info-popup {
+      background: #132c25;
+      color: #f1f5f9;
+      border-color: rgba(245, 158, 11, 0.22);
+    }
+    body.night-mode .subject-card h4,
+    body.night-mode .section-title,
+    body.night-mode .card-box h3,
+    body.night-mode .card-box h4,
+    body.night-mode .auth-card h3 {
+      color: #fef3c7;
+    }
+    body.night-mode .subject-card p,
+    body.night-mode .hero-progress p,
+    body.night-mode .mini-info-list,
+    body.night-mode .auth-switch {
+      color: #cbd5e1;
+    }
+    body.night-mode .mini-info-list strong {
+      color: #fef3c7;
+    }
+    body.night-mode .progress-track {
+      background: #1e3f35;
+    }
+    body.night-mode .form-input,
+    body.night-mode .form-select,
+    body.night-mode .quiz-opt {
+      background: #0c1f1a;
+      color: #f1f5f9;
+      border-color: #24473c;
+    }
+    body.night-mode .info-icon-btn {
+      background: #064e3b;
+      color: #fef3c7;
+      border-color: var(--gold-bright);
+    }
+    body.night-mode .nav-tab-btn {
+      color: #94a3b8;
+    }
+    body.night-mode .nav-tab-btn.active {
+      color: #fef3c7;
+    }
+    body.night-mode .nav-floating-bubble {
+      background: #132c25;
+      border-color: var(--gold-bright);
+      color: #fef3c7;
+    }
+    body.night-mode .nav-floating-bubble svg {
+      stroke: #fef3c7;
+      fill: rgba(245, 158, 11, 0.22);
+    }
+    body.night-mode .nav-home-indicator {
+      background: rgba(254, 243, 199, 0.28);
+    }
 
     .toast {
       position: fixed;
@@ -672,7 +1068,10 @@
             <h2 id="ui-user-name" class="arab-display" style="font-size:21px; font-weight:700; margin-top:4px; color:#fef3c7;">Assalamu'alaikum</h2>
             <p id="ui-user-meta" style="font-size:11.5px; opacity:0.92;">NIS: - • Kelas: -</p>
           </div>
-          <button id="btn-install-pwa" class="btn-press hidden" onclick="installPWA()" style="background:#fef3c7; color:#064e3b; border:none; padding:8px 12px; border-radius:12px; font-weight:800; font-size:11px;">📲 Install App</button>
+          <div class="header-actions-right">
+            <button id="btn-install-pwa" class="btn-press hidden" onclick="installPWA()" style="background:#fef3c7; color:#064e3b; border:none; padding:8px 11px; border-radius:12px; font-weight:800; font-size:11px;">📲 Install</button>
+            <button id="btn-theme-toggle" class="theme-toggle-btn btn-press" onclick="toggleNightDayMode()" aria-label="Mode Night / Day" title="Mode Night / Day">🌙</button>
+          </div>
         </div>
       </header>
 
@@ -737,9 +1136,10 @@
         <!-- TAB 2: RUANG BELAJAR INTERAKTIF -->
         <div id="tab-learn" class="screen hidden">
           <div class="card-box">
-            <button class="btn-press" onclick="switchTab('home')" style="background:#f1f5f9; border:none; padding:6px 12px; border-radius:10px; font-size:12px; font-weight:700; margin-bottom:10px;">← Kembali ke Kurikulum</button>
-            <span id="learn-cat-badge" class="badge-status badge-approved">RUMUS QOIDAH</span>
-            <h3 id="learn-title" class="arab-display" style="font-size:21px; font-weight:700; margin-top:8px; color:var(--emerald-deep);">Judul Materi</h3>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+              <span id="learn-cat-badge" class="badge-status badge-approved">RUMUS QOIDAH</span>
+            </div>
+            <h3 id="learn-title" class="arab-display" style="font-size:21px; font-weight:700; margin-top:4px; color:var(--emerald-deep);">Judul Materi</h3>
             <p id="learn-sub" style="font-size:12px; color:var(--muted); margin-bottom:12px;">Subjudul</p>
             <p id="learn-summary" style="font-size:13.5px; line-height:1.65; color:#334155;"></p>
 
@@ -758,8 +1158,11 @@
         <!-- TAB 3: LATIHAN INTERAKTIF -->
         <div id="tab-quiz" class="screen hidden">
           <div class="card-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <span class="arab-display" style="font-size:15px; font-weight:700; color:var(--emerald-deep);">⚡ UJI PEMAHAMAN QOIDAH</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="arab-display" style="font-size:15px; font-weight:700; color:var(--emerald-deep);">⚡ UJI PEMAHAMAN</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:12px; font-weight:700; color:var(--muted);">Filter Kategori Soal</span>
               <select id="quiz-filter" class="form-select" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderQuiz()">
                 <option value="all">Semua Materi</option>
                 <option value="rumus_qoidah">Rumus Qoidah</option>
@@ -775,6 +1178,9 @@
         <!-- TAB 4: SESI USTADZ -->
         <div id="tab-ustadz" class="screen hidden">
           <div class="card-box">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+              <span class="badge-status badge-approved">PANEL USTADZ</span>
+            </div>
             <h3 class="arab-display" style="font-size:18px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">📋 Persetujuan Registrasi Santri</h3>
             <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Santri baru hanya bisa login setelah Anda tekan tombol ACC.</p>
             <div id="ustadz-santri-list"></div>
@@ -821,6 +1227,10 @@
         <!-- TAB 5: PROFIL -->
         <div id="tab-profile" class="screen hidden">
           <div class="card-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="badge-status badge-pending">PROFIL AKUN</span>
+              <button id="btn-info-app" class="info-icon-btn btn-press" onclick="toggleAppInfoPopup(true)" aria-label="Info App" title="Info App">i</button>
+            </div>
             <h3 class="arab-display" style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--emerald-deep);">🪪 Kartu Identitas Digital</h3>
             <div id="profile-details" style="font-size:13px; line-height:2;"></div>
             <button class="btn-press" onclick="logout()" style="width:100%; margin-top:16px; padding:12px; border:none; border-radius:14px; background:#fee2e2; color:#b91c1c; font-weight:800;">Keluar Akun (Logout)</button>
@@ -828,7 +1238,38 @@
         </div>
       </div>
 
-      <!-- BUBBLE MELAYANG "SU'ALUN LIL-USTADZ" (KHUSUS SESI SANTRI) -->
+      <!-- POPUP MENU FAB KANAN (HANYA IKON BULAT, MUNCUL KE ATAS SECARA URUT) -->
+      <div id="fab-backdrop" class="fab-backdrop hidden" onclick="closeHomeMenuPopup()"></div>
+      <div id="fab-stack-wrap" class="fab-stack-wrap hidden">
+        <div class="fab-items-col">
+          <!-- 1 (Paling Atas): Tatimmah -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('tatimmah')" aria-label="Tatimmah">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M8.5 14h7"/></svg>
+          </button>
+          <!-- 2: Kitab Jilid 2 -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('jilid_2')" aria-label="Jilid 2">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>
+          </button>
+          <!-- 3: Kitab Jilid 1 -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('jilid_1')" aria-label="Jilid 1">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6"/></svg>
+          </button>
+          <!-- 4: Rumus Qoidah -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('rumus_qoidah')" aria-label="Rumus Qoidah">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </button>
+          <!-- 5 (Paling Bawah / Muncul Pertama): Beranda Semua Materi -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('all')" aria-label="Semua Materi">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+          </button>
+        </div>
+
+        <button class="fab-trigger-btn btn-press" onclick="toggleHomeMenuPopup()" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+
+      <!-- BUBBLE MELAYANG "SU'ALUN LIL-USTADZ" (KHUSUS SESI SANTRI DI BERANDA) -->
       <button id="btn-ask-bubble" class="ask-bubble btn-press hidden" onclick="toggleAskPopup()">
         <span>💬</span>
         <span class="arab-display" style="font-size:15px;">Su'alun Ustadz</span>
@@ -850,24 +1291,64 @@
         </div>
       </div>
 
-      <!-- FIXED FOOTER — SELALU MENTOK DI DASAR LAYAR -->
-      <nav class="sticky-footer">
-        <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-          <span class="ico">🏠</span><span>Beranda</span>
-        </button>
-        <button class="nav-item" id="nav-learn" onclick="switchTab('learn')">
-          <span class="ico">📖</span><span>Bedah Kitab</span>
-        </button>
-        <button class="nav-item" id="nav-quiz" onclick="switchTab('quiz')">
-          <span class="ico">🎯</span><span>Latihan</span>
-        </button>
-        <button class="nav-item hidden" id="nav-ustadz" onclick="switchTab('ustadz')">
-          <span class="ico">🛡️</span><span>Ustadz</span>
-        </button>
-        <button class="nav-item" id="nav-profile" onclick="switchTab('profile')">
-          <span class="ico">👤</span><span>Profil</span>
-        </button>
-      </nav>
+      <!-- MINI POPUP INFO APP (MENU PROFIL) -->
+      <div id="app-info-backdrop" class="mini-popup-backdrop hidden" onclick="toggleAppInfoPopup(false)">
+        <div class="mini-info-popup" onclick="event.stopPropagation()">
+          <div class="mini-info-head">
+            <div>
+              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.5</span></div>
+            </div>
+            <button class="btn-press" onclick="toggleAppInfoPopup(false)" style="background:rgba(100,116,139,0.16); color:inherit; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
+          </div>
+          <div class="mini-info-list">
+            <div style="margin-bottom:8px;"><strong>Ditambahkan;</strong> peningkatan fitur.</div>
+            <div><strong>Diperbaiki;</strong> perbaikan bug dan pengingkatan performa.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAVIGATION BAR DENGAN NOTCH / COAKAN + FLOATING CIRCLE (REFERENSI GAMBAR 1) -->
+      <div class="bottom-nav-dock">
+        <div class="bottom-nav-shell" id="bottom-nav-shell">
+          <svg class="nav-notch-svg" id="nav-notch-svg" preserveAspectRatio="none"></svg>
+          <div class="nav-floating-bubble" id="nav-floating-bubble"></div>
+
+          <div class="nav-items-row" id="nav-items-row">
+            <button class="nav-tab-btn active" id="nav-home" onclick="switchTab('home')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+              </span>
+              <span class="nav-label">Beranda</span>
+            </button>
+            <button class="nav-tab-btn" id="nav-learn" onclick="switchTab('learn')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+              </span>
+              <span class="nav-label">Bedah Kitab</span>
+            </button>
+            <button class="nav-tab-btn" id="nav-quiz" onclick="switchTab('quiz')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              </span>
+              <span class="nav-label">Latihan</span>
+            </button>
+            <button class="nav-tab-btn hidden" id="nav-ustadz" onclick="switchTab('ustadz')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>
+              </span>
+              <span class="nav-label">Ustadz</span>
+            </button>
+            <button class="nav-tab-btn" id="nav-profile" onclick="switchTab('profile')">
+              <span class="nav-ico-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6.8 18.2a6 6 0 0 1 10.4 0"/></svg>
+              </span>
+              <span class="nav-label">Profil</span>
+            </button>
+          </div>
+
+          <div class="nav-home-indicator"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -943,6 +1424,14 @@
       { id: 'q4', kategori: 'tatimmah', pertanyaan: 'Langkah pertama dalam resep Tatimmah saat membaca teks gundul adalah...', teks_arab: '', opsi_a: 'Menebak artinya', opsi_b: 'Menentukan jenis kata (Isim, Fi\'il, atau Huruf)', opsi_c: 'Membaca dari akhir kalimat', opsi_d: 'Menghafal kamus', jawaban_benar: 'B', pembahasan: 'Menentukan jenis kata adalah kunci menentukan harakat akhir.' }
     ];
 
+    const NAV_BUBBLE_ICONS = {
+      home: '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>',
+      learn: '<svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
+      quiz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+      ustadz: '<svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>',
+      profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6.8 18.2a6 6 0 0 1 10.4 0"/></svg>'
+    };
+
     let currentUser = null;
     let modulesData = [];
     let quizzesData = [];
@@ -950,6 +1439,116 @@
     let chatsData = [];
     let activeModule = null;
     let activeCategoryFilter = 'all';
+    let currentTab = 'home';
+    let tabHistory = ['home'];
+    let isHandlingPopState = false;
+    let notchCurrentCx = null;
+    let notchAnimFrame = null;
+
+    function buildNotchPath(w, h, cx) {
+      const r = 20;
+      const notchHalf = 42;
+      const depth = 25;
+      const c1 = Math.max(r + 6, cx - notchHalf);
+      const c2 = Math.min(w - r - 6, cx + notchHalf);
+      const mid = (c1 + c2) / 2;
+
+      return [
+        `M ${r} 0`,
+        `L ${c1 - 14} 0`,
+        `C ${c1 - 2} 0, ${c1 + 4} ${depth}, ${mid} ${depth}`,
+        `C ${c2 - 4} ${depth}, ${c2 + 2} 0, ${c2 + 14} 0`,
+        `L ${w - r} 0`,
+        `Q ${w} 0 ${w} ${r}`,
+        `L ${w} ${h - r}`,
+        `Q ${w} ${h} ${w - r} ${h}`,
+        `L ${r} ${h}`,
+        `Q 0 ${h} 0 ${h - r}`,
+        `L 0 ${r}`,
+        `Q 0 0 ${r} 0`,
+        `Z`
+      ].join(' ');
+    }
+
+    function renderNotchShape(cx) {
+      const shell = document.getElementById('bottom-nav-shell');
+      const svg = document.getElementById('nav-notch-svg');
+      if (!shell || !svg) return;
+      const w = shell.offsetWidth || 456;
+      const h = shell.offsetHeight || 76;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const d = buildNotchPath(w, h, cx);
+      const isNight = document.body.classList.contains('night-mode');
+      const barFill = isNight ? '#132c25' : '#ffffff';
+      const barStroke = isNight ? 'rgba(245,158,11,0.22)' : 'rgba(6,78,59,0.08)';
+      svg.innerHTML = `<path d="${d}" fill="${barFill}" stroke="${barStroke}" stroke-width="1"/>`;
+    }
+
+    function updateBottomNavNotch(instant = false) {
+      const shell = document.getElementById('bottom-nav-shell');
+      const activeBtn = document.getElementById('nav-' + currentTab);
+      const bubble = document.getElementById('nav-floating-bubble');
+      if (!shell || !activeBtn || !bubble) return;
+
+      const shellRect = shell.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      if (!shellRect.width || !btnRect.width) return;
+
+      const targetCx = (btnRect.left - shellRect.left) + (btnRect.width / 2);
+      bubble.style.left = targetCx + 'px';
+      bubble.innerHTML = NAV_BUBBLE_ICONS[currentTab] || NAV_BUBBLE_ICONS.home;
+
+      if (instant || notchCurrentCx === null) {
+        notchCurrentCx = targetCx;
+        renderNotchShape(targetCx);
+        return;
+      }
+
+      if (notchAnimFrame) cancelAnimationFrame(notchAnimFrame);
+      const startCx = notchCurrentCx;
+      const delta = targetCx - startCx;
+      const duration = 340;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        notchCurrentCx = startCx + delta * ease;
+        renderNotchShape(notchCurrentCx);
+        if (t < 1) {
+          notchAnimFrame = requestAnimationFrame(step);
+        } else {
+          notchCurrentCx = targetCx;
+          renderNotchShape(targetCx);
+        }
+      }
+      notchAnimFrame = requestAnimationFrame(step);
+    }
+
+    const APP_VERSION = 'Ver. 1.5';
+
+    function toggleAppInfoPopup(show) {
+      const backdrop = document.getElementById('app-info-backdrop');
+      const verEl = document.getElementById('ui-app-version');
+      if (verEl) verEl.textContent = APP_VERSION;
+      if (!backdrop) return;
+      backdrop.classList.toggle('hidden', !show);
+    }
+
+    function applyNightDayUI(isNight) {
+      document.body.classList.toggle('night-mode', isNight);
+      const btn = document.getElementById('btn-theme-toggle');
+      if (btn) btn.textContent = isNight ? '☀️' : '🌙';
+      updateBottomNavNotch(true);
+    }
+
+    function toggleNightDayMode() {
+      const nextNight = !document.body.classList.contains('night-mode');
+      localStorage.setItem('amtsilati_night_mode', nextNight ? '1' : '0');
+      applyNightDayUI(nextNight);
+    }
+
+    window.addEventListener('resize', () => updateBottomNavNotch(true));
 
     function smoothScrollTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -965,6 +1564,70 @@
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
+    function pushAppHistoryState(tab) {
+      if (isHandlingPopState) return;
+      try {
+        history.pushState({ amtsilatiApp: true, tab }, '', '#tab-' + tab);
+      } catch (_) {}
+    }
+
+    function goBack() {
+      closeHomeMenuPopup();
+      document.getElementById('ask-popup').classList.add('hidden');
+
+      if (!currentUser) {
+        const regVisible = !document.getElementById('box-register').classList.contains('hidden');
+        if (regVisible) toggleAuthMode('login');
+        return;
+      }
+
+      if (tabHistory.length > 1) {
+        tabHistory.pop();
+        const prevTab = tabHistory[tabHistory.length - 1] || 'home';
+        switchTab(prevTab, { fromBack: true });
+      } else if (currentTab !== 'home') {
+        switchTab('home', { fromBack: true });
+      } else {
+        showToast('🏠 Anda berada di halaman Beranda.');
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      isHandlingPopState = true;
+      try {
+        if (!currentUser) {
+          const regVisible = !document.getElementById('box-register').classList.contains('hidden');
+          if (regVisible) {
+            toggleAuthMode('login');
+            try { history.pushState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+          }
+          return;
+        }
+
+        const fabWrap = document.getElementById('fab-stack-wrap');
+        const askPopup = document.getElementById('ask-popup');
+        if ((fabWrap && fabWrap.classList.contains('open')) || !askPopup.classList.contains('hidden')) {
+          closeHomeMenuPopup();
+          askPopup.classList.add('hidden');
+          try { history.pushState({ amtsilatiApp: true, tab: currentTab }, '', '#tab-' + currentTab); } catch (_) {}
+          return;
+        }
+
+        if (tabHistory.length > 1) {
+          tabHistory.pop();
+          const prevTab = tabHistory[tabHistory.length - 1] || 'home';
+          switchTab(prevTab, { fromBack: true });
+        } else if (currentTab !== 'home') {
+          switchTab('home', { fromBack: true });
+        } else {
+          try { history.pushState({ amtsilatiApp: true, tab: 'home' }, '', '#tab-home'); } catch (_) {}
+          showToast('🏠 Anda berada di halaman Beranda.');
+        }
+      } finally {
+        isHandlingPopState = false;
+      }
+    });
+
     function toggleAuthMode(mode) {
       const loginBox = document.getElementById('box-login');
       const regBox = document.getElementById('box-register');
@@ -974,12 +1637,18 @@
         regBox.classList.remove('stagger-1');
         void regBox.offsetWidth;
         regBox.classList.add('stagger-1');
+        if (!isHandlingPopState) {
+          try { history.pushState({ amtsilatiAuth: true, mode: 'register' }, '', '#register'); } catch (_) {}
+        }
       } else {
         regBox.classList.add('hidden');
         loginBox.classList.remove('hidden');
         loginBox.classList.remove('stagger-1');
         void loginBox.offsetWidth;
         loginBox.classList.add('stagger-1');
+        if (!isHandlingPopState) {
+          try { history.pushState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
+        }
       }
       smoothScrollTop();
     }
@@ -1113,15 +1782,20 @@
     function logout() {
       const authView = document.getElementById('view-auth');
       const appView = document.getElementById('view-app');
+      closeHomeMenuPopup();
       document.getElementById('ask-popup').classList.add('hidden');
       appView.classList.add('screen-exit');
 
       setTimeout(() => {
         localStorage.removeItem('amtsilati_session');
         currentUser = null;
+        tabHistory = ['home'];
+        currentTab = 'home';
+        notchCurrentCx = null;
         appView.classList.add('hidden');
         appView.classList.remove('screen-exit');
         authView.classList.remove('hidden');
+        try { history.pushState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
         smoothScrollTop();
       }, 300);
     }
@@ -1137,7 +1811,6 @@
 
       document.getElementById('nav-ustadz').classList.toggle('hidden', !isUstadz);
       document.getElementById('ustadz-quick-banner').classList.toggle('hidden', !isUstadz);
-      document.getElementById('btn-ask-bubble').classList.toggle('hidden', isUstadz);
 
       document.getElementById('profile-details').innerHTML = `
         <div><strong>NIS:</strong> ${currentUser.nis}</div>
@@ -1148,10 +1821,54 @@
         <div><strong>No. WhatsApp:</strong> ${currentUser.no_wa}</div>
       `;
 
+      tabHistory = ['home'];
+      currentTab = 'home';
+      notchCurrentCx = null;
+      try { history.replaceState({ amtsilatiApp: true, tab: 'home' }, '', '#tab-home'); } catch (_) {}
+
       await loadContentData();
       await loadChatsData();
       if (isUstadz) await loadUstadzDashboard();
+      switchTab('home', { fromBack: true, instantNotch: true });
+    }
+
+    function updateFloatingControlsVisibility() {
+      const isSantri = currentUser && currentUser.role !== 'ustadz';
+      const isInOtherFeature = currentTab !== 'home';
+
+      const fabWrap = document.getElementById('fab-stack-wrap');
+      const askBubble = document.getElementById('btn-ask-bubble');
+
+      if (fabWrap) fabWrap.classList.toggle('hidden', !isInOtherFeature);
+      if (askBubble) askBubble.classList.toggle('hidden', !isSantri || isInOtherFeature);
+
+      if (!isInOtherFeature) {
+        closeHomeMenuPopup();
+      } else {
+        document.getElementById('ask-popup').classList.add('hidden');
+      }
+    }
+
+    function toggleHomeMenuPopup() {
+      const wrap = document.getElementById('fab-stack-wrap');
+      const backdrop = document.getElementById('fab-backdrop');
+      if (!wrap) return;
+      const willOpen = !wrap.classList.contains('open');
+      wrap.classList.toggle('open', willOpen);
+      if (backdrop) backdrop.classList.toggle('hidden', !willOpen);
+    }
+
+    function closeHomeMenuPopup() {
+      const wrap = document.getElementById('fab-stack-wrap');
+      const backdrop = document.getElementById('fab-backdrop');
+      if (wrap) wrap.classList.remove('open');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function selectHomeMenuAction(cat) {
+      closeHomeMenuPopup();
       switchTab('home');
+      openCategory(cat);
     }
 
     async function loadContentData() {
@@ -1317,7 +2034,7 @@
       document.getElementById('explain-' + qId).classList.remove('hidden');
     }
 
-    // ==================== FITUR SU'ALUN LIL-USTADZ (POPUP SANTRI & HAPUS KHUSUS USTADZ) ====================
+    // ==================== FITUR SU'ALUN LIL-USTADZ ====================
     function toggleAskPopup() {
       const popup = document.getElementById('ask-popup');
       popup.classList.toggle('hidden');
@@ -1547,8 +2264,20 @@
       await loadContentData();
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, opts = {}) {
+      const fromBack = Boolean(opts && opts.fromBack);
+      const instantNotch = Boolean(opts && opts.instantNotch);
+      closeHomeMenuPopup();
       document.getElementById('ask-popup').classList.add('hidden');
+
+      currentTab = tab;
+      if (!fromBack) {
+        if (tabHistory[tabHistory.length - 1] !== tab) {
+          tabHistory.push(tab);
+        }
+        pushAppHistoryState(tab);
+      }
+
       ['home', 'learn', 'quiz', 'ustadz', 'profile'].forEach(t => {
         const el = document.getElementById('tab-' + t);
         const isActive = t === tab;
@@ -1561,6 +2290,10 @@
         const nav = document.getElementById('nav-' + t);
         if (nav) nav.classList.toggle('active', isActive);
       });
+
+      updateFloatingControlsVisibility();
+      requestAnimationFrame(() => updateBottomNavNotch(instantNotch));
+
       if (tab === 'ustadz' && currentUser && currentUser.role === 'ustadz') {
         loadChatsData();
         loadUstadzDashboard();
@@ -1588,10 +2321,13 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      applyNightDayUI(localStorage.getItem('amtsilati_night_mode') === '1');
       const saved = localStorage.getItem('amtsilati_session');
       if (saved) {
         currentUser = JSON.parse(saved);
         initApp();
+      } else {
+        try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
       }
     });
   </script>
