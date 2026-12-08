@@ -9,8 +9,9 @@
   <meta name="theme-color" content="#064e3b" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <style>
     :root {
       --emerald-deep: #064e3b;
@@ -19,7 +20,7 @@
       --gold-lux: #d97706;
       --gold-bright: #f59e0b;
       --gold-soft: #fef3c7;
-      --bg: #f4f6f5;
+      --bg: #f6f4ef;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -30,13 +31,23 @@
       --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent;
+      /* Teks tidak bisa diblok / disorot di mana saja, seperti aplikasi pada umumnya */
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+    }
+    /* Kolom isian tetap harus bisa diketik */
+    input, textarea { -webkit-user-select: text; user-select: text; }
+    textarea.form-input { resize: none; }
+    img, svg { -webkit-user-drag: none; }
     html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #dfe6e3;
+      background: #f6f4ef;
       color: var(--text);
       min-height: 100vh;
-      scroll-behavior: smooth;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
     body {
       display: flex;
@@ -46,11 +57,10 @@
     .app-shell {
       width: 100%;
       max-width: 480px;
-      background: var(--bg);
+      background: #f6f4ef;
       min-height: 100vh;
       position: relative;
       box-shadow: 0 24px 70px rgba(6, 78, 59, 0.18);
-      scroll-behavior: smooth;
     }
 
     #view-app {
@@ -70,7 +80,11 @@
     }
 
     .screen {
-      animation: luxEnter 0.45s var(--ease-lux) both;
+      animation: tabIn 0.2s ease-out both;
+    }
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .screen-exit {
       animation: luxExit 0.3s var(--ease-lux) forwards;
@@ -85,13 +99,13 @@
       to { opacity: 0; transform: translateY(-12px) scale(0.985); }
     }
 
-    .stagger-1 { animation: slideUpLux 0.48s var(--ease-lux) 0.05s both; }
-    .stagger-2 { animation: slideUpLux 0.48s var(--ease-lux) 0.12s both; }
-    .stagger-3 { animation: slideUpLux 0.48s var(--ease-lux) 0.18s both; }
-    .stagger-4 { animation: slideUpLux 0.48s var(--ease-lux) 0.24s both; }
+    .stagger-1 { animation: slideUpLux 0.3s var(--ease-lux) 0.02s both; }
+    .stagger-2 { animation: slideUpLux 0.3s var(--ease-lux) 0.06s both; }
+    .stagger-3 { animation: slideUpLux 0.3s var(--ease-lux) 0.10s both; }
+    .stagger-4 { animation: slideUpLux 0.3s var(--ease-lux) 0.14s both; }
 
     @keyframes slideUpLux {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -176,7 +190,6 @@
       gap: 8px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      backdrop-filter: blur(8px);
       padding: 7px 14px;
       border-radius: 99px;
       font-weight: 700;
@@ -220,16 +233,6 @@
       background: #fff;
       box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14);
     }
-
-    .pwd-rules {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 8px;
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .pwd-rules span.valid { color: var(--success); font-weight: 700; }
 
     .btn-primary {
       width: 100%;
@@ -577,8 +580,8 @@
       opacity: 0;
       transform: translateY(18px) scale(0.45);
       transition:
-        opacity 0.24s var(--ease-lux),
-        transform 0.32s var(--ease-bounce),
+        opacity 0.18s ease,
+        transform 0.26s var(--ease-bounce),
         background 0.2s ease,
         color 0.2s ease;
     }
@@ -597,38 +600,22 @@
     }
 
     /* Muncul ke atas secara urut dari bawah ke atas saat .open */
-    .fab-stack-wrap.open .fab-circle-item:nth-child(5) {
+    .fab-stack-wrap.open .fab-circle-item {
       opacity: 1;
       transform: translateY(0) scale(1);
-      transition-delay: 0.03s;
     }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(4) {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition-delay: 0.09s;
-    }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(3) {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition-delay: 0.15s;
-    }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(2) {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition-delay: 0.21s;
-    }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(1) {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition-delay: 0.27s;
-    }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(5) { transition-delay: 0.00s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(4) { transition-delay: 0.04s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(3) { transition-delay: 0.08s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(2) { transition-delay: 0.12s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(1) { transition-delay: 0.16s; }
 
     /* Tutup berurutan dari atas ke bawah */
     .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(1) { transition-delay: 0.00s; }
-    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(2) { transition-delay: 0.03s; }
-    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(3) { transition-delay: 0.06s; }
-    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(4) { transition-delay: 0.09s; }
-    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(5) { transition-delay: 0.12s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(2) { transition-delay: 0.02s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(3) { transition-delay: 0.04s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(4) { transition-delay: 0.06s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(5) { transition-delay: 0.08s; }
 
     .fab-trigger-btn {
       width: 50px;
@@ -668,14 +655,13 @@
       position: fixed;
       bottom: 0;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateZ(0);
       width: 100%;
       max-width: 480px;
       z-index: 70;
       padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, var(--bg) 68%, rgba(244, 246, 245, 0) 100%);
+      background: linear-gradient(to top, var(--bg) 72%, rgba(246, 244, 239, 0) 100%);
       pointer-events: none;
-      transition: background 0.3s var(--ease-lux);
     }
     .bottom-nav-shell {
       position: relative;
@@ -687,8 +673,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 -6px 18px rgba(6, 78, 59, 0.14));
       overflow: visible;
+      pointer-events: none;
     }
     .nav-floating-bubble {
       position: absolute;
@@ -704,8 +690,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.24), inset 0 0 0 2px rgba(217, 119, 6, 0.28);
-      transition: left 0.38s var(--ease-bounce), transform 0.3s var(--ease-bounce);
+      box-shadow: 0 6px 14px rgba(6, 78, 59, 0.22), inset 0 0 0 2px rgba(217, 119, 6, 0.28);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
       z-index: 3;
       pointer-events: none;
     }
@@ -726,43 +713,30 @@
       align-items: stretch;
       padding: 0 4px;
     }
+    /* Hanya opacity + transform yang dianimasikan (tanpa mengubah ukuran/layout) supaya ringan */
     .nav-tab-btn {
       flex: 1;
+      position: relative;
       border: none;
       background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 4px;
-      gap: 2px;
       cursor: pointer;
       color: var(--muted);
       font-family: inherit;
       font-size: 10.5px;
       font-weight: 700;
-      transition: color 0.25s ease;
-    }
-    .nav-tab-btn .nav-label {
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transform: translateY(4px);
-      transition: opacity 0.22s ease, transform 0.25s var(--ease-bounce), max-height 0.25s ease;
-      pointer-events: none;
-    }
-    .nav-tab-btn.active .nav-label {
-      opacity: 1;
-      max-height: 16px;
-      transform: translateY(0);
+      transition: color 0.18s ease;
     }
     .nav-tab-btn .nav-ico-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: 24px;
       height: 24px;
+      margin: -12px 0 0 -12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.22s ease, transform 0.28s var(--ease-bounce);
+      transition: opacity 0.18s ease, transform 0.22s ease;
     }
     .nav-tab-btn .nav-ico-wrap svg {
       width: 21px;
@@ -773,15 +747,30 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+    .nav-tab-btn .nav-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 13px;
+      text-align: center;
+      line-height: 14px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
     .nav-tab-btn.active {
       color: var(--emerald-deep);
       font-weight: 800;
     }
+    .nav-tab-btn.active .nav-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .nav-tab-btn.active .nav-ico-wrap {
       opacity: 0;
-      width: 0;
-      height: 0;
-      transform: translateY(-14px) scale(0.5);
+      transform: scale(0.5);
     }
     .nav-home-indicator {
       position: absolute;
@@ -813,7 +802,6 @@
       align-items: center;
       justify-content: center;
       font-size: 17px;
-      backdrop-filter: blur(6px);
     }
     .info-icon-btn {
       width: 28px;
@@ -942,6 +930,95 @@
       background: rgba(254, 243, 199, 0.28);
     }
 
+    .entry-bar {
+      width: 180px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(254, 243, 199, 0.22);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .entry-bar span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-bright), #fef3c7);
+      animation: barSlide 1.1s ease-in-out infinite;
+    }
+    @keyframes barSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(450%); }
+    }
+
+    .pin-input {
+      text-align: center;
+      letter-spacing: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      padding-left: 24px;
+    }
+
+    /* FLASH SCREEN */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(160deg, #064e3b 0%, #0f766e 52%, #6b6537 125%);
+      transition: opacity 0.45s ease, visibility 0.45s;
+    }
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2.5px solid #b8a93f;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+      margin-bottom: 22px;
+      animation: splashPop 0.6s var(--ease-bounce) both;
+    }
+    @keyframes splashPop {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .splash-ar {
+      font-size: 34px;
+      line-height: 1.5;
+      color: #fef3c7;
+      animation: slideUpLux 0.5s var(--ease-lux) 0.15s both;
+    }
+    .splash-name {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 6px;
+      animation: slideUpLux 0.5s var(--ease-lux) 0.25s both;
+    }
+    .splash-spin {
+      width: 46px;
+      height: 46px;
+      margin-top: 26px;
+    }
+    .splash-text {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-top: 18px;
+    }
+
     .toast {
       position: fixed;
       top: 18px;
@@ -970,14 +1047,24 @@
   </style>
 </head>
 <body>
+  <!-- FLASH SCREEN: tampil setiap app dibuka -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-logo">📖</div>
+    <div class="splash-ar arab-display">طَرِيْقَةُ أَمْثِلَاتِي</div>
+    <div class="splash-name">Amtsilati Digital</div>
+    <div class="lux-spinner splash-spin"></div>
+    <div class="splash-text">Memuat aplikasi...</div>
+  </div>
+
   <div class="app-shell" id="app-shell">
     <div id="toast" class="toast hidden"></div>
 
-    <!-- OVERLAY ANIMASI TRANSISI LOGIN -> APP -->
+    <!-- OVERLAY ANIMASI LOADING (LOGIN / REGISTRASI -> APP) -->
     <div id="entry-transition" class="entry-overlay hidden">
       <div class="lux-spinner"></div>
-      <div class="arab-display" style="font-size:24px; color:#fef3c7;">أَهْلًا وَسَهْلًا بِطَالِبِ الْعِلْمِ</div>
+      <div id="entry-title" class="arab-display" style="font-size:24px; color:#fef3c7;">أَهْلًا وَسَهْلًا بِطَالِبِ الْعِلْمِ</div>
       <p id="entry-status-text" style="font-size:13px; opacity:0.92;">Menyiapkan ruang belajar Amtsilati...</p>
+      <div class="entry-bar"><span></span></div>
     </div>
 
     <!-- ==================== 1. HALAMAN LOGIN & REGISTRASI ==================== -->
@@ -991,15 +1078,15 @@
       <!-- FORM LOGIN -->
       <div id="box-login" class="auth-card stagger-1">
         <h3 class="arab-display" style="font-size:21px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">Masuk Akun</h3>
-        <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Gunakan NIS (Santri / Ustadz) dan Password</p>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Gunakan NIS (Santri / Ustadz) dan PIN 4 angka</p>
 
         <div class="form-group">
           <label class="form-label">NIS / ID Pengampu *</label>
-          <input type="text" id="login-nis" class="form-input" placeholder="Contoh: 2026001 atau UST2026" />
+          <input type="text" id="login-nis" class="form-input" placeholder="Contoh: 2026001 atau UST2026" autocomplete="off" />
         </div>
         <div class="form-group">
-          <label class="form-label">Password *</label>
-          <input type="password" id="login-pass" class="form-input" placeholder="Masukkan password Anda" />
+          <label class="form-label">PIN (4 angka) *</label>
+          <input type="password" id="login-pin" class="form-input pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" oninput="onlyDigits(this)" onkeydown="if(event.key==='Enter')handleLogin()" />
         </div>
         <button class="btn-primary btn-press" onclick="handleLogin()">Masuk ke Ruang Belajar</button>
 
@@ -1014,41 +1101,25 @@
         <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Semua kolom wajib diisi & menunggu persetujuan (ACC) Ustadz.</p>
 
         <div class="form-group">
-          <label class="form-label">1. NIS (Nomor Induk Santri) *</label>
-          <input type="text" id="reg-nis" class="form-input" placeholder="Masukkan NIS resmi pesantren" required />
+          <label class="form-label">1. Nama Santri *</label>
+          <input type="text" id="reg-nama" class="form-input" placeholder="Nama lengkap santri" autocomplete="off" />
         </div>
         <div class="form-group">
-          <label class="form-label">2. Nama Sesuai KTP / Akta *</label>
-          <input type="text" id="reg-nama" class="form-input" placeholder="Nama lengkap sesuai identitas" required />
+          <label class="form-label">2. NIS (Nomor Induk Santri) *</label>
+          <input type="text" id="reg-nis" class="form-input" placeholder="Masukkan NIS" autocomplete="off" />
         </div>
         <div class="form-group">
-          <label class="form-label">3. Kelas / Jenjang *</label>
-          <select id="reg-kelas" class="form-select">
-            <option value="">-- Pilih Kelas --</option>
-            <option value="I'dad (Pemula)">I'dad (Pemula)</option>
-            <option value="Ula A">Ula A</option>
-            <option value="Ula B">Ula B</option>
-            <option value="Wustho">Wustho</option>
-          </select>
+          <label class="form-label">3. Nama Ibu Kandung *</label>
+          <input type="text" id="reg-ibu" class="form-input" placeholder="Nama lengkap ibu kandung" autocomplete="off" />
         </div>
         <div class="form-group">
-          <label class="form-label">4. Nama Ibu Sesuai KTP *</label>
-          <input type="text" id="reg-ibu" class="form-input" placeholder="Nama lengkap ibu kandung" required />
+          <label class="form-label">4. Alamat *</label>
+          <textarea id="reg-alamat" class="form-input" rows="2" placeholder="Alamat tempat tinggal"></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label">5. Nomor WhatsApp Aktif *</label>
-          <input type="tel" id="reg-wa" class="form-input" placeholder="Contoh: 081234567890" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label">6. Password Akun *</label>
-          <input type="password" id="reg-pass" class="form-input" placeholder="Buat password kuat" oninput="validatePasswordLive(this.value)" required />
-          <div class="pwd-rules">
-            <span id="rule-len">• Min. 8 karakter</span>
-            <span id="rule-upper">• Huruf Besar (A-Z)</span>
-            <span id="rule-lower">• Huruf Kecil (a-z)</span>
-            <span id="rule-num">• Angka (0-9)</span>
-            <span id="rule-sym" style="grid-column: span 2;">• Simbol unik (. , @ # ! dll)</span>
-          </div>
+          <label class="form-label">5. PIN (4 angka) *</label>
+          <input type="password" id="reg-pin" class="form-input pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" oninput="onlyDigits(this)" onkeydown="if(event.key==='Enter')handleRegister()" />
+          <p style="font-size:11px; color:var(--muted); margin-top:6px;">PIN dipakai untuk masuk. Ingat baik-baik dan jangan diberitahukan ke orang lain.</p>
         </div>
 
         <button class="btn-primary btn-press" onclick="handleRegister()">Kirim Pendaftaran (Minta ACC Ustadz)</button>
@@ -1296,13 +1367,13 @@
         <div class="mini-info-popup" onclick="event.stopPropagation()">
           <div class="mini-info-head">
             <div>
-              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.5</span></div>
+              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.6</span></div>
             </div>
             <button class="btn-press" onclick="toggleAppInfoPopup(false)" style="background:rgba(100,116,139,0.16); color:inherit; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
           </div>
           <div class="mini-info-list">
-            <div style="margin-bottom:8px;"><strong>Ditambahkan;</strong> peningkatan fitur.</div>
-            <div><strong>Diperbaiki;</strong> perbaikan bug dan pengingkatan performa.</div>
+            <div style="margin-bottom:8px;"><strong>Ditambahkan;</strong> flash screen saat membuka app, animasi loading login &amp; registrasi, login/registrasi dengan PIN 4 angka, serta materi baru Qaidah, Jilid 1, Jilid 2 &amp; Tatimmah beserta soal latihannya.</div>
+            <div><strong>Diperbaiki;</strong> teks tidak bisa diblok, animasi dock lebih ringan &amp; halus, label menu tidak tertutup, dan keamanan tampilan data.</div>
           </div>
         </div>
       </div>
@@ -1359,69 +1430,363 @@
     const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
     const isSupabaseConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID');
-    const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let sb = null; // dibuat setelah halaman siap (library Supabase dimuat dengan defer)
+
+    // ---- Pembantu penulisan materi (supaya ringkas) ----
+    const W = (kata, arti, rumus) => ({ kata, arti, rumus });
+    const M = (id, kategori, urutan, judul, subjudul, ringkasan_materi, teks_arab, bedah_kata, catatan_tatimmah) =>
+      ({ id, kategori, urutan, judul, subjudul, ringkasan_materi, teks_arab, bedah_kata, catatan_tatimmah });
+    const Q = (id, kategori, pertanyaan, teks_arab, a, b, c, d, jawaban_benar, pembahasan) =>
+      ({ id, kategori, pertanyaan, teks_arab, opsi_a: a, opsi_b: b, opsi_c: c, opsi_d: d, jawaban_benar, pembahasan });
 
     const FALLBACK_MODULES = [
-      {
-        id: 'm1', kategori: 'rumus_qoidah', urutan: 1,
-        judul: 'Rumus Utama: Pembagian Kalimah (Kata)',
-        subjudul: 'Wajib dikuasai sebelum masuk Jilid 1',
-        ringkasan_materi: 'Setiap kata dalam bahasa Arab (Kalimah) hanya terbagi menjadi 3 jenis: ISIM (kata benda/sifat), FI\'IL (kata kerja), dan HURUF (kata penghubung).',
-        teks_arab: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
-        bedah_kata: [
-          { kata: 'بِ', arti: 'Dengan', rumus: 'Huruf Jar (menyebabkan kata setelahnya dibaca kasrah/jer)' },
-          { kata: 'اسْمِ', arti: 'Nama', rumus: 'Isim Mufrad (dibaca jer karena kemasukan huruf jar بِ)' },
-          { kata: 'اللّٰهِ', arti: 'Allah', rumus: 'Isim Jalalah (Mudhaf Ilaih, dibaca jer dengan kasrah)' },
-          { kata: 'الرَّحْمٰنِ', arti: 'Yang Maha Pengasih', rumus: 'Isim Sifat (Na\'at mengikuti harakat lafadz Allah)' }
+      // ======================= RUMUS QOIDAH =======================
+      M('m1', 'rumus_qoidah', 1,
+        "Rumus Utama: Pembagian Kalimah (Kata)",
+        "Wajib dikuasai sebelum masuk Jilid 1",
+        "Setiap kata dalam bahasa Arab (Kalimah) hanya terbagi menjadi 3 jenis: ISIM (kata benda/sifat), FI'IL (kata kerja), dan HURUF (kata penghubung).",
+        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',
+        [
+          W('بِ', "Dengan", "Huruf Jar (menyebabkan kata setelahnya dibaca kasrah/jer)"),
+          W('اسْمِ', "Nama", "Isim Mufrad (dibaca jer karena kemasukan huruf jar بِ)"),
+          W('اللّٰهِ', "Allah", "Isim Jalalah (Mudhaf Ilaih, dibaca jer dengan kasrah)"),
+          W('الرَّحْمٰنِ', "Yang Maha Pengasih", "Isim Sifat (Na'at mengikuti harakat lafadz Allah)")
         ],
-        catatan_tatimmah: 'Rumus Cepat: Jika kata diawali AL (ال), berakhiran TANWIN, atau didahului HURUF JAR, pastikan itu ISIM.'
-      },
-      {
-        id: 'm2', kategori: 'jilid_1', urutan: 1,
-        judul: 'Jilid 1 - Bab 1: Huruf Jar & Isim yang Dijerkan',
-        subjudul: 'Kelas Dasar Perubahan Harakat Akhir',
-        ringkasan_materi: 'Huruf Jar membuat isim setelahnya dibaca Jer (tanda aslinya kasrah). Contoh huruf jar: مِنْ، إِلٰى، عَنْ، عَلٰى، فِيْ، بِ، كَ، لِ.',
-        teks_arab: 'الْعِلْمُ فِي الصُّدُوْرِ لَا فِي السُّطُوْرِ',
-        bedah_kata: [
-          { kata: 'الْعِلْمُ', arti: 'Ilmu itu', rumus: 'Isim (diawali ال), kedudukan Mubtada (dibaca Rafa\' / dhammah)' },
-          { kata: 'فِي', arti: 'Di dalam', rumus: 'Huruf Jar' },
-          { kata: 'الصُّدُوْرِ', arti: 'Dada-dada (hati)', rumus: 'Isim Jamak Taksir (dibaca Jer dengan kasrah karena didahului فِي)' }
+        "Rumus Cepat: Jika kata diawali AL (ال), berakhiran TANWIN, atau didahului HURUF JAR, pastikan itu ISIM."),
+
+      M('rq2', 'rumus_qoidah', 2,
+        "Rumus 2: Tanda-tanda Isim",
+        "Lima ciri untuk mengenali Isim",
+        "Isim dikenali dengan salah satu tandanya: (1) berawalan AL (ال), (2) berakhiran TANWIN (ـٌ ـٍ ـً), (3) didahului HURUF JAR, (4) didahului huruf NIDA' (يَا), dan (5) bisa menjadi MUSNAD ILAIH (subjek / yang diberitai).",
+        'الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ',
+        [
+          W('الْحَمْدُ', "Segala puji", "Isim (berawalan ال), Mubtada' dibaca Rafa' dengan dhammah"),
+          W('لِ', "Bagi / milik", "Huruf Jar (isim setelahnya dibaca Jer)"),
+          W('اللّٰهِ', "Allah", "Isim (didahului huruf jar), Majrur dengan kasrah"),
+          W('رَبِّ', "Tuhan", "Isim (Na'at bagi lafadz Allah), Majrur kasrah, sekaligus Mudhaf"),
+          W('الْعَالَمِيْنَ', "Seluruh alam", "Isim (berawalan ال), Mudhaf Ilaih, Majrur dengan tanda ya' (ـيْنَ)")
         ],
-        catatan_tatimmah: 'Resep Tatimmah Jilid 1: Setiap melihat huruf فِي atau عَلٰى di teks gundul, langsung kasrahkan akhir isim setelahnya.'
-      },
-      {
-        id: 'm3', kategori: 'jilid_2', urutan: 1,
-        judul: 'Jilid 2 - Bab 1: Dhomir (Kata Ganti)',
-        subjudul: 'Kata Ganti Terpisah & Bersambung',
-        ringkasan_materi: 'Dhomir adalah kata ganti orang (هُوَ، هُمَا، هُمْ dst.) dan termasuk Isim Mabni (harakat akhirnya tetap tidak berubah).',
-        teks_arab: 'هُوَ طَالِبٌ مُجْتَهِدٌ',
-        bedah_kata: [
-          { kata: 'هُوَ', arti: 'Dia (laki-laki)', rumus: 'Dhomir Munfashil (Isim Mabni, kedudukan Mubtada)' },
-          { kata: 'طَالِبٌ', arti: 'Seorang santri', rumus: 'Isim Mufrad (Khabar, dibaca Rafa\' dengan dhammah tanwin)' },
-          { kata: 'مُجْتَهِدٌ', arti: 'Yang bersungguh-sungguh', rumus: 'Isim Fa\'il (Sifat bagi طَالِبٌ)' }
+        "Rumus Cepat: Lihat AL di depan, tanwin di belakang, atau huruf jar di depan? Langsung beri cap ISIM tanpa ragu."),
+
+      M('rq3', 'rumus_qoidah', 3,
+        "Rumus 3: Tanda-tanda Fi'il",
+        "Empat ciri untuk mengenali Fi'il (kata kerja)",
+        "Fi'il dikenali dengan: قَدْ (sudah / sungguh), سَ atau سَوْفَ (akan, khusus Mudhari'), TA' TA'NITS SAKINAH (ـتْ, contoh كَتَبَتْ), dan TA' FA'IL (ـتُ / ـتَ / ـتِ, contoh كَتَبْتُ).",
+        'قَدْ أَفْلَحَ الْمُؤْمِنُوْنَ',
+        [
+          W('قَدْ', "Sungguh / sudah", "Huruf (tanda bahwa kata sesudahnya adalah Fi'il)"),
+          W('أَفْلَحَ', "Telah beruntung", "Fi'il Madhi (mabni fathah), didahului قَدْ"),
+          W('الْمُؤْمِنُوْنَ', "Orang-orang mukmin", "Isim (berawalan ال), Fa'il dibaca Rafa' dengan wawu karena Jamak Mudzakkar Salim")
         ],
-        catatan_tatimmah: 'Resep Tatimmah Jilid 2: Hafalkan urutan 14 dhomir agar mudah mengenali pelaku kata kerja.'
-      },
-      {
-        id: 'm4', kategori: 'tatimmah', urutan: 1,
-        judul: 'Tatimmah 1: Resep Membaca Teks Kitab Gundul',
-        subjudul: 'Penerapan Terpadu Jilid 1 & Jilid 2',
-        ringkasan_materi: 'Saat menghadapi kalimat tanpa harakat: (1) Tentukan jenis kata (Isim/Fi\'il/Huruf), (2) Cek huruf jar atau dhomir, (3) Tentukan harakat akhir.',
-        teks_arab: 'مَنْ سَلَكَ طَرِيْقًا يَلْتَمِسُ فِيْهِ عِلْمًا',
-        bedah_kata: [
-          { kata: 'مَنْ', arti: 'Barangsiapa', rumus: 'Isim Syarat (Mabni sukun)' },
-          { kata: 'سَلَكَ', arti: 'Menempuh', rumus: 'Fi\'il Madhi (mabni fathah)' },
-          { kata: 'طَرِيْقًا', arti: 'Suatu jalan', rumus: 'Isim Mufrad (Maf\'ul Bih / objek, dibaca Nashab dengan fathah tanwin)' }
+        "Rumus Cepat: Setelah قَدْ atau سَ / سَوْفَ pasti Fi'il. Kata berakhiran تْ (ta' sakinah) atau تُ (ta' fa'il) juga Fi'il."),
+
+      M('rq4', 'rumus_qoidah', 4,
+        "Rumus 4: Tanda-tanda Huruf",
+        "Kata yang bukan Isim dan bukan Fi'il",
+        "Huruf adalah kata yang tidak punya tanda Isim dan tidak punya tanda Fi'il; maknanya baru sempurna bila bergandengan dengan kata lain. Contoh: مِنْ، إِلَى، فِي، عَلَى، هَلْ، لَمْ، لَنْ، إِنَّ، وَ، ثُمَّ.",
+        'هَلْ جَاءَ مُحَمَّدٌ',
+        [
+          W('هَلْ', "Apakah", "Huruf Istifham (tanya); tidak punya tanda Isim maupun Fi'il"),
+          W('جَاءَ', "Telah datang", "Fi'il Madhi (mabni fathah)"),
+          W('مُحَمَّدٌ', "Muhammad", "Isim (bertanwin), Fa'il dibaca Rafa' dengan dhammah tanwin")
         ],
-        catatan_tatimmah: 'Kunci Utama Tatimmah: Tentukan jenis katanya dulu sebelum menerjemahkan!'
-      }
+        "Rumus Cepat: Kata yang tidak lolos tes Isim dan tidak lolos tes Fi'il = HURUF. Hafalkan huruf yang sering muncul: مِنْ، إِلَى، فِي، عَلَى، وَ، لَمْ، لَنْ، إِنَّ."),
+
+      M('rq5', 'rumus_qoidah', 5,
+        "Rumus 5: Empat Macam I'rab",
+        "Rafa', Nashab, Jar, dan Jazm",
+        "I'rab (perubahan harakat akhir kata) ada 4: RAFA' (tanda asli dhammah), NASHAB (tanda asli fathah), JAR (tanda asli kasrah), dan JAZM (tanda asli sukun). Isim hanya mengalami Rafa', Nashab, Jar. Fi'il Mudhari' hanya mengalami Rafa', Nashab, Jazm.",
+        'جَاءَ زَيْدٌ وَرَأَيْتُ زَيْدًا وَمَرَرْتُ بِزَيْدٍ',
+        [
+          W('جَاءَ', "Telah datang", "Fi'il Madhi (mabni fathah)"),
+          W('زَيْدٌ', "Zaid", "Isim, Fa'il dibaca Rafa' dengan dhammah tanwin"),
+          W('رَأَيْتُ', "Aku telah melihat", "Fi'il Madhi + ta' fa'il (ـتُ), didahului huruf athaf وَ"),
+          W('زَيْدًا', "Zaid", "Isim, Maf'ul Bih dibaca Nashab dengan fathah tanwin"),
+          W('مَرَرْتُ', "Aku telah melewati", "Fi'il Madhi + ta' fa'il (ـتُ), didahului huruf athaf وَ"),
+          W('بِ', "Dengan / pada", "Huruf Jar"),
+          W('زَيْدٍ', "Zaid", "Isim Majrur dengan kasrah tanwin karena didahului huruf jar")
+        ],
+        "Rumus Cepat: Tanya dulu \"kata ini jadi apa dalam kalimat?\" Pelaku → Rafa' (dhammah). Objek → Nashab (fathah). Setelah huruf jar → Jar (kasrah)."),
+
+      M('rq6', 'rumus_qoidah', 6,
+        "Rumus 6: Mabni & Mu'rab",
+        "Kata yang harakatnya tetap dan yang berubah",
+        "MU'RAB: harakat akhir kata berubah mengikuti kedudukannya dalam kalimat (kebanyakan Isim dan Fi'il Mudhari'). MABNI: harakat akhir kata tetap. Yang umumnya mabni: semua Huruf, Fi'il Madhi, Fi'il Amr, Dhomir, Isim Isyarah, dan Isim Maushul.",
+        'هٰذَا كِتَابٌ جَدِيْدٌ',
+        [
+          W('هٰذَا', "Ini", "Isim Isyarah, Mabni (harakat tetap), kedudukan Mubtada'"),
+          W('كِتَابٌ', "Sebuah kitab", "Isim Mu'rab, Khabar dibaca Rafa' dengan dhammah tanwin"),
+          W('جَدِيْدٌ', "Yang baru", "Isim Mu'rab, Na'at (sifat) bagi كِتَابٌ, Rafa' mengikuti yang disifati")
+        ],
+        "Rumus Cepat: Lihat akhir kata. Kalau bisa berubah-ubah mengikuti kedudukannya ia Mu'rab; kalau selalu tetap seperti هٰذَا، هُوَ، الَّذِي، مِنْ ia Mabni."),
+
+      // ======================= JILID 1 =======================
+      M('m2', 'jilid_1', 1,
+        "Jilid 1 - Bab 1: Huruf Jar & Isim yang Dijerkan",
+        "Kelas Dasar Perubahan Harakat Akhir",
+        "Huruf Jar membuat isim setelahnya dibaca Jer (tanda aslinya kasrah). Contoh huruf jar: مِنْ، إِلٰى، عَنْ، عَلٰى، فِيْ، بِ، كَ، لِ.",
+        'الْعِلْمُ فِي الصُّدُوْرِ لَا فِي السُّطُوْرِ',
+        [
+          W('الْعِلْمُ', "Ilmu itu", "Isim (diawali ال), kedudukan Mubtada (dibaca Rafa' / dhammah)"),
+          W('فِي', "Di dalam", "Huruf Jar"),
+          W('الصُّدُوْرِ', "Dada-dada (hati)", "Isim Jamak Taksir (dibaca Jer dengan kasrah karena didahului فِي)")
+        ],
+        "Resep Tatimmah Jilid 1: Setiap melihat huruf فِي atau عَلٰى di teks gundul, langsung kasrahkan akhir isim setelahnya."),
+
+      M('j1b2', 'jilid_1', 2,
+        "Jilid 1 - Bab 2: Isim Mufrad, Mutsanna & Jamak",
+        "Perubahan Isim menurut jumlahnya",
+        "Isim menurut jumlahnya ada 3: MUFRAD (satu), MUTSANNA (dua; berakhiran ـَانِ saat Rafa' dan ـَيْنِ saat Nashab/Jar), dan JAMAK (banyak). Jamak Mudzakkar Salim berakhiran ـُوْنَ saat Rafa' dan ـِيْنَ saat Nashab/Jar.",
+        'جَاءَ الْمُسْلِمَانِ وَالْمُسْلِمُوْنَ',
+        [
+          W('جَاءَ', "Telah datang", "Fi'il Madhi (mabni fathah)"),
+          W('الْمُسْلِمَانِ', "Dua orang muslim", "Isim Mutsanna, Fa'il dibaca Rafa' dengan alif (ـَانِ)"),
+          W('الْمُسْلِمُوْنَ', "Para muslim", "Jamak Mudzakkar Salim, Ma'thuf pada Fa'il (digandeng وَ), Rafa' dengan wawu (ـُوْنَ)")
+        ],
+        "Resep Tatimmah Jilid 1: Lihat akhir isim. Ada ـَانِ / ـُوْنَ berarti sedang Rafa'; ada ـَيْنِ / ـِيْنَ berarti Nashab atau Jar."),
+
+      M('j1b3', 'jilid_1', 3,
+        "Jilid 1 - Bab 3: Isim Mudzakkar & Mu'annats",
+        "Laki-laki dan perempuan dalam kaidah Arab",
+        "Isim Mu'annats (perempuan) punya tanda: TA' MARBUTHAH (ـة), ALIF MAQSHURAH (ـى), atau ALIF MAMDUDAH (ـاء). Selain itu umumnya Mudzakkar. Sifat harus mengikuti jenis yang disifati: كَبِيْرٌ untuk Mudzakkar, كَبِيْرَةٌ untuk Mu'annats.",
+        'الْمَدْرَسَةُ كَبِيْرَةٌ وَالْمَسْجِدُ كَبِيْرٌ',
+        [
+          W('الْمَدْرَسَةُ', "Sekolah itu", "Isim Mu'annats (ta' marbuthah), Mubtada' Rafa' dhammah"),
+          W('كَبِيْرَةٌ', "Besar", "Isim Sifat Mu'annats, Khabar Rafa' dhammah tanwin"),
+          W('الْمَسْجِدُ', "Masjid itu", "Isim Mudzakkar, Mubtada' Rafa' dhammah"),
+          W('كَبِيْرٌ', "Besar", "Isim Sifat Mudzakkar, Khabar Rafa' dhammah tanwin")
+        ],
+        "Resep Tatimmah Jilid 1: Ada ـة di akhir kata? Umumnya Mu'annats. Sifatnya wajib ikut: tambahkan ـة juga."),
+
+      M('j1b4', 'jilid_1', 4,
+        "Jilid 1 - Bab 4: Jamak Mu'annats Salim & Jamak Taksir",
+        "Dua cara membentuk banyak (jamak)",
+        "Jamak Mu'annats Salim dibentuk dengan menambah ـَات: Rafa' dengan dhammah (ـَاتُ), sedangkan Nashab dan Jar sama-sama kasrah (ـَاتِ). Jamak Taksir bentuk katanya berubah, misalnya كِتَابٌ → كُتُبٌ dan رَجُلٌ → رِجَالٌ.",
+        'رَأَيْتُ الْمُسْلِمَاتِ فِي الْمَسْجِدِ',
+        [
+          W('رَأَيْتُ', "Aku telah melihat", "Fi'il Madhi + ta' fa'il (ـتُ)"),
+          W('الْمُسْلِمَاتِ', "Para muslimah", "Jamak Mu'annats Salim, Maf'ul Bih Nashab dengan kasrah (pengganti fathah)"),
+          W('فِي', "Di dalam", "Huruf Jar"),
+          W('الْمَسْجِدِ', "Masjid itu", "Isim Mufrad, Majrur dengan kasrah")
+        ],
+        "Resep Tatimmah Jilid 1: Jamak Mu'annats Salim itu unik. Nashab-nya memakai KASRAH, bukan fathah. Jangan tertukar!"),
+
+      M('j1b5', 'jilid_1', 5,
+        "Jilid 1 - Bab 5: Mubtada' & Khabar",
+        "Kalimat yang diawali isim",
+        "Jumlah Ismiyyah (kalimat berawalan isim) tersusun dari MUBTADA' (yang diberitai) dan KHABAR (berita). Keduanya dibaca Rafa'. Contoh: الْعِلْمُ نُوْرٌ (ilmu adalah cahaya).",
+        'الْعِلْمُ نُوْرٌ وَالْجَهْلُ ظُلْمَةٌ',
+        [
+          W('الْعِلْمُ', "Ilmu itu", "Mubtada' Rafa' dhammah"),
+          W('نُوْرٌ', "Cahaya", "Khabar Rafa' dhammah tanwin"),
+          W('الْجَهْلُ', "Kebodohan itu", "Mubtada' Rafa' dhammah"),
+          W('ظُلْمَةٌ', "Kegelapan", "Khabar Rafa' dhammah tanwin")
+        ],
+        "Resep Tatimmah Jilid 1: Kalimat diawali isim ber-ال tanpa huruf jar? Itu Mubtada', baca dhammah. Kata sesudahnya yang menjadi beritanya (Khabar) juga dhammah."),
+
+      M('j1b6', 'jilid_1', 6,
+        "Jilid 1 - Bab 6: Idhafah (Mudhaf & Mudhaf Ilaih)",
+        "Dua isim yang digandengkan",
+        "Idhafah adalah gabungan dua isim: yang pertama MUDHAF (tanpa ال dan tanpa tanwin; i'rabnya mengikuti kedudukannya), yang kedua MUDHAF ILAIH (selalu dibaca Jer). Contoh: كِتَابُ الطَّالِبِ (kitab milik santri).",
+        'كِتَابُ الطَّالِبِ جَدِيْدٌ',
+        [
+          W('كِتَابُ', "Kitab", "Mudhaf, Mubtada' Rafa' dhammah (tanpa ال dan tanwin)"),
+          W('الطَّالِبِ', "Santri itu", "Mudhaf Ilaih, Majrur kasrah"),
+          W('جَدِيْدٌ', "Baru", "Khabar Rafa' dhammah tanwin")
+        ],
+        "Resep Tatimmah Jilid 1: Dua isim berurutan, yang depan tanpa ال dan tanpa tanwin? Itu Mudhaf, dan isim kedua pasti dikasrah (Jer)."),
+
+      // ======================= JILID 2 =======================
+      M('m3', 'jilid_2', 1,
+        "Jilid 2 - Bab 1: Dhomir (Kata Ganti)",
+        "Kata Ganti Terpisah & Bersambung",
+        "Dhomir adalah kata ganti orang (هُوَ، هُمَا، هُمْ dst.) dan termasuk Isim Mabni (harakat akhirnya tetap tidak berubah).",
+        'هُوَ طَالِبٌ مُجْتَهِدٌ',
+        [
+          W('هُوَ', "Dia (laki-laki)", "Dhomir Munfashil (Isim Mabni, kedudukan Mubtada)"),
+          W('طَالِبٌ', "Seorang santri", "Isim Mufrad (Khabar, dibaca Rafa' dengan dhammah tanwin)"),
+          W('مُجْتَهِدٌ', "Yang bersungguh-sungguh", "Isim Fa'il (Sifat bagi طَالِبٌ)")
+        ],
+        "Resep Tatimmah Jilid 2: Hafalkan urutan 14 dhomir agar mudah mengenali pelaku kata kerja."),
+
+      M('j2b2', 'jilid_2', 2,
+        "Jilid 2 - Bab 2: Dhomir Muttashil (Kata Ganti Bersambung)",
+        "Kata ganti yang menempel di akhir kata",
+        "Dhomir Muttashil menempel di akhir kata lain: ـهُ (-nya, laki-laki), ـهَا (-nya, perempuan), ـهُمْ (-mereka), ـكَ (-mu, laki-laki), ـكِ (-mu, perempuan), ـكُمْ (-kalian), ـِي (-ku), ـنَا (kami / -kami). Dhomir termasuk Isim Mabni.",
+        'كِتَابُهُ جَدِيْدٌ وَقَلَمُكَ قَدِيْمٌ',
+        [
+          W('كِتَابُهُ', "Kitabnya", "كِتَابُ = Mudhaf, Mubtada' Rafa'; هُ = Dhomir muttashil, Mudhaf Ilaih (mahalnya Jer)"),
+          W('جَدِيْدٌ', "Baru", "Khabar Rafa' dhammah tanwin"),
+          W('قَلَمُكَ', "Penamu", "قَلَمُ = Mudhaf, Mubtada' Rafa'; كَ = Dhomir muttashil (kamu, laki-laki), Mudhaf Ilaih"),
+          W('قَدِيْمٌ', "Lama", "Khabar Rafa' dhammah tanwin")
+        ],
+        "Resep Tatimmah Jilid 2: Dhomir yang menempel di akhir isim bermakna \"milik\" (kitabnya); yang menempel di akhir fi'il bermakna \"objek\" (ia melihatnya)."),
+
+      M('j2b3', 'jilid_2', 3,
+        "Jilid 2 - Bab 3: Isim Isyarah (Kata Tunjuk)",
+        "Ini, itu, dan padanannya",
+        "Isim Isyarah dekat: هٰذَا (ini, mudzakkar), هٰذِهِ (ini, mu'annats), هٰذَانِ / هٰذَيْنِ (dua ini, mudzakkar), هَاتَانِ / هَاتَيْنِ (dua ini, mu'annats), هٰؤُلَاءِ (ini, jamak). Jauh: ذٰلِكَ (itu, mudzakkar), تِلْكَ (itu, mu'annats), أُولٰئِكَ (itu, jamak).",
+        'هٰذَا قَلَمٌ وَتِلْكَ مَدْرَسَةٌ',
+        [
+          W('هٰذَا', "Ini", "Isim Isyarah dekat untuk Mudzakkar, Mabni, Mubtada'"),
+          W('قَلَمٌ', "Sebuah pena", "Khabar Rafa' dhammah tanwin"),
+          W('تِلْكَ', "Itu", "Isim Isyarah jauh untuk Mu'annats, Mabni, Mubtada'"),
+          W('مَدْرَسَةٌ', "Sebuah sekolah", "Khabar Rafa' dhammah tanwin (Mu'annats)")
+        ],
+        "Resep Tatimmah Jilid 2: Isim Isyarah harus sesuai jenis benda yang ditunjuk: هٰذَا untuk mudzakkar, هٰذِهِ untuk mu'annats. Huruf kaf di akhir (ذٰلِكَ، تِلْكَ) menandakan \"jauh\"."),
+
+      M('j2b4', 'jilid_2', 4,
+        "Jilid 2 - Bab 4: Isim Maushul (Kata Sambung)",
+        "Yang, siapa, dan anak kalimatnya",
+        "Isim Maushul (yang / siapa) membutuhkan SHILAH (anak kalimat penjelas) yang mengandung dhomir pengembali ('A'id). Bentuknya: الَّذِي (mufrad mudzakkar), الَّتِي (mufrad mu'annats), الَّذِيْنَ (jamak mudzakkar), اللَّاتِي (jamak mu'annats).",
+        'جَاءَ الطَّالِبُ الَّذِي اجْتَهَدَ',
+        [
+          W('جَاءَ', "Telah datang", "Fi'il Madhi (mabni fathah)"),
+          W('الطَّالِبُ', "Santri itu", "Fa'il Rafa' dhammah"),
+          W('الَّذِي', "Yang", "Isim Maushul, Mabni, berkedudukan Na'at (sifat) bagi الطَّالِبُ"),
+          W('اجْتَهَدَ', "Dia bersungguh-sungguh", "Fi'il Madhi, berfungsi sebagai Shilah; Fa'il-nya dhomir mustatir هُوَ ('A'id)")
+        ],
+        "Resep Tatimmah Jilid 2: Ketemu الَّذِي / الَّتِي / الَّذِيْنَ? Kalimat sesudahnya adalah penjelas, terjemahkan jadi \"yang + isi kalimat\"."),
+
+      M('j2b5', 'jilid_2', 5,
+        "Jilid 2 - Bab 5: Fi'il Madhi, Mudhari' & Amr",
+        "Tiga bentuk kata kerja",
+        "Fi'il ada 3: MADHI (lampau; mabni, akhirnya fathah) contoh كَتَبَ, MUDHARI' (sedang / akan; diawali salah satu huruf أ ن ي ت) contoh يَكْتُبُ, dan AMR (perintah; mabni, akhirnya sukun) contoh اُكْتُبْ.",
+        'كَتَبَ يَكْتُبُ اُكْتُبْ',
+        [
+          W('كَتَبَ', "Telah menulis", "Fi'il Madhi, Mabni fathah"),
+          W('يَكْتُبُ', "Sedang / akan menulis", "Fi'il Mudhari', diawali ya' (salah satu huruf أ ن ي ت), Marfu' dhammah"),
+          W('اُكْتُبْ', "Tulislah!", "Fi'il Amr, Mabni sukun")
+        ],
+        "Resep Tatimmah Jilid 2: Hafalkan huruf أ ن ي ت. Jika kata kerja diawali salah satunya, itu Fi'il Mudhari'."),
+
+      M('j2b6', 'jilid_2', 6,
+        "Jilid 2 - Bab 6: Fa'il & Maf'ul Bih",
+        "Pelaku dan objek",
+        "FA'IL adalah pelaku pekerjaan (dibaca Rafa'), MAF'UL BIH adalah objek yang dikenai pekerjaan (dibaca Nashab). Urutan kalimat fi'liyyah: Fi'il → Fa'il → Maf'ul Bih.",
+        'كَتَبَ الطَّالِبُ الدَّرْسَ',
+        [
+          W('كَتَبَ', "Telah menulis", "Fi'il Madhi"),
+          W('الطَّالِبُ', "Santri itu", "Fa'il Rafa' dhammah (pelaku)"),
+          W('الدَّرْسَ', "Pelajaran itu", "Maf'ul Bih Nashab fathah (objek)")
+        ],
+        "Resep Tatimmah Jilid 2: Setelah fi'il tanya \"siapa pelakunya?\" → Fa'il (dhammah). Lalu tanya \"apa yang dikenai?\" → Maf'ul Bih (fathah)."),
+
+      // ======================= TATIMMAH =======================
+      M('m4', 'tatimmah', 1,
+        "Tatimmah 1: Resep Membaca Teks Kitab Gundul",
+        "Penerapan Terpadu Jilid 1 & Jilid 2",
+        "Saat menghadapi kalimat tanpa harakat: (1) Tentukan jenis kata (Isim/Fi'il/Huruf), (2) Cek huruf jar atau dhomir, (3) Tentukan harakat akhir.",
+        'مَنْ سَلَكَ طَرِيْقًا يَلْتَمِسُ فِيْهِ عِلْمًا',
+        [
+          W('مَنْ', "Barangsiapa", "Isim Syarat (Mabni sukun)"),
+          W('سَلَكَ', "Menempuh", "Fi'il Madhi (mabni fathah)"),
+          W('طَرِيْقًا', "Suatu jalan", "Isim Mufrad (Maf'ul Bih / objek, dibaca Nashab dengan fathah tanwin)")
+        ],
+        "Kunci Utama Tatimmah: Tentukan jenis katanya dulu sebelum menerjemahkan!"),
+
+      M('tt2', 'tatimmah', 2,
+        "Tatimmah 2: Resep Mengenali Jenis Kata di Teks Gundul",
+        "Praktik pada hadits niat",
+        "Langkah: (1) Cek tanda Isim: ال, tanwin, atau didahului huruf jar. (2) Cek tanda Fi'il: قَدْ, سَ, ـتُ. (3) Sisanya Huruf. Terapkan pada hadits: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ (\"Sesungguhnya amal itu tergantung niat\").",
+        'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',
+        [
+          W('إِنَّمَا', "Sesungguhnya hanya", "Huruf (tidak punya tanda Isim maupun Fi'il), berfungsi membatasi"),
+          W('الْأَعْمَالُ', "Amal-amal", "Isim (berawalan ال), Mubtada' Rafa' dhammah, Jamak Taksir"),
+          W('بِ', "Dengan / tergantung pada", "Huruf Jar"),
+          W('النِّيَّاتِ', "Niat-niat", "Isim (berawalan ال), Majrur kasrah, Jamak Mu'annats Salim")
+        ],
+        "Kunci: ال → isim; huruf jar → isim setelahnya majrur (kasrah); kata tanpa tanda isim maupun fi'il → huruf."),
+
+      M('tt3', 'tatimmah', 3,
+        "Tatimmah 3: Resep Membaca Mudhaf & Mudhaf Ilaih",
+        "Praktik pada hadits menuntut ilmu",
+        "Dua isim berurutan di mana yang pertama tanpa ال dan tanpa tanwin = Mudhaf; isim kedua dikasrah (Jer). Terapkan pada: طَلَبُ الْعِلْمِ فَرِيْضَةٌ عَلَى كُلِّ مُسْلِمٍ (\"Menuntut ilmu wajib atas setiap muslim\").",
+        'طَلَبُ الْعِلْمِ فَرِيْضَةٌ عَلَى كُلِّ مُسْلِمٍ',
+        [
+          W('طَلَبُ', "Menuntut", "Mudhaf, Mubtada' Rafa' dhammah (tanpa ال dan tanwin)"),
+          W('الْعِلْمِ', "Ilmu", "Mudhaf Ilaih, Majrur kasrah"),
+          W('فَرِيْضَةٌ', "Kewajiban", "Khabar Rafa' dhammah tanwin, Mu'annats (ta' marbuthah)"),
+          W('عَلَى', "Atas", "Huruf Jar"),
+          W('كُلِّ', "Setiap", "Isim Majrur kasrah karena huruf jar, sekaligus Mudhaf"),
+          W('مُسْلِمٍ', "Muslim", "Mudhaf Ilaih, Majrur kasrah tanwin")
+        ],
+        "Kunci: Mudhaf = tanpa ال dan tanpa tanwin; Mudhaf Ilaih = pasti kasrah."),
+
+      M('tt4', 'tatimmah', 4,
+        "Tatimmah 4: Resep Fi'il - Fa'il - Maf'ul Bih",
+        "Praktik pada Al-Fatihah ayat 6",
+        "Urutan kalimat fi'liyyah: Fi'il → Fa'il → Maf'ul Bih. Terapkan pada Al-Fatihah ayat 6: اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ (\"Tunjukilah kami jalan yang lurus\").",
+        'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ',
+        [
+          W('اِهْدِ', "Tunjukilah", "Fi'il Amr (Mabni), Fa'il-nya dhomir mustatir أَنْتَ"),
+          W('نَا', "Kami", "Dhomir muttashil, Maf'ul Bih pertama (mahalnya Nashab)"),
+          W('الصِّرَاطَ', "Jalan itu", "Maf'ul Bih kedua, Nashab fathah"),
+          W('الْمُسْتَقِيْمَ', "Yang lurus", "Na'at bagi الصِّرَاطَ, Nashab fathah mengikuti yang disifati")
+        ],
+        "Kunci: Di teks gundul, isim yang mengikuti fi'il biasanya Fa'il (Rafa') lalu Maf'ul Bih (Nashab); sifatnya (Na'at) ikut harakat yang disifati."),
+
+      M('tt5', 'tatimmah', 5,
+        "Tatimmah 5: Resep Mubtada' - Khabar dalam Ayat",
+        "Praktik pada QS. An-Nur ayat 35",
+        "Kalimat berawalan isim = Jumlah Ismiyyah. Terapkan pada QS. An-Nur: 35: اللّٰهُ نُوْرُ السَّمٰوَاتِ وَالْأَرْضِ (\"Allah cahaya langit dan bumi\").",
+        'اللّٰهُ نُوْرُ السَّمٰوَاتِ وَالْأَرْضِ',
+        [
+          W('اللّٰهُ', "Allah", "Mubtada' Rafa' dhammah"),
+          W('نُوْرُ', "Cahaya", "Khabar Rafa' dhammah, sekaligus Mudhaf"),
+          W('السَّمٰوَاتِ', "Langit-langit", "Mudhaf Ilaih, Majrur kasrah (Jamak Mu'annats Salim)"),
+          W('وَ', "Dan", "Huruf Athaf"),
+          W('الْأَرْضِ', "Bumi", "Ma'thuf pada السَّمٰوَاتِ, Majrur kasrah")
+        ],
+        "Kunci: Kata pertama isim tanpa huruf jar → Mubtada' (dhammah); kata kedua Khabar (dhammah). Jika Khabar menjadi Mudhaf, isim sesudahnya dikasrah."),
+
+      M('tt6', 'tatimmah', 6,
+        "Tatimmah 6: Resep 4 Langkah Menentukan Harakat Akhir",
+        "Rangkuman cara baca kitab gundul",
+        "4 Langkah: (1) Tentukan jenis kata. (2) Tentukan Mabni atau Mu'rab. (3) Tentukan kedudukannya (Fa'il, Maf'ul, Mubtada', Khabar, Majrur, dll). (4) Baca harakat akhir sesuai kedudukan. Terapkan: جَاءَ الطَّالِبُ الْمُجْتَهِدُ إِلَى الْمَدْرَسَةِ (\"Santri yang rajin telah datang ke sekolah\").",
+        'جَاءَ الطَّالِبُ الْمُجْتَهِدُ إِلَى الْمَدْرَسَةِ',
+        [
+          W('جَاءَ', "Telah datang", "Fi'il Madhi, Mabni fathah"),
+          W('الطَّالِبُ', "Santri itu", "Fa'il Rafa' dhammah"),
+          W('الْمُجْتَهِدُ', "Yang rajin", "Na'at bagi الطَّالِبُ, Rafa' mengikuti yang disifati"),
+          W('إِلَى', "Ke", "Huruf Jar"),
+          W('الْمَدْرَسَةِ', "Sekolah itu", "Isim Majrur kasrah karena didahului huruf jar")
+        ],
+        "Kunci: Jangan loncat ke harakat sebelum yakin jenis dan kedudukan katanya. Urutan: jenis → mabni/mu'rab → kedudukan → harakat.")
     ];
 
     const FALLBACK_QUIZZES = [
-      { id: 'q1', kategori: 'rumus_qoidah', pertanyaan: 'Ada berapakah pembagian Kalimah (kata) dalam kaidah Amtsilati?', teks_arab: '', opsi_a: '2 (Isim dan Fi\'il)', opsi_b: '3 (Isim, Fi\'il, dan Huruf)', opsi_c: '4 macam', opsi_d: '5 macam', jawaban_benar: 'B', pembahasan: 'Kalimah dalam bahasa Arab terbagi menjadi 3: Isim, Fi\'il, dan Huruf.' },
-      { id: 'q2', kategori: 'jilid_1', pertanyaan: 'Mengapa lafadz الصُّدُوْرِ dibaca kasrah di huruf akhirnya?', teks_arab: 'الْعِلْمُ فِي الصُّدُوْرِ', opsi_a: 'Karena menjadi subjek', opsi_b: 'Karena didahului Huruf Jar فِي', opsi_c: 'Karena kata kerja lampau', opsi_d: 'Karena diawali Alif Lam', jawaban_benar: 'B', pembahasan: 'Huruf Jar فِي menyebabkan isim setelahnya dibaca Jer (kasrah).' },
-      { id: 'q3', kategori: 'jilid_2', pertanyaan: 'Termasuk jenis kata apakah lafadz هُوَ ?', teks_arab: 'هُوَ طَالِبٌ', opsi_a: 'Fi\'il Madhi', opsi_b: 'Huruf Jar', opsi_c: 'Dhomir (Isim Mabni)', opsi_d: 'Huruf Athaf', jawaban_benar: 'C', pembahasan: 'هُوَ adalah Dhomir Munfashil (kata ganti terpisah) yang termasuk Isim Mabni.' },
-      { id: 'q4', kategori: 'tatimmah', pertanyaan: 'Langkah pertama dalam resep Tatimmah saat membaca teks gundul adalah...', teks_arab: '', opsi_a: 'Menebak artinya', opsi_b: 'Menentukan jenis kata (Isim, Fi\'il, atau Huruf)', opsi_c: 'Membaca dari akhir kalimat', opsi_d: 'Menghafal kamus', jawaban_benar: 'B', pembahasan: 'Menentukan jenis kata adalah kunci menentukan harakat akhir.' }
+      // ---------- Rumus Qoidah ----------
+      Q('q1', 'rumus_qoidah', "Ada berapakah pembagian Kalimah (kata) dalam kaidah Amtsilati?", '', "2 (Isim dan Fi'il)", "3 (Isim, Fi'il, dan Huruf)", "4 macam", "5 macam", 'B', "Kalimah dalam bahasa Arab terbagi menjadi 3: Isim, Fi'il, dan Huruf."),
+      Q('q5', 'rumus_qoidah', "Manakah yang merupakan tanda Isim?", '', "Didahului قَدْ", "Berawalan ال (Alif Lam)", "Berakhiran ta' fa'il (ـتُ)", "Didahului سَ", 'B', "ال, tanwin, huruf jar, nida' dan isnad adalah tanda Isim. Sedangkan قَدْ, سَ dan ta' fa'il adalah tanda Fi'il."),
+      Q('q6', 'rumus_qoidah', "Kata قَدْ pada قَدْ أَفْلَحَ menjadi tanda bahwa kata sesudahnya adalah...", 'قَدْ أَفْلَحَ', "Isim", "Huruf Jar", "Fi'il", "Dhomir", 'C', "قَدْ, سَ dan سَوْفَ adalah tanda masuknya Fi'il."),
+      Q('q7', 'rumus_qoidah', "Berapa macam i'rab dalam bahasa Arab?", '', "2 macam", "3 macam", "4 macam (Rafa', Nashab, Jar, Jazm)", "5 macam", 'C', "I'rab ada 4: Rafa', Nashab, Jar, dan Jazm."),
+      Q('q8', 'rumus_qoidah', "Tanda asli i'rab Nashab adalah...", '', "Dhammah", "Fathah", "Kasrah", "Sukun", 'B', "Rafa' = dhammah, Nashab = fathah, Jar = kasrah, Jazm = sukun."),
+      Q('q9', 'rumus_qoidah', "Manakah kelompok kata yang semuanya MABNI?", '', "كِتَابٌ، قَلَمٌ", "هُوَ، مِنْ، هٰذَا", "الْعِلْمُ، الصُّدُوْرِ", "طَالِبٌ، مُجْتَهِدٌ", 'B', "Dhomir (هُوَ), Huruf (مِنْ) dan Isim Isyarah (هٰذَا) termasuk Mabni. Isim biasa umumnya Mu'rab."),
+
+      // ---------- Jilid 1 ----------
+      Q('q2', 'jilid_1', "Mengapa lafadz الصُّدُوْرِ dibaca kasrah di huruf akhirnya?", 'الْعِلْمُ فِي الصُّدُوْرِ', "Karena menjadi subjek", "Karena didahului Huruf Jar فِي", "Karena kata kerja lampau", "Karena diawali Alif Lam", 'B', "Huruf Jar فِي menyebabkan isim setelahnya dibaca Jer (kasrah)."),
+      Q('q10', 'jilid_1', "Isim Mutsanna dalam keadaan Rafa' berakhiran...", '', "ـُوْنَ", "ـَانِ", "ـَيْنِ", "ـَاتُ", 'B', "Mutsanna: Rafa' dengan alif (ـَانِ), Nashab dan Jar dengan ya' (ـَيْنِ)."),
+      Q('q11', 'jilid_1', "Pada kalimat ini, mengapa الْمُسْلِمَاتِ berharakat kasrah padahal berkedudukan Maf'ul Bih?", 'رَأَيْتُ الْمُسْلِمَاتِ', "Karena didahului huruf jar", "Karena Jamak Mu'annats Salim, Nashab-nya memakai kasrah", "Karena Mubtada'", "Karena Fi'il Amr", 'B', "Pada Jamak Mu'annats Salim, tanda Nashab adalah kasrah sebagai pengganti fathah."),
+      Q('q12', 'jilid_1', "Manakah yang termasuk isim Mu'annats?", '', "الْمَسْجِدُ", "كِتَابٌ", "مَدْرَسَةٌ", "قَلَمٌ", 'C', "Ta' marbuthah (ـة) adalah salah satu tanda Mu'annats."),
+      Q('q13', 'jilid_1', "Pada كِتَابُ الطَّالِبِ, lafadz الطَّالِبِ berkedudukan sebagai...", 'كِتَابُ الطَّالِبِ', "Mudhaf", "Mudhaf Ilaih", "Fa'il", "Khabar", 'B', "Isim kedua dalam Idhafah adalah Mudhaf Ilaih dan selalu dibaca Jer (kasrah)."),
+      Q('q14', 'jilid_1', "Pada الْعِلْمُ نُوْرٌ, lafadz نُوْرٌ berkedudukan sebagai...", 'الْعِلْمُ نُوْرٌ', "Khabar", "Fa'il", "Maf'ul Bih", "Huruf Jar", 'A', "الْعِلْمُ adalah Mubtada' dan نُوْرٌ adalah Khabar; keduanya Rafa'."),
+
+      // ---------- Jilid 2 ----------
+      Q('q3', 'jilid_2', "Termasuk jenis kata apakah lafadz هُوَ ?", 'هُوَ طَالِبٌ', "Fi'il Madhi", "Huruf Jar", "Dhomir (Isim Mabni)", "Huruf Athaf", 'C', "هُوَ adalah Dhomir Munfashil (kata ganti terpisah) yang termasuk Isim Mabni."),
+      Q('q15', 'jilid_2', "Dhomir ـهَا pada كِتَابُهَا digunakan untuk...", 'كِتَابُهَا', "Dia laki-laki", "Dia perempuan", "Mereka laki-laki", "Orang pertama (aku)", 'B', "ـهَا berarti \"-nya\" untuk perempuan, jadi كِتَابُهَا = kitab milik dia (perempuan)."),
+      Q('q16', 'jilid_2', "Isim Isyarah untuk menunjuk benda mu'annats yang DEKAT adalah...", '', "ذٰلِكَ", "هٰذَا", "هٰذِهِ", "تِلْكَ", 'C', "هٰذِهِ = ini (mu'annats). ذٰلِكَ dan تِلْكَ untuk yang jauh; هٰذَا untuk mudzakkar."),
+      Q('q17', 'jilid_2', "Isim Maushul seperti الَّذِي membutuhkan...", '', "Huruf Jar", "Shilah (anak kalimat penjelas)", "Tanwin", "Huruf Nida'", 'B', "Isim Maushul belum sempurna maknanya sebelum disusul Shilah yang memuat dhomir pengembali."),
+      Q('q18', 'jilid_2', "Kata kerja berikut yang termasuk Fi'il Mudhari' adalah...", '', "كَتَبَ", "اُكْتُبْ", "يَكْتُبُ", "كَتَبَتْ", 'C', "Fi'il Mudhari' diawali salah satu huruf أ ن ي ت, misalnya يَكْتُبُ."),
+      Q('q19', 'jilid_2', "Pada كَتَبَ الطَّالِبُ الدَّرْسَ, lafadz الدَّرْسَ berkedudukan sebagai...", 'كَتَبَ الطَّالِبُ الدَّرْسَ', "Fa'il", "Maf'ul Bih", "Mubtada'", "Mudhaf Ilaih", 'B', "الدَّرْسَ adalah objek yang dikenai pekerjaan, dibaca Nashab (Maf'ul Bih)."),
+
+      // ---------- Tatimmah ----------
+      Q('q4', 'tatimmah', "Langkah pertama dalam resep Tatimmah saat membaca teks gundul adalah...", '', "Menebak artinya", "Menentukan jenis kata (Isim, Fi'il, atau Huruf)", "Membaca dari akhir kalimat", "Menghafal kamus", 'B', "Menentukan jenis kata adalah kunci menentukan harakat akhir."),
+      Q('q20', 'tatimmah', "Pada إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ, lafadz النِّيَّاتِ dibaca kasrah karena...", 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ', "Fa'il", "Didahului huruf jar بِ", "Mubtada'", "Fi'il Amr", 'B', "Setelah huruf jar, isim dibaca Jer (kasrah)."),
+      Q('q21', 'tatimmah', "Ciri Mudhaf (isim pertama dalam Idhafah) adalah...", '', "Berawalan ال", "Bertanwin", "Tanpa ال dan tanpa tanwin", "Berakhiran ta' sakinah", 'C', "Mudhaf tidak boleh ber-ال dan tidak boleh bertanwin."),
+      Q('q22', 'tatimmah', "Pada اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ, lafadz الْمُسْتَقِيْمَ adalah...", 'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ', "Na'at (sifat) bagi الصِّرَاطَ", "Fa'il", "Mubtada'", "Huruf", 'A', "الْمُسْتَقِيْمَ menyifati الصِّرَاطَ sehingga ikut Nashab (fathah)."),
+      Q('q23', 'tatimmah', "Pada اللّٰهُ نُوْرُ السَّمٰوَاتِ, lafadz اللّٰهُ berkedudukan sebagai...", 'اللّٰهُ نُوْرُ السَّمٰوَاتِ', "Maf'ul Bih", "Khabar", "Mubtada'", "Mudhaf Ilaih", 'C', "Kalimat diawali isim tanpa huruf jar, jadi اللّٰهُ adalah Mubtada' (Rafa')."),
+      Q('q24', 'tatimmah', "Urutan 4 langkah resep menentukan harakat akhir yang benar adalah...", '', "Harakat → jenis kata → kedudukan → mabni/mu'rab", "Jenis kata → mabni/mu'rab → kedudukan → harakat", "Kedudukan → harakat → jenis kata → arti", "Arti → harakat → jenis kata → kedudukan", 'B', "Tentukan jenis kata, cek mabni/mu'rab, tentukan kedudukan, baru baca harakat akhirnya.")
     ];
 
     const NAV_BUBBLE_ICONS = {
@@ -1444,6 +1809,10 @@
     let isHandlingPopState = false;
     let notchCurrentCx = null;
     let notchAnimFrame = null;
+
+    const NOTCH_DURATION = 260;
+    let navMetrics = { w: 0, h: 0 };
+    let notchEls = null;
 
     function buildNotchPath(w, h, cx) {
       const r = 20;
@@ -1470,62 +1839,82 @@
       ].join(' ');
     }
 
-    function renderNotchShape(cx) {
+    // Dibuat SEKALI (bukan tiap frame): 3 elemen path yang hanya diubah atribut "d"-nya saat animasi.
+    function setupNotchSvg() {
       const shell = document.getElementById('bottom-nav-shell');
       const svg = document.getElementById('nav-notch-svg');
-      if (!shell || !svg) return;
-      const w = shell.offsetWidth || 456;
-      const h = shell.offsetHeight || 76;
+      if (!shell || !svg) return false;
+      const w = shell.clientWidth;
+      const h = shell.clientHeight;
+      if (!w || !h) return false;
+      if (notchEls && navMetrics.w === w && navMetrics.h === h) return true;
+
+      navMetrics = { w, h };
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      const d = buildNotchPath(w, h, cx);
-      const isNight = document.body.classList.contains('night-mode');
-      const barFill = isNight ? '#132c25' : '#ffffff';
-      const barStroke = isNight ? 'rgba(245,158,11,0.22)' : 'rgba(6,78,59,0.08)';
-      svg.innerHTML = `<path d="${d}" fill="${barFill}" stroke="${barStroke}" stroke-width="1"/>`;
+      svg.innerHTML =
+        '<path class="np-s2" fill="none" stroke-linejoin="round"></path>' +
+        '<path class="np-s1" fill="none" stroke-linejoin="round"></path>' +
+        '<path class="np-main" stroke-width="1"></path>';
+      notchEls = {
+        s2: svg.querySelector('.np-s2'),
+        s1: svg.querySelector('.np-s1'),
+        main: svg.querySelector('.np-main'),
+        bubble: document.getElementById('nav-floating-bubble')
+      };
+      applyNotchTheme();
+      if (notchCurrentCx !== null) setNotchX(notchCurrentCx);
+      return true;
+    }
+
+    function applyNotchTheme() {
+      if (!notchEls) return;
+      const night = document.body.classList.contains('night-mode');
+      notchEls.main.setAttribute('fill', night ? '#132c25' : '#ffffff');
+      notchEls.main.setAttribute('stroke', night ? 'rgba(245,158,11,0.22)' : 'rgba(6,78,59,0.08)');
+      const sh = night ? '0,0,0' : '6,78,59';
+      notchEls.s1.setAttribute('stroke', `rgba(${sh},0.10)`);
+      notchEls.s1.setAttribute('stroke-width', '6');
+      notchEls.s2.setAttribute('stroke', `rgba(${sh},0.05)`);
+      notchEls.s2.setAttribute('stroke-width', '14');
+    }
+
+    function setNotchX(cx) {
+      if (!notchEls) return;
+      const d = buildNotchPath(navMetrics.w, navMetrics.h, cx);
+      notchEls.main.setAttribute('d', d);
+      notchEls.s1.setAttribute('d', d);
+      notchEls.s2.setAttribute('d', d);
+      notchEls.bubble.style.transform = `translate3d(${cx}px, 0, 0)`;
+      notchCurrentCx = cx;
     }
 
     function updateBottomNavNotch(instant = false) {
-      const shell = document.getElementById('bottom-nav-shell');
       const activeBtn = document.getElementById('nav-' + currentTab);
-      const bubble = document.getElementById('nav-floating-bubble');
-      if (!shell || !activeBtn || !bubble) return;
+      if (!activeBtn || !activeBtn.offsetWidth || !setupNotchSvg()) return;
 
-      const shellRect = shell.getBoundingClientRect();
-      const btnRect = activeBtn.getBoundingClientRect();
-      if (!shellRect.width || !btnRect.width) return;
+      const targetCx = activeBtn.offsetLeft + activeBtn.offsetWidth / 2;
+      notchEls.bubble.innerHTML = NAV_BUBBLE_ICONS[currentTab] || NAV_BUBBLE_ICONS.home;
 
-      const targetCx = (btnRect.left - shellRect.left) + (btnRect.width / 2);
-      bubble.style.left = targetCx + 'px';
-      bubble.innerHTML = NAV_BUBBLE_ICONS[currentTab] || NAV_BUBBLE_ICONS.home;
-
-      if (instant || notchCurrentCx === null) {
-        notchCurrentCx = targetCx;
-        renderNotchShape(targetCx);
+      if (notchAnimFrame) { cancelAnimationFrame(notchAnimFrame); notchAnimFrame = null; }
+      if (instant || notchCurrentCx === null || Math.abs(targetCx - notchCurrentCx) < 0.5) {
+        setNotchX(targetCx);
         return;
       }
 
-      if (notchAnimFrame) cancelAnimationFrame(notchAnimFrame);
+      // Gelembung & coakan digerakkan dalam SATU loop yang sama (selalu sinkron, tanpa baca layout per frame)
       const startCx = notchCurrentCx;
       const delta = targetCx - startCx;
-      const duration = 340;
       const startTime = performance.now();
-
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / duration);
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / NOTCH_DURATION);
         const ease = 1 - Math.pow(1 - t, 3);
-        notchCurrentCx = startCx + delta * ease;
-        renderNotchShape(notchCurrentCx);
-        if (t < 1) {
-          notchAnimFrame = requestAnimationFrame(step);
-        } else {
-          notchCurrentCx = targetCx;
-          renderNotchShape(targetCx);
-        }
-      }
-      notchAnimFrame = requestAnimationFrame(step);
+        setNotchX(startCx + delta * ease);
+        notchAnimFrame = t < 1 ? requestAnimationFrame(step) : null;
+      };
+      step(startTime);
     }
 
-    const APP_VERSION = 'Ver. 1.5';
+    const APP_VERSION = 'Ver. 1.6';
 
     function toggleAppInfoPopup(show) {
       const backdrop = document.getElementById('app-info-backdrop');
@@ -1539,6 +1928,7 @@
       document.body.classList.toggle('night-mode', isNight);
       const btn = document.getElementById('btn-theme-toggle');
       if (btn) btn.textContent = isNight ? '☀️' : '🌙';
+      applyNotchTheme();
       updateBottomNavNotch(true);
     }
 
@@ -1551,9 +1941,7 @@
     window.addEventListener('resize', () => updateBottomNavNotch(true));
 
     function smoothScrollTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      const shell = document.getElementById('app-shell');
-      if (shell) shell.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0); // instan: scroll animasi membuat perpindahan tab terasa berat
     }
 
     function showToast(msg) {
@@ -1653,130 +2041,183 @@
       smoothScrollTop();
     }
 
-    function checkPasswordRules(pwd) {
-      return {
-        len: pwd.length >= 8,
-        upper: /[A-Z]/.test(pwd),
-        lower: /[a-z]/.test(pwd),
-        num: /[0-9]/.test(pwd),
-        sym: /[^A-Za-z0-9]/.test(pwd)
-      };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // Mencegah teks buatan pengguna (nama, alamat, chat) dieksekusi sebagai HTML
+    function esc(s) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => map[c]);
     }
 
-    function validatePasswordLive(pwd) {
-      const r = checkPasswordRules(pwd);
-      document.getElementById('rule-len').classList.toggle('valid', r.len);
-      document.getElementById('rule-upper').classList.toggle('valid', r.upper);
-      document.getElementById('rule-lower').classList.toggle('valid', r.lower);
-      document.getElementById('rule-num').classList.toggle('valid', r.num);
-      document.getElementById('rule-sym').classList.toggle('valid', r.sym);
+    function onlyDigits(el) {
+      el.value = el.value.replace(/\D/g, '').slice(0, 4);
     }
+
+    // ---------- Overlay animasi loading (login / registrasi) ----------
+    function showLoader(title, text) {
+      const overlay = document.getElementById('entry-transition');
+      document.getElementById('entry-title').textContent = title;
+      document.getElementById('entry-status-text').textContent = text;
+      overlay.classList.remove('fade-out', 'hidden');
+      const bar = overlay.querySelector('.entry-bar span');
+      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    }
+
+    function hideLoader() {
+      const overlay = document.getElementById('entry-transition');
+      overlay.classList.add('fade-out');
+      return wait(440).then(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('fade-out');
+      });
+    }
+
+    // ---------- Data akun lokal (mode tanpa Supabase) ----------
+    const DEFAULT_USTADZ = {
+      nis: 'UST2026', nama_lengkap: 'Ustadz Master Amtsilati', kelas: 'Pengampu',
+      nama_ibu: 'Admin', alamat: '-', no_wa: '081234567890', pin: '2026',
+      role: 'ustadz', status: 'approved'
+    };
 
     function getLocalUsers() {
-      const saved = JSON.parse(localStorage.getItem('amtsilati_users') || 'null');
-      if (saved) return saved;
-      const seed = [
-        { nis: 'UST2026', nama_lengkap: 'Ustadz Master Amtsilati', kelas: 'Pengampu', nama_ibu: 'Admin', no_wa: '081234567890', password: 'Amtsilati@1', role: 'ustadz', status: 'approved' }
-      ];
-      localStorage.setItem('amtsilati_users', JSON.stringify(seed));
-      return seed;
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem('amtsilati_users') || '[]'); } catch (_) {}
+      if (!Array.isArray(users)) users = [];
+      let changed = false;
+
+      if (!users.some(u => String(u.nis).toLowerCase() === 'ust2026')) {
+        users.push({ ...DEFAULT_USTADZ });
+        changed = true;
+      }
+      // Migrasi akun versi lama (yang masih memakai password) ke sistem PIN 4 angka
+      users.forEach(u => {
+        if (!u.pin) { u.pin = u.role === 'ustadz' ? '2026' : '0000'; changed = true; }
+        if (!u.alamat) { u.alamat = '-'; changed = true; }
+      });
+      if (changed) localStorage.setItem('amtsilati_users', JSON.stringify(users));
+      return users;
     }
 
-    async function handleRegister() {
-      const nis = document.getElementById('reg-nis').value.trim();
-      const nama = document.getElementById('reg-nama').value.trim();
-      const kelas = document.getElementById('reg-kelas').value.trim();
-      const ibu = document.getElementById('reg-ibu').value.trim();
-      const wa = document.getElementById('reg-wa').value.trim();
-      const pass = document.getElementById('reg-pass').value;
+    let authBusy = false;
 
-      if (!nis || !nama || !kelas || !ibu || !wa || !pass) {
+    async function handleRegister() {
+      if (authBusy) return;
+      const nama = document.getElementById('reg-nama').value.trim();
+      const nis = document.getElementById('reg-nis').value.trim();
+      const ibu = document.getElementById('reg-ibu').value.trim();
+      const alamat = document.getElementById('reg-alamat').value.trim();
+      const pin = document.getElementById('reg-pin').value.trim();
+
+      if (!nama || !nis || !ibu || !alamat) {
         return showToast('⚠️ Semua kolom wajib diisi lengkap!');
       }
-
-      const rules = checkPasswordRules(pass);
-      if (!rules.len || !rules.upper || !rules.lower || !rules.num || !rules.sym) {
-        return showToast('⚠️ Password wajib gabungan huruf besar, kecil, angka & simbol!');
+      if (!/^\d{4}$/.test(pin)) {
+        return showToast('⚠️ PIN harus tepat 4 angka!');
       }
 
       const payload = {
-        nis, nama_lengkap: nama, kelas, nama_ibu: ibu, no_wa: wa, password: pass,
-        role: 'santri', status: 'pending'
+        nis, nama_lengkap: nama, nama_ibu: ibu, alamat, pin,
+        kelas: 'Santri', no_wa: '-', role: 'santri', status: 'pending'
       };
 
-      if (sb) {
-        const { error } = await sb.from('amtsilati_users').insert([payload]);
-        if (error) return showToast('❌ Gagal daftar: ' + error.message);
-      } else {
-        const users = getLocalUsers();
-        if (users.some(u => u.nis.toLowerCase() === nis.toLowerCase())) return showToast('❌ NIS sudah terdaftar!');
-        users.push(payload);
-        localStorage.setItem('amtsilati_users', JSON.stringify(users));
+      authBusy = true;
+      const t0 = Date.now();
+      showLoader('بِسْمِ اللّٰهِ', 'Mengirim pendaftaran...');
+      try {
+        let errMsg = '';
+        if (sb) {
+          const { error } = await sb.from('amtsilati_users').insert([payload]);
+          if (error) errMsg = error.message;
+        } else {
+          const users = getLocalUsers();
+          if (users.some(u => String(u.nis).toLowerCase() === nis.toLowerCase())) {
+            errMsg = 'NIS sudah terdaftar!';
+          } else {
+            users.push(payload);
+            localStorage.setItem('amtsilati_users', JSON.stringify(users));
+          }
+        }
+        await wait(Math.max(0, 900 - (Date.now() - t0)));
+
+        if (errMsg) {
+          await hideLoader();
+          showToast('❌ Gagal daftar: ' + errMsg);
+          return;
+        }
+
+        document.getElementById('entry-status-text').textContent = '✅ Pendaftaran terkirim! Menunggu ACC Ustadz...';
+        await wait(1000);
+        ['reg-nama', 'reg-nis', 'reg-ibu', 'reg-alamat', 'reg-pin'].forEach(id => { document.getElementById(id).value = ''; });
+        toggleAuthMode('login');
+        document.getElementById('login-nis').value = nis;
+        await hideLoader();
+        showToast('✅ Registrasi terkirim! Menunggu persetujuan (ACC) Ustadz.');
+      } catch (e) {
+        await hideLoader();
+        showToast('❌ Terjadi kesalahan jaringan. Coba lagi.');
+      } finally {
+        authBusy = false;
       }
-
-      showToast('✅ Registrasi terkirim! Menunggu persetujuan (ACC) Ustadz.');
-      toggleAuthMode('login');
-      document.getElementById('login-nis').value = nis;
-    }
-
-    function playEntryTransition(userName, callback) {
-      const overlay = document.getElementById('entry-transition');
-      const statusText = document.getElementById('entry-status-text');
-      statusText.textContent = `Ahlan wa sahlan, ${userName}...`;
-      overlay.classList.remove('fade-out', 'hidden');
-
-      setTimeout(async () => {
-        statusText.textContent = 'Menyiapkan qoidah, kitab & modul interaktif...';
-        await callback();
-        overlay.classList.add('fade-out');
-        setTimeout(() => {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('fade-out');
-          smoothScrollTop();
-        }, 440);
-      }, 650);
     }
 
     async function handleLogin() {
+      if (authBusy) return;
       const nis = document.getElementById('login-nis').value.trim();
-      const pass = document.getElementById('login-pass').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
 
-      if (!nis || !pass) return showToast('⚠️ Masukkan NIS dan Password!');
+      if (!nis || !pin) return showToast('⚠️ Masukkan NIS dan PIN!');
+      if (!/^\d{4}$/.test(pin)) return showToast('⚠️ PIN harus 4 angka!');
 
-      let user = null;
-      if (sb) {
-        const { data, error } = await sb
-          .from('amtsilati_users')
-          .select('*')
-          .ilike('nis', nis)
-          .maybeSingle();
+      authBusy = true;
+      const t0 = Date.now();
+      showLoader('السَّلَامُ عَلَيْكُمْ', 'Memeriksa akun...');
+      try {
+        let user = null;
+        let errMsg = '';
 
-        if (error) {
-          return showToast('❌ Error database: ' + error.message);
+        if (sb) {
+          const safeNis = nis.replace(/[%_\\]/g, '\\$&');
+          const { data, error } = await sb.from('amtsilati_users').select('*').ilike('nis', safeNis).maybeSingle();
+          if (error) errMsg = '❌ Error database: ' + error.message;
+          else if (data && String(data.pin) === pin) user = data;
+        } else {
+          user = getLocalUsers().find(u => String(u.nis).toLowerCase() === nis.toLowerCase() && String(u.pin) === pin) || null;
         }
-        if (!data || data.password !== pass) {
-          return showToast('❌ NIS atau Password salah!');
+
+        if (!errMsg && !user) errMsg = '❌ NIS atau PIN salah!';
+        if (!errMsg && user.status === 'pending') errMsg = '⏳ Akun Anda menunggu persetujuan (ACC) dari Ustadz.';
+        if (!errMsg && user.status === 'rejected') errMsg = '❌ Pendaftaran akun Anda ditolak oleh Ustadz.';
+
+        if (errMsg) {
+          await wait(Math.max(0, 500 - (Date.now() - t0)));
+          await hideLoader();
+          showToast(errMsg);
+          return;
         }
-        user = data;
-      } else {
-        const users = getLocalUsers();
-        user = users.find(u => u.nis.toLowerCase() === nis.toLowerCase() && u.password === pass);
-        if (!user) return showToast('❌ NIS atau Password salah!');
-      }
 
-      if (user.status === 'pending') {
-        return showToast('⏳ Akun Anda menunggu persetujuan (ACC) dari Ustadz.');
-      }
-      if (user.status === 'rejected') {
-        return showToast('❌ Pendaftaran akun Anda ditolak oleh Ustadz.');
-      }
+        // PIN tidak ikut disimpan di sesi perangkat
+        const { pin: _pin, ...safeUser } = user;
+        currentUser = safeUser;
+        localStorage.setItem('amtsilati_session', JSON.stringify(safeUser));
 
-      currentUser = user;
-      localStorage.setItem('amtsilati_session', JSON.stringify(user));
+        document.getElementById('entry-title').textContent = 'أَهْلًا وَسَهْلًا بِطَالِبِ الْعِلْمِ';
+        document.getElementById('entry-status-text').textContent = `Ahlan wa sahlan, ${safeUser.nama_lengkap}...`;
+        const t = setTimeout(() => {
+          document.getElementById('entry-status-text').textContent = 'Menyiapkan qoidah, kitab & modul interaktif...';
+        }, 700);
 
-      playEntryTransition(user.nama_lengkap, async () => {
-        await initApp();
-      });
+        await Promise.all([initApp(), wait(1500)]);
+        clearTimeout(t);
+        smoothScrollTop();
+        await hideLoader();
+      } catch (e) {
+        console.error(e);
+        currentUser = null;
+        await hideLoader();
+        showToast('❌ Terjadi kesalahan. Coba lagi.');
+      } finally {
+        authBusy = false;
+      }
     }
 
     function logout() {
@@ -1789,6 +2230,7 @@
       setTimeout(() => {
         localStorage.removeItem('amtsilati_session');
         currentUser = null;
+        document.getElementById('login-pin').value = '';
         tabHistory = ['home'];
         currentTab = 'home';
         notchCurrentCx = null;
@@ -1807,19 +2249,23 @@
       const isUstadz = currentUser.role === 'ustadz';
       document.getElementById('ui-role-badge').textContent = isUstadz ? '🛡️ USTADZ PENGAMPU' : '🎓 THOLIB AMTSILATI';
       document.getElementById('ui-user-name').textContent = currentUser.nama_lengkap;
-      document.getElementById('ui-user-meta').textContent = `NIS: ${currentUser.nis} • Kelas: ${currentUser.kelas}`;
+      const showKelas = !!(currentUser.kelas && currentUser.kelas !== 'Santri');
+      document.getElementById('ui-user-meta').textContent = `NIS: ${currentUser.nis}` + (showKelas ? ` • Kelas: ${currentUser.kelas}` : '');
 
       document.getElementById('nav-ustadz').classList.toggle('hidden', !isUstadz);
       document.getElementById('ustadz-quick-banner').classList.toggle('hidden', !isUstadz);
 
-      document.getElementById('profile-details').innerHTML = `
-        <div><strong>NIS:</strong> ${currentUser.nis}</div>
-        <div><strong>Nama Lengkap:</strong> ${currentUser.nama_lengkap}</div>
-        <div><strong>Peran:</strong> ${currentUser.role.toUpperCase()}</div>
-        <div><strong>Kelas:</strong> ${currentUser.kelas}</div>
-        <div><strong>Nama Ibu:</strong> ${currentUser.nama_ibu}</div>
-        <div><strong>No. WhatsApp:</strong> ${currentUser.no_wa}</div>
-      `;
+      const profRows = [
+        ['NIS', currentUser.nis],
+        ['Nama Lengkap', currentUser.nama_lengkap],
+        ['Peran', String(currentUser.role || 'santri').toUpperCase()]
+      ];
+      if (showKelas) profRows.push(['Kelas', currentUser.kelas]);
+      profRows.push(['Nama Ibu', currentUser.nama_ibu || '-']);
+      if (currentUser.alamat && currentUser.alamat !== '-') profRows.push(['Alamat', currentUser.alamat]);
+      if (currentUser.no_wa && currentUser.no_wa !== '-') profRows.push(['No. WhatsApp', currentUser.no_wa]);
+      document.getElementById('profile-details').innerHTML =
+        profRows.map(([k, v]) => `<div><strong>${k}:</strong> ${esc(v)}</div>`).join('');
 
       tabHistory = ['home'];
       currentTab = 'home';
@@ -1885,6 +2331,10 @@
         quizzesData = FALLBACK_QUIZZES;
         completedIds = JSON.parse(localStorage.getItem('amtsilati_prog_' + currentUser.nis) || '[]');
       }
+
+      const catOrder = { rumus_qoidah: 1, jilid_1: 2, jilid_2: 3, tatimmah: 4 };
+      modulesData = [...modulesData].sort((a, b) =>
+        (catOrder[a.kategori] || 9) - (catOrder[b.kategori] || 9) || (a.urutan || 0) - (b.urutan || 0));
 
       updateProgressUI();
       renderModuleList();
@@ -2067,7 +2517,7 @@
       box.innerHTML = myChats.map(c => `
         <div class="msg-item ${c.pengirim_role === 'ustadz' ? 'msg-ustadz' : 'msg-santri'}">
           <div style="font-size:10px; opacity:0.75; font-weight:700; margin-bottom:2px;">${c.pengirim_role === 'ustadz' ? 'Ustadz' : 'Anda'}</div>
-          <div>${c.pesan}</div>
+          <div>${esc(c.pesan)}</div>
         </div>
       `).join('');
       box.scrollTop = box.scrollHeight;
@@ -2113,34 +2563,36 @@
         box.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Belum ada chat dari santri.</p>`;
         return;
       }
-      box.innerHTML = chatsData.map(c => `
+      box.innerHTML = chatsData.map((c, i) => `
         <div style="border:1px solid var(--border); border-radius:14px; padding:11px; margin-bottom:9px; background:#f8fafc;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span style="font-size:11.5px; font-weight:800; color:var(--emerald-deep);">
-              ${c.pengirim_role === 'ustadz' ? '🛡️ Ustadz → ' + c.santri_nama : '🎓 ' + c.santri_nama + ' (' + c.santri_nis + ')'}
+              ${c.pengirim_role === 'ustadz' ? '🛡️ Ustadz → ' + esc(c.santri_nama) : '🎓 ' + esc(c.santri_nama) + ' (' + esc(c.santri_nis) + ')'}
             </span>
-            <button class="btn-press" onclick="deleteChatByUstadz('${c.id}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 9px; border-radius:8px; font-size:11px; font-weight:700;">Hapus</button>
+            <button class="btn-press" onclick="deleteChatByUstadz(${i})" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 9px; border-radius:8px; font-size:11px; font-weight:700;">Hapus</button>
           </div>
-          <p style="font-size:13px; margin:6px 0 8px; color:var(--text);">${c.pesan}</p>
+          <p style="font-size:13px; margin:6px 0 8px; color:var(--text);">${esc(c.pesan)}</p>
           ${c.pengirim_role === 'santri' ? `
             <div style="display:flex; gap:6px;">
-              <input type="text" id="reply-input-${c.id}" class="form-input" style="padding:7px 10px; font-size:12px;" placeholder="Balas pertanyaan santri..." />
-              <button class="btn-press" onclick="replyChatByUstadz('${c.id}', '${c.santri_nis}', '${c.santri_nama.replace(/'/g, "\\'")}')" style="background:var(--emerald-deep); color:#fef3c7; border:none; padding:0 11px; border-radius:10px; font-size:11.5px; font-weight:700;">Balas</button>
+              <input type="text" id="reply-input-${i}" class="form-input" style="padding:7px 10px; font-size:12px;" placeholder="Balas pertanyaan santri..." />
+              <button class="btn-press" onclick="replyChatByUstadz(${i})" style="background:var(--emerald-deep); color:#fef3c7; border:none; padding:0 11px; border-radius:10px; font-size:11.5px; font-weight:700;">Balas</button>
             </div>
           ` : ''}
         </div>
       `).join('');
     }
 
-    async function replyChatByUstadz(refId, santriNis, santriNama) {
-      const inp = document.getElementById('reply-input-' + refId);
+    async function replyChatByUstadz(idx) {
+      const ref = chatsData[idx];
+      if (!ref) return;
+      const inp = document.getElementById('reply-input-' + idx);
       const balasan = inp ? inp.value.trim() : '';
       if (!balasan) return showToast('⚠️ Tulis balasan terlebih dahulu.');
 
       const row = {
         id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        santri_nis: santriNis,
-        santri_nama: santriNama,
+        santri_nis: ref.santri_nis,
+        santri_nama: ref.santri_nama,
         pengirim_role: 'ustadz',
         pesan: balasan
       };
@@ -2163,8 +2615,11 @@
       await loadChatsData();
     }
 
-    async function deleteChatByUstadz(chatId) {
+    async function deleteChatByUstadz(idx) {
       if (!currentUser || currentUser.role !== 'ustadz') return;
+      const chat = chatsData[idx];
+      if (!chat) return;
+      const chatId = chat.id;
       if (sb) {
         const { error } = await sb.from('amtsilati_chats').delete().eq('id', chatId);
         if (error) return showToast('❌ Gagal menghapus pesan: ' + error.message);
@@ -2177,6 +2632,8 @@
     }
 
     // ==================== FUNGSI SESI USTADZ ====================
+    let ustadzUsersCache = [];
+
     async function loadUstadzDashboard() {
       let users = [];
       if (sb) {
@@ -2185,6 +2642,7 @@
       } else {
         users = getLocalUsers().filter(u => u.role === 'santri');
       }
+      ustadzUsersCache = users;
 
       const pending = users.filter(u => u.status === 'pending');
       document.getElementById('pending-count-text').textContent = pending.length
@@ -2197,27 +2655,34 @@
         return;
       }
 
-      listEl.innerHTML = users.map(s => `
+      listEl.innerHTML = users.map((s, i) => {
+        const kelas = (s.kelas && s.kelas !== 'Santri') ? ` • Kelas: <b>${esc(s.kelas)}</b>` : '';
+        const wa = (s.no_wa && s.no_wa !== '-') ? ` • WA: ${esc(s.no_wa)}` : '';
+        const alamat = (s.alamat && s.alamat !== '-') ? `<br/>Alamat: ${esc(s.alamat)}` : '';
+        return `
         <div style="border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${s.nama_lengkap}</strong>
-            <span class="badge-status ${s.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${s.status.toUpperCase()}</span>
+            <strong>${esc(s.nama_lengkap)}</strong>
+            <span class="badge-status ${s.status === 'approved' ? 'badge-approved' : 'badge-pending'}">${esc(String(s.status).toUpperCase())}</span>
           </div>
           <div style="font-size:12px; color:var(--muted); margin:4px 0;">
-            NIS: <b>${s.nis}</b> • Kelas: <b>${s.kelas}</b><br/>
-            Ibu: ${s.nama_ibu} • WA: ${s.no_wa}
+            NIS: <b>${esc(s.nis)}</b>${kelas}<br/>
+            Ibu: ${esc(s.nama_ibu)}${wa}${alamat}
           </div>
           ${s.status === 'pending' ? `
             <div style="display:flex; gap:8px; margin-top:8px;">
-              <button class="btn-press" onclick="approveSantri('${s.nis}', 'approved')" style="flex:1; background:#059669; color:#fff; border:none; padding:8px; border-radius:10px; font-weight:700; font-size:12px;">✅ ACC Santri</button>
-              <button class="btn-press" onclick="approveSantri('${s.nis}', 'rejected')" style="background:#fee2e2; color:#b91c1c; border:none; padding:8px 12px; border-radius:10px; font-weight:700; font-size:12px;">Tolak</button>
+              <button class="btn-press" onclick="approveSantri(${i}, 'approved')" style="flex:1; background:#059669; color:#fff; border:none; padding:8px; border-radius:10px; font-weight:700; font-size:12px;">✅ ACC Santri</button>
+              <button class="btn-press" onclick="approveSantri(${i}, 'rejected')" style="background:#fee2e2; color:#b91c1c; border:none; padding:8px 12px; border-radius:10px; font-weight:700; font-size:12px;">Tolak</button>
             </div>
           ` : ''}
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
-    async function approveSantri(nis, newStatus) {
+    async function approveSantri(idx, newStatus) {
+      const s = ustadzUsersCache[idx];
+      if (!s) return;
+      const nis = s.nis;
       if (sb) {
         await sb.from('amtsilati_users').update({ status: newStatus }).eq('nis', nis);
       } else {
@@ -2320,15 +2785,52 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    // ---------- Teks tidak bisa diblok di mana saja (kecuali kolom isian agar tetap bisa mengetik) ----------
+    function isEditableTarget(t) {
+      const el = t && t.nodeType === 3 ? t.parentElement : t;
+      return !!(el && el.closest && el.closest('input, textarea'));
+    }
+    document.addEventListener('selectstart', (e) => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+    document.addEventListener('contextmenu', (e) => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+    document.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // ---------- Flash screen tiap membuka app ----------
+    const SPLASH_MIN = 1500;
+    const splashT0 = performance.now();
+
+    async function dismissSplash() {
+      const el = document.getElementById('splash');
+      if (!el) return;
+      const left = SPLASH_MIN - (performance.now() - splashT0);
+      if (left > 0) await wait(left);
+      el.classList.add('hide');
+      setTimeout(() => el.remove(), 600);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (isSupabaseConfigured && window.supabase) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
       applyNightDayUI(localStorage.getItem('amtsilati_night_mode') === '1');
-      const saved = localStorage.getItem('amtsilati_session');
-      if (saved) {
-        currentUser = JSON.parse(saved);
-        initApp();
+
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem('amtsilati_session') || 'null'); } catch (_) {}
+
+      if (saved && saved.nis) {
+        currentUser = saved;
+        try {
+          await initApp();
+        } catch (e) {
+          console.error(e);
+          localStorage.removeItem('amtsilati_session');
+          currentUser = null;
+          document.getElementById('view-app').classList.add('hidden');
+          document.getElementById('view-auth').classList.remove('hidden');
+        }
       } else {
         try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
       }
+      dismissSplash();
     });
   </script>
 </body>
