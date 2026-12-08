@@ -19,7 +19,7 @@
       --gold-lux: #d97706;
       --gold-bright: #f59e0b;
       --gold-soft: #fef3c7;
-      --bg: #f6f4ef;
+      --bg: #f4f6f5;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -30,27 +30,10 @@
       --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    input, textarea, select {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
-      -webkit-touch-callout: default;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #f6f4ef;
+      background: #dfe6e3;
       color: var(--text);
       min-height: 100vh;
       scroll-behavior: smooth;
@@ -63,7 +46,7 @@
     .app-shell {
       width: 100%;
       max-width: 480px;
-      background: #f6f4ef;
+      background: var(--bg);
       min-height: 100vh;
       position: relative;
       box-shadow: 0 24px 70px rgba(6, 78, 59, 0.18);
@@ -122,43 +105,6 @@
     .hidden { display: none !important; }
 
     /* Overlay Animasi Proses Masuk */
-
-    /* Splash Screen saat membuka aplikasi */
-    .splash-overlay {
-      position: fixed;
-      inset: 0;
-      max-width: 480px;
-      margin: 0 auto;
-      background: linear-gradient(145deg, #064e3b 0%, #0f766e 58%, #b45309 138%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 28px;
-      text-align: center;
-      z-index: 260;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .splash-overlay.hide-splash {
-      opacity: 0;
-      transform: scale(1.02);
-      pointer-events: none;
-    }
-    .splash-logo-ring {
-      width: 78px;
-      height: 78px;
-      border-radius: 24px;
-      background: rgba(254, 243, 199, 0.14);
-      border: 2px solid rgba(251, 191, 36, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
-    }
-
     .entry-overlay {
       position: fixed;
       inset: 0;
@@ -727,7 +673,7 @@
       max-width: 480px;
       z-index: 70;
       padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, var(--bg) 72%, rgba(246, 244, 239, 0) 100%);
+      background: linear-gradient(to top, var(--bg) 68%, rgba(244, 246, 245, 0) 100%);
       pointer-events: none;
       transition: background 0.3s var(--ease-lux);
     }
@@ -759,7 +705,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 8px 20px rgba(6, 78, 59, 0.24), inset 0 0 0 2px rgba(217, 119, 6, 0.28);
-      transition: left 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.16s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: left 0.38s var(--ease-bounce), transform 0.3s var(--ease-bounce);
       z-index: 3;
       pointer-events: none;
     }
@@ -1023,18 +969,9 @@
     .badge-approved { background: #d1fae5; color: #065f46; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <div class="app-shell" id="app-shell">
     <div id="toast" class="toast hidden"></div>
-
-    <!-- SPLASH SCREEN SAAT MEMBUKA APLIKASI -->
-    <div id="app-splash" class="splash-overlay">
-      <div class="splash-logo-ring">📖</div>
-      <div class="arab-display" style="font-size:25px; color:#fef3c7; font-weight:700;">طَرِيْقَةُ أَمْثِلَاتِي</div>
-      <div style="font-size:14px; font-weight:800; letter-spacing:0.4px;">Amtsilati Digital</div>
-      <div class="lux-spinner" style="width:36px; height:36px; border-width:3px; margin-top:4px;"></div>
-      <p style="font-size:12px; opacity:0.9;">Memuat aplikasi...</p>
-    </div>
 
     <!-- OVERLAY ANIMASI TRANSISI LOGIN -> APP -->
     <div id="entry-transition" class="entry-overlay hidden">
@@ -1359,7 +1296,7 @@
         <div class="mini-info-popup" onclick="event.stopPropagation()">
           <div class="mini-info-head">
             <div>
-              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.7</span></div>
+              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.5</span></div>
             </div>
             <button class="btn-press" onclick="toggleAppInfoPopup(false)" style="background:rgba(100,116,139,0.16); color:inherit; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
           </div>
@@ -1419,8 +1356,8 @@
     // =========================================================================
     // KONFIGURASI SUPABASE (Ganti dengan URL & ANON KEY dari project Supabase)
     // =========================================================================
-    const SUPABASE_URL = 'https://ldkpkbobzfbtkozydazh.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxka3BrYm9iemZidGtvenlkYXpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTEzNTIsImV4cCI6MjExMjI4NzM1Mn0.VLLXvJs4ybJzLj8ew61eBZbH0f1DqugxjGZ6HGUCahg';
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
     const isSupabaseConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID');
     const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -1477,110 +1414,6 @@
           { kata: 'طَرِيْقًا', arti: 'Suatu jalan', rumus: 'Isim Mufrad (Maf\'ul Bih / objek, dibaca Nashab dengan fathah tanwin)' }
         ],
         catatan_tatimmah: 'Kunci Utama Tatimmah: Tentukan jenis katanya dulu sebelum menerjemahkan!'
-      },
-      {
-        id: 'm_q2', kategori: 'rumus_qoidah', urutan: 2,
-        judul: 'Rumus 2: Ciri-ciri Isim & Fi'il',
-        subjudul: 'Cara praktis membedakan kata benda dan kata kerja',
-        ringkasan_materi: 'Isim dikenali lewat khafad/jer, tanwin, nida' (panggilan), alif-lam, atau isnad. Fi'il dikenali lewat qad, sin/saufa, dan ta' ta'nits sakinah.',
-        teks_arab: 'قَدْ أَفْلَحَ الْمُؤْمِنُوْنَ',
-        bedah_kata: [
-          { kata: 'قَدْ', arti: 'Sungguh', rumus: 'Huruf Tahqiq (biasanya masuk pada fi'il madhi/mudhari)' },
-          { kata: 'أَفْلَحَ', arti: 'Telah beruntung', rumus: 'Fi'il Madhi (kata kerja lampau, mabni fathah)' },
-          { kata: 'الْمُؤْمِنُوْنَ', arti: 'Orang-orang beriman', rumus: 'Isim Jamak Mudzakkar Salim (berakhiran وْنَ, dibaca rafa')' }
-        ],
-        catatan_tatimmah: 'Rumus Cepat: Kalau bisa dimasuki قَدْ atau سَوْفَ, langsung tandai sebagai FI'IL.'
-      },
-      {
-        id: 'm_q3', kategori: 'rumus_qoidah', urutan: 3,
-        judul: 'Rumus 3: Mu'rab & Mabni',
-        subjudul: 'Harakat akhir berubah vs tetap',
-        ringkasan_materi: 'Mu'rab adalah kata yang akhir harakatnya bisa berubah sesuai amil (Rafa', Nashab, Jer). Mabni adalah kata yang akhir harakatnya tetap tidak berubah.',
-        teks_arab: 'هٰذَا كِتَابٌ مُبَارَكٌ',
-        bedah_kata: [
-          { kata: 'هٰذَا', arti: 'Ini', rumus: 'Isim Isyarah (Mabni sukun, kedudukan mubtada)' },
-          { kata: 'كِتَابٌ', arti: 'Kitab', rumus: 'Isim Mufrad (Mu'rab, dibaca rafa' dhammah tanwin)' },
-          { kata: 'مُبَارَكٌ', arti: 'Yang diberkahi', rumus: 'Isim Maf'ul (Na'at/sifat mengikuti kitab)' }
-        ],
-        catatan_tatimmah: 'Rumus Cepat: Dhomir, Isim Isyarah, dan Isim Maushul umumnya MABNI.'
-      },
-      {
-        id: 'm_j1_2', kategori: 'jilid_1', urutan: 5,
-        judul: 'Jilid 1 - Bab 2: Mubtada & Khabar',
-        subjudul: 'Susunan pokok kalimat nominal (Jumlah Ismiyyah)',
-        ringkasan_materi: 'Mubtada adalah isim di awal kalimat yang umumnya dibaca Rafa', sedangkan Khabar adalah penyempurna maknanya yang juga dibaca Rafa'.',
-        teks_arab: 'اَللّٰهُ غَفُوْرٌ رَحِيْمٌ',
-        bedah_kata: [
-          { kata: 'اَللّٰهُ', arti: 'Allah', rumus: 'Mubtada (dibaca rafa' dengan dhammah)' },
-          { kata: 'غَفُوْرٌ', arti: 'Maha Pengampun', rumus: 'Khabar (dibaca rafa' dengan dhammah tanwin)' },
-          { kata: 'رَحِيْمٌ', arti: 'Maha Penyayang', rumus: 'Khabar kedua / sifat (dibaca rafa')' }
-        ],
-        catatan_tatimmah: 'Resep Jilid 1: Kalimat dimulai isim murni tanpa amil nawasikh? Cari pasangan Mubtada + Khabar!'
-      },
-      {
-        id: 'm_j1_3', kategori: 'jilid_1', urutan: 6,
-        judul: 'Jilid 1 - Bab 3: Tanda-tanda I'rab Rafa' & Nashab',
-        subjudul: 'Mengenali tanda asli dan tanda pengganti',
-        ringkasan_materi: 'Tanda asli Rafa' adalah Dhammah (ُ), sedangkan tanda asli Nashab adalah Fathah (َ). Pada isim tertentu seperti Jamak Mudzakkar Salim, rafa' pakai وْ dan nashab/jer pakai يْ.',
-        teks_arab: 'نَصَرَ اللّٰهُ الْمُسْلِمِيْنَ',
-        bedah_kata: [
-          { kata: 'نَصَرَ', arti: 'Telah menolong', rumus: 'Fi'il Madhi (mabni fathah)' },
-          { kata: 'اللّٰهُ', arti: 'Allah', rumus: 'Fa'il / pelaku (dibaca rafa' dhammah)' },
-          { kata: 'الْمُسْلِمِيْنَ', arti: 'Kaum muslimin', rumus: 'Maf'ul Bih / objek (Jamak Mudzakkar Salim, nashab dengan يْ)' }
-        ],
-        catatan_tatimmah: 'Resep Jilid 1: Jangan terkecoh akhiran ـِيْنَ; cek konteksnya apakah nashab atau jer.'
-      },
-      {
-        id: 'm_j2_2', kategori: 'jilid_2', urutan: 8,
-        judul: 'Jilid 2 - Bab 2: Isim Isyarah (Kata Tunjuk)',
-        subjudul: 'Menunjuk jarak dekat dan jarak jauh',
-        ringkasan_materi: 'Isim Isyarah dipakai untuk menunjuk sesuatu, seperti هٰذَا، هٰذِهِ، ذٰلِكَ، تِلْكَ. Isim ber-AL setelah isim isyarah sering menjadi Badal atau 'Athaf Bayan.',
-        teks_arab: 'ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيْهِ',
-        bedah_kata: [
-          { kata: 'ذٰلِكَ', arti: 'Kitab itu / yang itu', rumus: 'Isim Isyarah untuk jarak jauh (Mabni, mubtada)' },
-          { kata: 'الْكِتَابُ', arti: 'Kitab', rumus: 'Isim Mufrad ber-AL (Badal / 'Athaf Bayan, dibaca rafa')' },
-          { kata: 'فِيْهِ', arti: 'Di dalamnya', rumus: 'Huruf Jar فِي + Dhomir Muttashil هُ (majrur)' }
-        ],
-        catatan_tatimmah: 'Resep Jilid 2: Perhatikan muzakkar/muannats-nya (هٰذَا / تِلْكَ untuk muannats).'
-      },
-      {
-        id: 'm_j2_3', kategori: 'jilid_2', urutan: 9,
-        judul: 'Jilid 2 - Bab 3: Isim Maushul (Kata Sambung)',
-        subjudul: 'Penghubung kalimat dengan Shilah Maushul',
-        ringkasan_materi: 'Isim Maushul seperti اَلَّذِيْ، اَلَّتِيْ، الَّذِيْنَ، مَنْ، مَا membutuhkan kalimat penyambung (Shilah Maushul) dan dhomir pengembali ('Aid).',
-        teks_arab: 'اَلْحَمْدُ لِلّٰهِ الَّذِيْ هَدَانَا',
-        bedah_kata: [
-          { kata: 'الَّذِيْ', arti: 'Yang', rumus: 'Isim Maushul Mufrad Mudzakkar (Na'at/sifat bagi lafadz Allah)' },
-          { kata: 'هَدَى', arti: 'Telah memberi petunjuk', rumus: 'Fi'il Madhi Mu'tal Akhir (bagian Shilah Maushul)' },
-          { kata: 'نَا', arti: 'Kami', rumus: 'Dhomir Muttashil (Maf'ul Bih, mabni sukun)' }
-        ],
-        catatan_tatimmah: 'Resep Jilid 2: Setelah اَلَّذِيْ atau اَلَّتِيْ, pasti ada kalimat penjelas yang menyambung maknanya.'
-      },
-      {
-        id: 'm_t_2', kategori: 'tatimmah', urutan: 11,
-        judul: 'Tatimmah 2: Membedakan Fi'il Madhi, Mudhari' & Amr',
-        subjudul: 'Trik cepat membaca kata kerja di kitab kuning',
-        ringkasan_materi: 'Fi'il Madhi menunjukkan waktu lampau, Fi'il Mudhari' menunjukkan sedang/akan terjadi (sering diawali huruf mudhara'ah أ، ن، ي، ت), dan Fi'il Amr menunjukkan perintah.',
-        teks_arab: 'اُطْلُبِ الْعِلْمَ مِنَ الْمَهْدِ إِلَى اللَّحْدِ',
-        bedah_kata: [
-          { kata: 'اُطْلُبْ', arti: 'Tuntutlah', rumus: 'Fi'il Amr (kata kerja perintah, mabni sukun)' },
-          { kata: 'الْعِلْمَ', arti: 'Ilmu', rumus: 'Isim Mufrad (Maf'ul Bih, dibaca nashab fathah)' },
-          { kata: 'مِنَ', arti: 'Dari', rumus: 'Huruf Jar (menyebabkan الْمَهْدِ dibaca jer/kasrah)' }
-        ],
-        catatan_tatimmah: 'Kunci Tatimmah: Kata perintah (Amr) umumnya berharakat sukun di akhirnya jika shahih akhir.'
-      },
-      {
-        id: 'm_t_3', kategori: 'tatimmah', urutan: 12,
-        judul: 'Tatimmah 3: Susunan Idhafah (Mudhaf & Mudhaf Ilaih)',
-        subjudul: 'Menggabungkan dua isim menjadi satu makna kepemilikan/sandaran',
-        ringkasan_materi: 'Pada susunan Idhafah, kata pertama (Mudhaf) tidak boleh memakai AL dan tidak boleh bertanwin, sedangkan kata kedua (Mudhaf Ilaih) selalu dibaca Jer.',
-        teks_arab: 'كِتَابُ اللّٰهِ نُوْرٌ مُبِيْنٌ',
-        bedah_kata: [
-          { kata: 'كِتَابُ', arti: 'Kitab', rumus: 'Mudhaf (tanpa AL & tanwin, mubtada rafa' dhammah)' },
-          { kata: 'اللّٰهِ', arti: 'Allah', rumus: 'Mudhaf Ilaih (dibaca jer kasrah)' },
-          { kata: 'نُوْرٌ', arti: 'Cahaya', rumus: 'Khabar (dibaca rafa' dhammah tanwin)' }
-        ],
-        catatan_tatimmah: 'Kunci Tatimmah: Lihat isim gundul tanpa AL dan tanpa tanwin lalu diikuti isim majrur? Besar kemungkinan itu Idhafah!'
       }
     ];
 
@@ -1672,11 +1505,27 @@
       }
 
       if (notchAnimFrame) cancelAnimationFrame(notchAnimFrame);
-      notchCurrentCx = targetCx;
-      notchAnimFrame = requestAnimationFrame(() => renderNotchShape(targetCx));
+      const startCx = notchCurrentCx;
+      const delta = targetCx - startCx;
+      const duration = 340;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        notchCurrentCx = startCx + delta * ease;
+        renderNotchShape(notchCurrentCx);
+        if (t < 1) {
+          notchAnimFrame = requestAnimationFrame(step);
+        } else {
+          notchCurrentCx = targetCx;
+          renderNotchShape(targetCx);
+        }
+      }
+      notchAnimFrame = requestAnimationFrame(step);
     }
 
-    const APP_VERSION = 'Ver. 1.7';
+    const APP_VERSION = 'Ver. 1.5';
 
     function toggleAppInfoPopup(show) {
       const backdrop = document.getElementById('app-info-backdrop');
@@ -1865,11 +1714,9 @@
         localStorage.setItem('amtsilati_users', JSON.stringify(users));
       }
 
-      playEntryTransition(nama, async () => {
-        toggleAuthMode('login');
-        document.getElementById('login-nis').value = nis;
-        showToast('✅ Registrasi terkirim! Menunggu persetujuan (ACC) Ustadz.');
-      });
+      showToast('✅ Registrasi terkirim! Menunggu persetujuan (ACC) Ustadz.');
+      toggleAuthMode('login');
+      document.getElementById('login-nis').value = nis;
     }
 
     function playEntryTransition(userName, callback) {
@@ -2473,42 +2320,15 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    let _splashDismissed = false;
-    function hideSplashScreen() {
-      if (_splashDismissed) return;
-      _splashDismissed = true;
-      const splash = document.getElementById('app-splash');
-      if (!splash) return;
-      splash.classList.add('hide-splash');
-      setTimeout(() => {
-        splash.classList.add('hidden');
-        updateBottomNavNotch(true);
-      }, 240);
-    }
-
-    // Safety timer: splash screen pasti hilang otomatis paling lambat 750ms
-    setTimeout(hideSplashScreen, 750);
-
-    window.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('DOMContentLoaded', () => {
       applyNightDayUI(localStorage.getItem('amtsilati_night_mode') === '1');
       const saved = localStorage.getItem('amtsilati_session');
       if (saved) {
-        try {
-          currentUser = JSON.parse(saved);
-          if (currentUser && currentUser.nis) {
-            await initApp();
-          } else {
-            currentUser = null;
-            try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
-          }
-        } catch (_) {
-          currentUser = null;
-          try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
-        }
+        currentUser = JSON.parse(saved);
+        initApp();
       } else {
         try { history.replaceState({ amtsilatiAuth: true, mode: 'login' }, '', '#login'); } catch (_) {}
       }
-      setTimeout(hideSplashScreen, 350);
     });
   </script>
 </body>
