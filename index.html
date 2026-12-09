@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Aref+Ruqaa:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <script src="./config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <style>
     :root {
@@ -163,7 +164,7 @@
     /* Auth Screen */
     .auth-hero {
       background: linear-gradient(140deg, var(--emerald-deep) 0%, var(--teal-lux) 62%, var(--gold-lux) 140%);
-      padding: 46px 24px 70px;
+      padding: 34px 24px 32px;
       color: #fff;
       border-bottom-left-radius: 34px;
       border-bottom-right-radius: 34px;
@@ -200,7 +201,7 @@
 
     .auth-card {
       background: var(--card);
-      margin: -42px 20px 28px;
+      margin: 18px 20px 28px;
       padding: 24px 20px;
       border-radius: 26px;
       box-shadow: 0 16px 38px rgba(6, 78, 59, 0.1);
@@ -1044,6 +1045,93 @@
     }
     .badge-pending { background: #fef3c7; color: #b45309; }
     .badge-approved { background: #d1fae5; color: #065f46; }
+
+    /* ================= v1.7: terasa seperti app (tidak ada tarik/bounce ala browser) ================= */
+    html, body { overscroll-behavior-y: none; }
+
+    /* Halaman login/registrasi: header Arab diam di tempat, hanya form yang bisa digulir */
+    body:has(#view-auth:not(.hidden)) {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+    #view-auth {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .auth-hero {
+      flex: none;
+      z-index: 5;
+      box-shadow: 0 10px 26px rgba(6, 78, 59, 0.28);
+    }
+    .auth-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+    }
+
+    /* ================= v1.7: PERBAIKAN MODE GELAP ================= */
+    html.night-mode, body.night-mode { background: #071310; }
+    body.night-mode {
+      --muted: #cbd5e1;
+      --text: #f1f5f9;
+      --border: #2a4a3f;
+      --bg: #0c1f1a;
+    }
+
+    /* Teks yang warnanya ditulis langsung (inline) di HTML */
+    body.night-mode [style*="color:var(--emerald-deep)"],
+    body.night-mode [style*="color: var(--emerald-deep)"] { color: #fef3c7 !important; }
+    body.night-mode [style*="color:var(--emerald-mid)"] { color: #6ee7b7 !important; }
+    body.night-mode span[style*="color:#b45309"] { color: #f59e0b !important; }
+    body.night-mode [style*="color:#334155"] { color: #e2e8f0 !important; }
+    body.night-mode [style*="background:#f8fafc"] { background: #0c1f1a !important; }
+    body.night-mode [style*="background:var(--emerald-deep)"] { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.5); }
+
+    body.night-mode .form-label { color: #f1f5f9; }
+    body.night-mode .form-input::placeholder { color: #7c9b90; }
+    body.night-mode .auth-switch a { color: #6ee7b7; }
+    body.night-mode .mini-info-head { border-bottom-color: #2a4a3f; }
+
+    body.night-mode .arab-stage {
+      background: linear-gradient(135deg, #0f2a23, #1b2b1f);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    body.night-mode .word-chip {
+      background: #0c1f1a;
+      color: #f1f5f9;
+      border-color: #2a4a3f;
+    }
+    body.night-mode .word-chip.active,
+    body.night-mode .word-chip:hover {
+      background: #064e3b;
+      color: #fef3c7;
+      border-color: var(--gold-lux);
+    }
+    body.night-mode .tatimmah-box {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border-left-color: var(--gold-bright);
+    }
+    body.night-mode .quiz-opt.correct { background: #064e3b; border-color: #34d399; color: #d1fae5; }
+    body.night-mode .quiz-opt.wrong { background: #4c1d1d; border-color: #f87171; color: #fecaca; }
+
+    body.night-mode .chat-popup { background: #132c25; border-color: rgba(245, 158, 11, 0.35); }
+    body.night-mode .chat-messages { background: #0c1f1a; }
+    body.night-mode .chat-popup-foot { background: #132c25; border-top-color: #2a4a3f; }
+    body.night-mode .msg-ustadz { background: #3a2f12; color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+
+    body.night-mode .badge-pending { background: #4a3410; color: #fcd34d; }
+    body.night-mode .badge-approved { background: #064e3b; color: #a7f3d0; }
+    body.night-mode .fab-circle-item { background: #132c25; color: #fef3c7; }
+    body.night-mode .fab-circle-item:hover { background: #064e3b; }
+    body.night-mode .fab-backdrop { background: rgba(0, 0, 0, 0.35); }
   </style>
 </head>
 <body>
@@ -1071,10 +1159,11 @@
     <div id="view-auth" class="screen">
       <div class="auth-hero">
         <div class="brand-badge arab-display">📖 طَرِيْقَةُ أَمْثِلَاتِي</div>
-        <h1 class="arab-display" style="font-size:27px; font-weight:700; line-height:1.3; color:#fef3c7;">Belajar Baca Kitab Kuning Jadi Mudah & Cepat</h1>
+        <h1 class="arab-display" style="font-size:24px; font-weight:700; line-height:1.3; color:#fef3c7;">Belajar Baca Kitab Kuning Jadi Mudah & Cepat</h1>
         <p style="font-size:13px; opacity:0.92; margin-top:6px;">Penguasaan Rumus Qoidah, Kitab Jilid 1–2 & Resep Tatimmah</p>
       </div>
 
+      <div class="auth-scroll" id="auth-scroll">
       <!-- FORM LOGIN -->
       <div id="box-login" class="auth-card stagger-1">
         <h3 class="arab-display" style="font-size:21px; font-weight:700; margin-bottom:4px; color:var(--emerald-deep);">Masuk Akun</h3>
@@ -1127,6 +1216,7 @@
           Sudah punya akun & sudah di-ACC? <a onclick="toggleAuthMode('login')">Kembali ke Login</a>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- ==================== 2. APLIKASI UTAMA (SANTRI & USTADZ) ==================== -->
@@ -1152,7 +1242,7 @@
           <div class="hero-progress stagger-1">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span class="arab-display" style="font-size:15px; font-weight:700; color:var(--emerald-deep);">🎯 TARGET KHATAM AMTSILATI</span>
-              <span id="ui-progress-pct" style="font-size:13px; font-weight:800; color:var(--gold-lux);">0%</span>
+              <span id="ui-progress-pct" style="font-size:13px; font-weight:800; color:#b45309;">0%</span>
             </div>
             <div class="progress-track">
               <div id="ui-progress-bar" class="progress-fill" style="width: 0%;"></div>
@@ -1162,7 +1252,7 @@
 
           <div class="section-title stagger-2">
             <span class="arab-display">Kurikulum Metode Amtsilati</span>
-            <span style="font-size:11px; font-weight:700; color:var(--gold-lux);">Interaktif</span>
+            <span style="font-size:11px; font-weight:700; color:#b45309;">Interaktif</span>
           </div>
 
           <div class="subject-grid stagger-2">
@@ -1367,13 +1457,13 @@
         <div class="mini-info-popup" onclick="event.stopPropagation()">
           <div class="mini-info-head">
             <div>
-              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.6</span></div>
+              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.7</span></div>
             </div>
             <button class="btn-press" onclick="toggleAppInfoPopup(false)" style="background:rgba(100,116,139,0.16); color:inherit; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
           </div>
           <div class="mini-info-list">
-            <div style="margin-bottom:8px;"><strong>Ditambahkan;</strong> flash screen saat membuka app, animasi loading login &amp; registrasi, login/registrasi dengan PIN 4 angka, serta materi baru Qaidah, Jilid 1, Jilid 2 &amp; Tatimmah beserta soal latihannya.</div>
-            <div><strong>Diperbaiki;</strong> teks tidak bisa diblok, animasi dock lebih ringan &amp; halus, label menu tidak tertutup, dan keamanan tampilan data.</div>
+            <div style="margin-bottom:8px;"><strong>Ditambahkan;</strong> terhubung ke server (Supabase): akun, persetujuan Ustadz, chat, dan progres belajar tersimpan online dengan aman.</div>
+            <div><strong>Diperbaiki;</strong> header login &amp; registrasi kini tetap di tempat (tidak ikut bergeser), tampilan mode gelap diperjelas di semua halaman, dan tarik-layar ala browser dimatikan.</div>
           </div>
         </div>
       </div>
@@ -1427,8 +1517,9 @@
     // =========================================================================
     // KONFIGURASI SUPABASE (Ganti dengan URL & ANON KEY dari project Supabase)
     // =========================================================================
-    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const APP_CFG = window.AMTSILATI_CONFIG || {};
+    const SUPABASE_URL = APP_CFG.SUPABASE_URL || 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = APP_CFG.SUPABASE_ANON_KEY || 'YOUR_SUPABASE_ANON_KEY';
     const isSupabaseConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID');
     let sb = null; // dibuat setelah halaman siap (library Supabase dimuat dengan defer)
 
@@ -1914,7 +2005,7 @@
       step(startTime);
     }
 
-    const APP_VERSION = 'Ver. 1.6';
+    const APP_VERSION = 'Ver. 1.7';
 
     function toggleAppInfoPopup(show) {
       const backdrop = document.getElementById('app-info-backdrop');
@@ -1926,6 +2017,8 @@
 
     function applyNightDayUI(isNight) {
       document.body.classList.toggle('night-mode', isNight);
+      document.documentElement.classList.toggle('night-mode', isNight);
+      document.documentElement.style.colorScheme = isNight ? 'dark' : 'light';
       const btn = document.getElementById('btn-theme-toggle');
       if (btn) btn.textContent = isNight ? '☀️' : '🌙';
       applyNotchTheme();
@@ -1942,6 +2035,8 @@
 
     function smoothScrollTop() {
       window.scrollTo(0, 0); // instan: scroll animasi membuat perpindahan tab terasa berat
+      const as = document.getElementById('auth-scroll');
+      if (as) as.scrollTop = 0;
     }
 
     function showToast(msg) {
@@ -2100,6 +2195,23 @@
 
     let authBusy = false;
 
+    // Pesan ramah untuk kegagalan jaringan / server
+    function friendlyError(error) {
+      const m = String((error && error.message) || error || '');
+      if (/failed to fetch|networkerror|network request|load failed/i.test(m)) {
+        return 'Tidak ada koneksi internet. Coba lagi.';
+      }
+      return m;
+    }
+
+    function serverUnavailable() {
+      if (isSupabaseConfigured && !sb) {
+        showToast('❌ Belum terhubung ke server. Periksa internet lalu buka ulang aplikasi.');
+        return true;
+      }
+      return false;
+    }
+
     async function handleRegister() {
       if (authBusy) return;
       const nama = document.getElementById('reg-nama').value.trim();
@@ -2114,6 +2226,7 @@
       if (!/^\d{4}$/.test(pin)) {
         return showToast('⚠️ PIN harus tepat 4 angka!');
       }
+      if (serverUnavailable()) return;
 
       const payload = {
         nis, nama_lengkap: nama, nama_ibu: ibu, alamat, pin,
@@ -2126,12 +2239,14 @@
       try {
         let errMsg = '';
         if (sb) {
-          const { error } = await sb.from('amtsilati_users').insert([payload]);
-          if (error) errMsg = error.message;
+          const { error } = await sb.rpc('amtsilati_register', {
+            p_nis: nis, p_nama: nama, p_ibu: ibu, p_alamat: alamat, p_pin: pin
+          });
+          if (error) errMsg = friendlyError(error);
         } else {
           const users = getLocalUsers();
           if (users.some(u => String(u.nis).toLowerCase() === nis.toLowerCase())) {
-            errMsg = 'NIS sudah terdaftar!';
+            errMsg = 'NIS sudah terdaftar';
           } else {
             users.push(payload);
             localStorage.setItem('amtsilati_users', JSON.stringify(users));
@@ -2154,7 +2269,7 @@
         showToast('✅ Registrasi terkirim! Menunggu persetujuan (ACC) Ustadz.');
       } catch (e) {
         await hideLoader();
-        showToast('❌ Terjadi kesalahan jaringan. Coba lagi.');
+        showToast('❌ ' + friendlyError(e));
       } finally {
         authBusy = false;
       }
@@ -2167,6 +2282,7 @@
 
       if (!nis || !pin) return showToast('⚠️ Masukkan NIS dan PIN!');
       if (!/^\d{4}$/.test(pin)) return showToast('⚠️ PIN harus 4 angka!');
+      if (serverUnavailable()) return;
 
       authBusy = true;
       const t0 = Date.now();
@@ -2176,17 +2292,23 @@
         let errMsg = '';
 
         if (sb) {
-          const safeNis = nis.replace(/[%_\\]/g, '\\$&');
-          const { data, error } = await sb.from('amtsilati_users').select('*').ilike('nis', safeNis).maybeSingle();
-          if (error) errMsg = '❌ Error database: ' + error.message;
-          else if (data && String(data.pin) === pin) user = data;
+          const { data, error } = await sb.rpc('amtsilati_login', { p_nis: nis, p_pin: pin });
+          if (error) {
+            const m = friendlyError(error);
+            if (m === 'PENDING') errMsg = '⏳ Akun Anda menunggu persetujuan (ACC) dari Ustadz.';
+            else if (m === 'REJECTED') errMsg = '❌ Pendaftaran akun Anda ditolak oleh Ustadz.';
+            else errMsg = '❌ ' + m;
+          } else {
+            user = data;
+          }
         } else {
           user = getLocalUsers().find(u => String(u.nis).toLowerCase() === nis.toLowerCase() && String(u.pin) === pin) || null;
+          if (!user) errMsg = '❌ NIS atau PIN salah!';
+          else if (user.status === 'pending') errMsg = '⏳ Akun Anda menunggu persetujuan (ACC) dari Ustadz.';
+          else if (user.status === 'rejected') errMsg = '❌ Pendaftaran akun Anda ditolak oleh Ustadz.';
         }
 
         if (!errMsg && !user) errMsg = '❌ NIS atau PIN salah!';
-        if (!errMsg && user.status === 'pending') errMsg = '⏳ Akun Anda menunggu persetujuan (ACC) dari Ustadz.';
-        if (!errMsg && user.status === 'rejected') errMsg = '❌ Pendaftaran akun Anda ditolak oleh Ustadz.';
 
         if (errMsg) {
           await wait(Math.max(0, 500 - (Date.now() - t0)));
@@ -2195,8 +2317,8 @@
           return;
         }
 
-        // PIN tidak ikut disimpan di sesi perangkat
-        const { pin: _pin, ...safeUser } = user;
+        // PIN tidak pernah disimpan di perangkat; sesi memakai token dari server (mode server)
+        const { pin: _pin, pin_hash: _ph, ...safeUser } = user;
         currentUser = safeUser;
         localStorage.setItem('amtsilati_session', JSON.stringify(safeUser));
 
@@ -2214,7 +2336,7 @@
         console.error(e);
         currentUser = null;
         await hideLoader();
-        showToast('❌ Terjadi kesalahan. Coba lagi.');
+        showToast('❌ ' + friendlyError(e));
       } finally {
         authBusy = false;
       }
@@ -2228,6 +2350,9 @@
       appView.classList.add('screen-exit');
 
       setTimeout(() => {
+        if (sb && currentUser && currentUser.token) {
+          sb.rpc('amtsilati_logout', { p_token: currentUser.token }).then(() => {}, () => {});
+        }
         localStorage.removeItem('amtsilati_session');
         currentUser = null;
         document.getElementById('login-pin').value = '';
@@ -2317,14 +2442,23 @@
       openCategory(cat);
     }
 
+    function mergeById(base, extra) {
+      const map = new Map(base.map(x => [String(x.id), x]));
+      (Array.isArray(extra) ? extra : []).forEach(x => map.set(String(x.id), x));
+      return Array.from(map.values());
+    }
+
     async function loadContentData() {
       if (sb) {
-        const { data: mods } = await sb.from('amtsilati_modules').select('*').order('urutan', { ascending: true });
-        const { data: qzs } = await sb.from('amtsilati_quizzes').select('*');
-        const { data: prog } = await sb.from('amtsilati_progress').select('module_id').eq('nis', currentUser.nis);
-        modulesData = (mods && mods.length) ? mods : FALLBACK_MODULES;
-        quizzesData = (qzs && qzs.length) ? qzs : FALLBACK_QUIZZES;
-        completedIds = (prog || []).map(p => p.module_id);
+        const [mRes, qRes, pRes] = await Promise.all([
+          sb.from('amtsilati_modules').select('*'),
+          sb.from('amtsilati_quizzes').select('*'),
+          sb.rpc('amtsilati_progress_get', { p_token: currentUser.token })
+        ]);
+        // Materi bawaan aplikasi + materi tambahan Ustadz dari database
+        modulesData = mergeById(FALLBACK_MODULES, mRes.data);
+        quizzesData = mergeById(FALLBACK_QUIZZES, qRes.data);
+        completedIds = Array.isArray(pRes.data) ? pRes.data : [];
       } else {
         const customMods = JSON.parse(localStorage.getItem('amtsilati_custom_mods') || '[]');
         modulesData = [...FALLBACK_MODULES, ...customMods];
@@ -2435,7 +2569,8 @@
       if (!completedIds.includes(activeModule.id)) {
         completedIds.push(activeModule.id);
         if (sb) {
-          await sb.from('amtsilati_progress').upsert([{ nis: currentUser.nis, module_id: activeModule.id, selesai: true }]);
+          const { error } = await sb.rpc('amtsilati_progress_set', { p_token: currentUser.token, p_module_id: String(activeModule.id) });
+          if (error) showToast('⚠️ Progres belum tersimpan di server: ' + friendlyError(error));
         } else {
           localStorage.setItem('amtsilati_prog_' + currentUser.nis, JSON.stringify(completedIds));
         }
@@ -2495,8 +2630,8 @@
 
     async function loadChatsData() {
       if (sb) {
-        const { data } = await sb.from('amtsilati_chats').select('*').order('created_at', { ascending: true });
-        chatsData = data || [];
+        const { data } = await sb.rpc('amtsilati_chats_get', { p_token: currentUser.token });
+        chatsData = Array.isArray(data) ? data : [];
       } else {
         chatsData = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]');
       }
@@ -2525,29 +2660,21 @@
 
     async function sendSantriQuestion() {
       const input = document.getElementById('santri-chat-input');
-      const pesan = input.value.trim();
+      const pesan = input.value.trim().slice(0, 1000);
       if (!pesan || !currentUser) return;
 
-      const row = {
-        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        santri_nis: currentUser.nis,
-        santri_nama: currentUser.nama_lengkap,
-        pengirim_role: 'santri',
-        pesan
-      };
-
       if (sb) {
-        const { data, error } = await sb.from('amtsilati_chats').insert([{
-          santri_nis: row.santri_nis,
-          santri_nama: row.santri_nama,
-          pengirim_role: 'santri',
-          pesan: row.pesan
-        }]).select();
-        if (error) return showToast('❌ Gagal mengirim pesan: ' + error.message);
-        if (data && data[0]) row.id = data[0].id;
+        const { error } = await sb.rpc('amtsilati_chat_send', { p_token: currentUser.token, p_pesan: pesan });
+        if (error) return showToast('❌ Gagal mengirim pesan: ' + friendlyError(error));
       } else {
         const list = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]');
-        list.push(row);
+        list.push({
+          id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          santri_nis: currentUser.nis,
+          santri_nama: currentUser.nama_lengkap,
+          pengirim_role: 'santri',
+          pesan
+        });
         localStorage.setItem('amtsilati_chats', JSON.stringify(list));
       }
 
@@ -2598,13 +2725,8 @@
       };
 
       if (sb) {
-        const { error } = await sb.from('amtsilati_chats').insert([{
-          santri_nis: row.santri_nis,
-          santri_nama: row.santri_nama,
-          pengirim_role: 'ustadz',
-          pesan: row.pesan
-        }]);
-        if (error) return showToast('❌ Gagal membalas: ' + error.message);
+        const { error } = await sb.rpc('amtsilati_chat_reply', { p_token: currentUser.token, p_santri_nis: row.santri_nis, p_pesan: row.pesan });
+        if (error) return showToast('❌ Gagal membalas: ' + friendlyError(error));
       } else {
         const list = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]');
         list.push(row);
@@ -2621,8 +2743,8 @@
       if (!chat) return;
       const chatId = chat.id;
       if (sb) {
-        const { error } = await sb.from('amtsilati_chats').delete().eq('id', chatId);
-        if (error) return showToast('❌ Gagal menghapus pesan: ' + error.message);
+        const { error } = await sb.rpc('amtsilati_chat_delete', { p_token: currentUser.token, p_id: chatId });
+        if (error) return showToast('❌ Gagal menghapus pesan: ' + friendlyError(error));
       } else {
         const list = JSON.parse(localStorage.getItem('amtsilati_chats') || '[]').filter(item => String(item.id) !== String(chatId));
         localStorage.setItem('amtsilati_chats', JSON.stringify(list));
@@ -2637,8 +2759,9 @@
     async function loadUstadzDashboard() {
       let users = [];
       if (sb) {
-        const { data } = await sb.from('amtsilati_users').select('*').eq('role', 'santri').order('created_at', { ascending: false });
-        users = data || [];
+        const { data, error } = await sb.rpc('amtsilati_list_santri', { p_token: currentUser.token });
+        if (error) showToast('❌ ' + friendlyError(error));
+        users = Array.isArray(data) ? data : [];
       } else {
         users = getLocalUsers().filter(u => u.role === 'santri');
       }
@@ -2684,7 +2807,8 @@
       if (!s) return;
       const nis = s.nis;
       if (sb) {
-        await sb.from('amtsilati_users').update({ status: newStatus }).eq('nis', nis);
+        const { error } = await sb.rpc('amtsilati_set_status', { p_token: currentUser.token, p_nis: nis, p_status: newStatus });
+        if (error) return showToast('❌ ' + friendlyError(error));
       } else {
         const users = getLocalUsers().map(u => u.nis === nis ? { ...u, status: newStatus } : u);
         localStorage.setItem('amtsilati_users', JSON.stringify(users));
@@ -2713,7 +2837,11 @@
       };
 
       if (sb) {
-        await sb.from('amtsilati_modules').insert([payload]);
+        const { error } = await sb.rpc('amtsilati_add_module', {
+          p_token: currentUser.token, p_kategori: kategori, p_judul: judul,
+          p_ringkasan: ringkasan_materi, p_teks_arab: teks_arab, p_tatimmah: catatan_tatimmah
+        });
+        if (error) return showToast('❌ Gagal menyimpan materi: ' + friendlyError(error));
       } else {
         payload.id = 'custom_' + Date.now();
         const saved = JSON.parse(localStorage.getItem('amtsilati_custom_mods') || '[]');
@@ -2815,6 +2943,19 @@
 
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem('amtsilati_session') || 'null'); } catch (_) {}
+
+      if (sb && saved) {
+        if (!saved.token) {
+          saved = null; // sesi lama dari mode lokal tidak berlaku di mode server
+        } else {
+          try {
+            const { data, error } = await sb.rpc('amtsilati_session', { p_token: saved.token });
+            if (!error) saved = data || null; // berisi profil terbaru + token
+          } catch (_) { /* offline: pakai sesi yang tersimpan */ }
+        }
+        if (saved) localStorage.setItem('amtsilati_session', JSON.stringify(saved));
+        else localStorage.removeItem('amtsilati_session');
+      }
 
       if (saved && saved.nis) {
         currentUser = saved;
