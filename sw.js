@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amtsilati-pwa-v3';
+const CACHE_NAME = 'amtsilati-pwa-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './config.js'];
 
 self.addEventListener('install', (e) => {

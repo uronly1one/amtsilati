@@ -605,11 +605,12 @@
       opacity: 1;
       transform: translateY(0) scale(1);
     }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(5) { transition-delay: 0.00s; }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(4) { transition-delay: 0.04s; }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(3) { transition-delay: 0.08s; }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(2) { transition-delay: 0.12s; }
-    .fab-stack-wrap.open .fab-circle-item:nth-child(1) { transition-delay: 0.16s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(6) { transition-delay: 0.00s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(5) { transition-delay: 0.04s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(4) { transition-delay: 0.08s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(3) { transition-delay: 0.12s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(2) { transition-delay: 0.16s; }
+    .fab-stack-wrap.open .fab-circle-item:nth-child(1) { transition-delay: 0.20s; }
 
     /* Tutup berurutan dari atas ke bawah */
     .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(1) { transition-delay: 0.00s; }
@@ -617,6 +618,7 @@
     .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(3) { transition-delay: 0.04s; }
     .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(4) { transition-delay: 0.06s; }
     .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(5) { transition-delay: 0.08s; }
+    .fab-stack-wrap:not(.open) .fab-circle-item:nth-child(6) { transition-delay: 0.10s; }
 
     .fab-trigger-btn {
       width: 50px;
@@ -1132,6 +1134,132 @@
     body.night-mode .fab-circle-item { background: #132c25; color: #fef3c7; }
     body.night-mode .fab-circle-item:hover { background: #064e3b; }
     body.night-mode .fab-backdrop { background: rgba(0, 0, 0, 0.35); }
+
+    /* ================= v1.8: KITAB SHORFIYAH ================= */
+    .subject-card.sh-card { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+    .subject-card.sh-card .subject-icon { margin-bottom: 0; flex-shrink: 0; }
+
+    #learn-custom { margin-top: 6px; }
+    .sh-ar { font-family: 'Amiri', serif; direction: rtl; line-height: 1.9; }
+    .sh-box {
+      background: #f8faf9; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-top: 12px;
+    }
+    .sh-h { font-size: 15px; font-weight: 800; color: var(--emerald-deep); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sh-badge { font-size: 10.5px; font-weight: 800; background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; }
+    .sh-p { font-size: 13px; line-height: 1.65; color: var(--text); margin: 6px 0; }
+    .sh-note { font-size: 11.5px; line-height: 1.55; color: var(--muted); margin-top: 8px; }
+    .sh-two { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+    .sh-mini { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; line-height: 1.5; color: var(--text); }
+    .sh-mini b { color: var(--emerald-deep); font-size: 13.5px; }
+    .sh-mini span { color: var(--muted); }
+    .sh-mini-ar { font-size: 24px; color: var(--emerald-mid); text-align: right; }
+
+    .sh-bina { display: flex; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--border); }
+    .sh-bina-no { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--emerald-deep); color: #fef3c7; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .sh-bina-body { flex: 1; min-width: 0; }
+    .sh-bina-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sh-bina-top b { font-size: 14px; color: var(--emerald-deep); }
+    .sh-bina-ar { font-size: 22px; color: var(--emerald-mid); }
+    .sh-bina-ket { font-size: 12.5px; color: var(--text); line-height: 1.5; margin: 2px 0; }
+    .sh-bina-contoh { font-size: 22px; color: #92400e; text-align: right; }
+
+    .sh-ilal { padding: 10px 0; border-top: 1px dashed var(--border); }
+    .sh-ilal-t { font-size: 11px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: .4px; }
+    .sh-ilal-u { font-size: 12.5px; }
+
+    .sh-chain { display: flex; flex-wrap: wrap; direction: rtl; align-items: center; justify-content: flex-start; gap: 6px; margin: 8px 0; }
+    .sh-chip { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 2px 12px; font-size: 24px; color: var(--text); }
+    .sh-chain .sh-chip:last-child { background: var(--emerald-deep); color: #fef3c7; border-color: var(--gold-lux); }
+    .sh-arrow { direction: ltr; font-size: 16px; font-weight: 800; color: #b45309; }
+
+    .sh-acc { background: #fff; border: 1px solid var(--border); border-radius: 14px; margin-top: 8px; overflow: hidden; }
+    .sh-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; color: var(--emerald-deep); }
+    .sh-acc > summary::-webkit-details-marker { display: none; }
+    .sh-acc > summary::after { content: '▾'; margin-left: auto; font-size: 14px; color: var(--muted); transition: transform .2s ease; }
+    .sh-acc[open] > summary::after { transform: rotate(180deg); }
+    .sh-acc[open] > summary { border-bottom: 1px solid var(--border); }
+    .sh-acc-body { padding: 10px 14px 14px; }
+    .sh-no { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--emerald-deep); color: #fef3c7; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .sh-sum { font-size: 13.5px; }
+    .sh-hadlaroh { margin-top: 12px; }
+    .sh-hadlaroh-ar { font-size: 22px; line-height: 2.3; color: var(--text); text-align: right; }
+
+    .sh-step { font-size: 13px; line-height: 1.6; color: var(--text); margin: 8px 0; }
+    .sh-ol { margin: 6px 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .sh-mk { padding: 10px 0; border-top: 1px dashed var(--border); }
+    .sh-mk:first-child { border-top: none; }
+    .sh-mk-ar { font-size: 22px; color: var(--emerald-mid); text-align: right; }
+    .sh-mk-jw { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; }
+    .sh-mk-id { font-size: 13px; color: var(--text); line-height: 1.5; font-weight: 600; }
+    .sh-mk-ist { display: flex; gap: 12px; align-items: center; }
+    .sh-mk-ist-l { flex: 0 0 38%; display: flex; flex-direction: column; align-items: flex-end; }
+    .sh-mk-ist-l small { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .sh-mk-ist-r { flex: 1; min-width: 0; }
+    .sh-wazan { font-size: 18px; color: #92400e; text-align: right; }
+
+    .sh-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sh-seg-btn { border: 1.5px solid var(--border); background: #fff; border-radius: 14px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 0; color: var(--text); cursor: pointer; font-family: inherit; }
+    .sh-seg-btn .sh-ar { font-size: 28px; line-height: 1.7; color: var(--emerald-mid); }
+    .sh-seg-btn small { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .sh-seg-btn.active { background: var(--emerald-deep); border-color: var(--gold-lux); }
+    .sh-seg-btn.active .sh-ar, .sh-seg-btn.active small { color: #fef3c7; }
+    .sh-seg-ket { font-size: 12.5px; }
+
+    .sh-grp { margin-top: 10px; }
+    .sh-grp-t { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 5px; }
+    .sh-grp-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sh-dl-btn { border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: 4px 4px 5px; display: flex; flex-direction: column; align-items: center; color: var(--text); cursor: pointer; font-family: inherit; min-height: 52px; justify-content: center; }
+    .sh-dl-btn .sh-ar { font-size: 21px; line-height: 1.6; color: var(--emerald-mid); }
+    .sh-dl-btn small { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .sh-dl-btn.active { background: var(--emerald-deep); border-color: var(--gold-lux); }
+    .sh-dl-btn.active .sh-ar, .sh-dl-btn.active small { color: #fef3c7; }
+
+    .sh-detail { margin-top: 14px; border: 1.5px solid rgba(217, 119, 6, .45); border-radius: 16px; background: #fff; padding: 12px; }
+    .sh-dl-head { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+    .sh-dl-ar { font-size: 34px; color: var(--emerald-deep); min-width: 74px; text-align: center; background: #fef3c7; border-radius: 12px; padding: 0 8px; line-height: 1.7; }
+    .sh-dl-head b { display: block; font-size: 14.5px; color: var(--text); }
+    .sh-dl-head span { font-size: 11.5px; color: var(--muted); }
+    .sh-row { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--border); }
+    .sh-row:last-child { border-bottom: none; }
+    .sh-row-l { flex: 0 0 76px; display: flex; flex-direction: column; gap: 2px; }
+    .sh-row-l small { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .sh-tag { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 8px; }
+    .sh-row-r { flex: 1; min-width: 0; }
+    .sh-row-ar { font-size: 26px; text-align: right; color: var(--text); }
+    .sh-row-id { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .sh-row-empty .sh-row-id { font-style: italic; }
+    .t-madli .sh-tag { background: #d1fae5; color: #065f46; }
+    .t-mudlori .sh-tag { background: #ccfbf1; color: #115e59; }
+    .t-fail .sh-tag { background: #fef3c7; color: #92400e; }
+    .t-maful .sh-tag { background: #ede9fe; color: #5b21b6; }
+    .t-amar .sh-tag { background: #dbeafe; color: #1e40af; }
+    .t-nahi .sh-tag { background: #fee2e2; color: #991b1b; }
+    .sh-cat-item { padding: 8px 0; border-top: 1px dashed var(--border); }
+    .sh-cat-item:first-child { border-top: none; }
+
+    /* ---- Mode gelap Shorfiyah ---- */
+    body.night-mode .sh-box { background: #0f2620; border-color: #2a4a3f; }
+    body.night-mode .sh-h { color: #fef3c7; }
+    body.night-mode .sh-badge { background: #4a3410; color: #fcd34d; }
+    body.night-mode .sh-mini, body.night-mode .sh-acc, body.night-mode .sh-detail,
+    body.night-mode .sh-seg-btn, body.night-mode .sh-dl-btn, body.night-mode .sh-chip { background: #132c25; border-color: #2a4a3f; }
+    body.night-mode .sh-mini b, body.night-mode .sh-bina-top b, body.night-mode .sh-acc > summary { color: #fef3c7; }
+    body.night-mode .sh-mini-ar, body.night-mode .sh-bina-ar, body.night-mode .sh-mk-ar,
+    body.night-mode .sh-seg-btn .sh-ar, body.night-mode .sh-dl-btn .sh-ar { color: #6ee7b7; }
+    body.night-mode .sh-bina-contoh, body.night-mode .sh-wazan, body.night-mode .sh-ilal-t, body.night-mode .sh-arrow { color: #fbbf24; }
+    body.night-mode .sh-chain .sh-chip:last-child { background: #064e3b; color: #fef3c7; border-color: var(--gold-lux); }
+    body.night-mode .sh-seg-btn.active, body.night-mode .sh-dl-btn.active { background: #064e3b; border-color: var(--gold-lux); }
+    body.night-mode .sh-seg-btn.active .sh-ar, body.night-mode .sh-seg-btn.active small,
+    body.night-mode .sh-dl-btn.active .sh-ar, body.night-mode .sh-dl-btn.active small { color: #fef3c7; }
+    body.night-mode .sh-dl-ar { background: #3a2f12; color: #fde68a; }
+    body.night-mode .sh-no, body.night-mode .sh-bina-no { background: #064e3b; }
+    body.night-mode .t-madli .sh-tag { background: #064e3b; color: #a7f3d0; }
+    body.night-mode .t-mudlori .sh-tag { background: #134e4a; color: #99f6e4; }
+    body.night-mode .t-fail .sh-tag { background: #4a3410; color: #fcd34d; }
+    body.night-mode .t-maful .sh-tag { background: #3b2a6b; color: #ddd6fe; }
+    body.night-mode .t-amar .sh-tag { background: #1e3a8a; color: #bfdbfe; }
+    body.night-mode .t-nahi .sh-tag { background: #4c1d1d; color: #fecaca; }
   </style>
 </head>
 <body>
@@ -1276,6 +1404,13 @@
               <h4 class="arab-display">Tatimmah</h4>
               <p>Resep praktis penerapan jilid ke teks kitab gundul</p>
             </div>
+            <div class="subject-card sh-card btn-press" onclick="openCategory('shorfiyah')">
+              <div class="subject-icon" style="background:#dbeafe; color:#1e40af;">📚</div>
+              <div>
+                <h4 class="arab-display">Kitab Shorfiyah</h4>
+                <p>Tashrif, istilah bina' &amp; 16 kaidah i'lal untuk mendampingi Amtsilati</p>
+              </div>
+            </div>
           </div>
 
           <div id="ustadz-quick-banner" class="card-box hidden stagger-3" style="border:1.5px solid rgba(217,119,6,0.4);">
@@ -1304,7 +1439,9 @@
             <p id="learn-sub" style="font-size:12px; color:var(--muted); margin-bottom:12px;">Subjudul</p>
             <p id="learn-summary" style="font-size:13.5px; line-height:1.65; color:#334155;"></p>
 
-            <div class="arab-stage">
+            <div id="learn-custom" class="hidden"></div>
+
+            <div class="arab-stage" id="learn-stage">
               <div style="font-size:11px; font-weight:700; color:var(--emerald-deep); margin-bottom:8px;">✨ KLIK SETIAP KATA ARAB UNTUK MEMBEDAH RUMUSNYA</div>
               <div id="learn-arab-words" class="arabic"></div>
               <div id="learn-bedah-detail" class="bedah-panel hidden"></div>
@@ -1363,6 +1500,7 @@
                 <option value="jilid_1">Jilid 1</option>
                 <option value="jilid_2">Jilid 2</option>
                 <option value="tatimmah">Tatimmah</option>
+                <option value="shorfiyah">Kitab Shorfiyah</option>
               </select>
             </div>
             <div class="form-group">
@@ -1403,7 +1541,11 @@
       <div id="fab-backdrop" class="fab-backdrop hidden" onclick="closeHomeMenuPopup()"></div>
       <div id="fab-stack-wrap" class="fab-stack-wrap hidden">
         <div class="fab-items-col">
-          <!-- 1 (Paling Atas): Tatimmah -->
+          <!-- 0 (Paling Atas): Kitab Shorfiyah -->
+          <button class="fab-circle-item" onclick="selectHomeMenuAction('shorfiyah')" aria-label="Kitab Shorfiyah">
+            <svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-3a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h4z"/></svg>
+          </button>
+          <!-- 1: Tatimmah -->
           <button class="fab-circle-item" onclick="selectHomeMenuAction('tatimmah')" aria-label="Tatimmah">
             <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M8.5 14h7"/></svg>
           </button>
@@ -1457,7 +1599,7 @@
         <div class="mini-info-popup" onclick="event.stopPropagation()">
           <div class="mini-info-head">
             <div>
-              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.7</span></div>
+              <div style="font-size:15px; font-weight:800;">Amtsilati App <span id="ui-app-version" style="color:var(--emerald-mid);">Ver. 1.8</span></div>
             </div>
             <button class="btn-press" onclick="toggleAppInfoPopup(false)" style="background:rgba(100,116,139,0.16); color:inherit; border:none; width:26px; height:26px; border-radius:50%; font-weight:700;">✕</button>
           </div>
@@ -1846,6 +1988,407 @@
         "Kunci: Jangan loncat ke harakat sebelum yakin jenis dan kedudukan katanya. Urutan: jenis → mabni/mu'rab → kedudukan → harakat.")
     ];
 
+    // ======================= KITAB SHORFIYAH =======================
+    // Sumber: Kitab Shorfiyah (pendamping Amtsilati) karya H. Taufiqul Hakim, Bangsri 2004.
+    // Isi 3 bab di bawah disusun dari 3 halaman scan yang dikirim Ustadz.
+    const SH_BINA = [
+      ["Shohih", "صحيح", "Semua hurufnya shohih.", "نَصَرَ ، ضَرَبَ"],
+      ["Mitsal", "مثال", "Fa' fi'ilnya huruf illat.", "وَجِلَ ، يَبِسَ"],
+      ["Ajwaf", "أجوف", "A'in fi'ilnya huruf illat.", "صَانَ ، سَارَ"],
+      ["Naqish", "ناقص", "Lam fi'ilnya huruf illat.", "غَزَا ، سَرَى"],
+      ["Mahmuz", "مهموز", "Fa' / a'in / lam fi'ilnya huruf hamzah.", "أَبَقَ ، بَأَرَ ، نَشَأَ"],
+      ["Mudlo'af", "مضاعف", "A'in dan lam fi'ilnya sama hurufnya.", "مَدَّ ، فَرَّ"],
+      ["Lafif Maqrun", "لفيف مقرون", "A'in dan lam fi'ilnya sama-sama huruf illat.", "شَوَى"],
+      ["Lafif Mafruq", "لفيف مفروق", "Fa' dan lam fi'ilnya sama-sama huruf illat.", "وَقَى"]
+    ];
+
+    const SH_CARA_ILAL = [
+      { judul: "Contoh 1", rantai: ["صَوَنَ", "صَانَ"],
+        uraian: "Asalnya صَوَنَ. Wawu hidup diganti alif, karena sebelumnya fathah. Menjadi صَانَ." },
+      { judul: "Contoh 2", rantai: ["يَصْوُنُ", "يَصُونُ"],
+        uraian: "Asalnya يَصْوُنُ. Harokat wawu dipindah, karena sebelumnya ada huruf shohih yang sukun. Menjadi يَصُونُ." },
+      { judul: "Contoh 3 (bertahap)", rantai: ["صَوَنْتُ", "صَانْتُ", "صَنْتُ", "صُنْتُ"],
+        uraian: "Asalnya صَوَنْتُ. Wawu hidup setelah fathah diganti alif, menjadi صَانْتُ. Karena ada dua huruf mati bertemu, yaitu alif dan nun, alif dibuang, menjadi صَنْتُ. Lalu shod didlomah sebagai petunjuk terbuangnya wawu, menjadi صُنْتُ." }
+    ];
+
+    const SH_HADLAROH = "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَآلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ وَأَهْلِ بَيْتِهِ وَالْأَنْبِيَاءِ وَالْمُرْسَلِينَ وَالْأَوْلِيَاءِ وَالشُّهَدَاءِ وَالصَّالِحِينَ وَالْعُلَمَاءِ وَالْمُصَنِّفِينَ وَجَمِيعِ الْمَلَائِكَةِ الْمُقَرَّبِينَ وَخُصُوصًا إِلَى حَضْرَةِ مُؤَلِّفِ هَذَا الْكِتَابِ وَأَهْلِ بَيْتِهِ وَذُرِّيَّتِهِ وَمَنْ يُعَاوِنُ عَلَى نَشْرِ هَذَا الْكِتَابِ لَهُمُ الْفَاتِحَةُ";
+
+    const SH_MAKNA_LUGHOWI = [
+      ["نَصَرَ ، نَصَرَا ، نَصَرُوا", "Wus nulung sopo wong lanang: siji, loro, akeh.", "Dia laki-laki (satu, dua, mereka) telah menolong."],
+      ["نَصَرَتْ ، نَصَرَتَا ، نَصَرْنَ", "Wus nulung sopo wong wadon: siji, loro, akeh.", "Dia perempuan (satu, dua, mereka) telah menolong."],
+      ["نَصَرْتَ ، نَصَرْتُمَا ، نَصَرْتُمْ", "Wus nulung sopo siro lanang: siji, loro, akeh.", "Kamu (satu, dua, semua) telah menolong."],
+      ["نَصَرْتِ ، نَصَرْتُمَا ، نَصَرْتُنَّ", "Wus nulung sopo siro wadon: siji, loro, akeh.", "Kamu perempuan (satu, dua, semua) telah menolong."],
+      ["نَصَرْتُ", "Wus nulung sopo ingsun.", "Saya telah menolong."],
+      ["نَصَرْنَا", "Wus nulung sopo kito.", "Kita telah menolong."]
+    ];
+
+    const SH_MAKNA_ISTILAHI = [
+      ["نَصَرَ", "فَعَلَ", "Wus nulung sopo wong lanang siji", "Dia satu laki-laki telah menolong"],
+      ["يَنْصُرُ", "يَفْعُلُ", "Bakal utowo lagi nulung sopo wong lanang siji", "Dia satu laki-laki akan menolong"],
+      ["نَصْرٌ", "فَعْلٌ", "Maknane pitulungan", "Maknanya pertolongan"],
+      ["وَمَنْصَرٌ", "وَمَفْعَلٌ", "Tegese pitulungan", "Artinya pertolongan"],
+      ["فَهُوَ", "فَهُوَ", "Mongko utawi wong", "Maka dia"],
+      ["نَاصِرٌ", "فَاعِلٌ", "Iku wong kang nulung", "Adalah orang yang menolong"],
+      ["وَذَاكَ", "وَذَاكَ", "Utawi mengkono kang tinutur", "Dan yang disebut itu"],
+      ["مَنْصُورٌ", "مَفْعُولٌ", "Iku wong utowo barang kang ditulung", "Adalah yang ditolong"],
+      ["اُنْصُرْ", "اُفْعُلْ", "Nulungo siro", "Tolonglah"],
+      ["لَاتَنْصُرْ", "لَاتَفْعُلْ", "Ojo nulung siro", "Janganlah kamu menolong"],
+      ["مَنْصَرٌ", "مَفْعَلٌ", "Mangsane nulung utowo panggonan nulung", "Waktu atau tempat menolong"],
+      ["مِنْصَرٌ", "مِفْعَلٌ", "Alat kanggo nulung", "Alat untuk menolong"]
+    ];
+
+    // [judul pendek, aturan lengkap, [rantai perubahan, ...], catatan opsional]
+    const SH_KAIDAH = [
+      ["Wawu / Ya' jadi Alif", "Wawu atau ya' hidup, sebelumnya fathah: diganti alif.",
+        [["قَوَلَ", "قَالَ"], ["بَيَعَ", "بَاعَ"]]],
+      ["Pindah harokat", "Wawu atau ya' hidup, sebelumnya huruf shohih yang sukun: harokatnya dipindah.",
+        [["يَقْوُلُ", "يَقُولُ"], ["يَبْيِعُ", "يَبِيعُ"]]],
+      ["Wawu / Ya' sukun jadi Alif", "Wawu atau ya' sukun (karena harokatnya dipindah), terletak setelah fathah: diganti alif.",
+        [["يَخْوَفُ", "يَخَوْفُ", "يَخَافُ"]]],
+      ["Wawu / Ya' jadi Hamzah", "Wawu atau ya' setelah alif tambahan: diganti hamzah.",
+        [["بَنَايٌ", "بَنَاءٌ"], ["قَاوِلٌ", "قَائِلٌ"]]],
+      ["Wawu jadi Ya'", "Wawu dan ya' beriringan, yang pertama sukun: wawu diganti ya'.",
+        [["شَوْيٌ", "شَيٌّ"]]],
+      ["Wawu setelah kasroh jadi Ya'", "Wawu setelah kasroh: diganti ya'.",
+        [["مِوْعَادٌ", "مِيعَادٌ"]]],
+      ["Ya' setelah dlomah jadi Wawu", "Ya' sukun setelah dlomah: diganti wawu.",
+        [["يُيْسِرُ", "يُوسِرُ"]]],
+      ["Disukun di akhir kata", "Wawu atau ya' berharokat dlomah atau kasroh (pada akhir kata): disukun.",
+        [["يَرْمِيُ", "يَرْمِي"], ["يَغْزُوُ", "يَغْزُو"]]],
+      ["Kasroh jadi Dlomah", "Untuk menyelamatkan wawu, maka kasroh sebelumnya diganti dlomah.",
+        [["يَرْمِيُونَ", "يَرْمُيُونَ", "يَرْمُونَ"]]],
+      ["Dlomah jadi Kasroh", "Untuk menyelamatkan ya' (supaya ya' tidak diganti wawu), maka dlomah sebelumnya diganti kasroh.",
+        [["تَغْزُوِينَ", "تَغْزِوِينَ", "تَغْزِيِينَ", "تَغْزِينَ"]]],
+      ["Wawu dibuang", "Wawu sukun yang terletak antara fathah dan kasroh: wawu dibuang.",
+        [["يَوْعِدُ", "يَعِدُ"]]],
+      ["Hamzah washol dibuang", "Hamzah washol pada fi'il amar dibuang, jika huruf setelahnya hidup.",
+        [["اُصْوُنْ", "اُصُونْ", "اُصُنْ", "صُنْ"]]],
+      ["Idghom", "Dua huruf yang sama diidghomkan.",
+        [["مَدَدَ", "مَدَّ"]]],
+      ["Dua sukun bertemu", "Bertemunya dua sukun dihindari dengan membuang salah satunya atau memberinya harokat.",
+        [["اُمْدُدْ", "اُمُدْدْ", "اُمُدَّ", "مُدَّ"]]],
+      ["Alif jadi Wawu", "Alif setelah dlomah diganti wawu. Contoh ini adalah bentuk majhul dari تَفَاعَلَ.",
+        [["تُفَاعِلَ", "تُفُوعِلَ"]]],
+      ["Dua hamzah bertemu", "Dua hamzah bertemu, yang kedua mati: diganti dengan huruf illat yang sesuai dengan harokat sebelumnya.",
+        [["أَأْمَنَ", "آمَنَ"], ["إِئْمَانٌ", "إِيمَانٌ"]]]
+    ];
+
+    // ---- Tashrif: 14 dlomir berurutan seperti di kitab ----
+    const SH_DLOMIR = [
+      { ar: "هُوَ", g: 0, n: "1 orang" }, { ar: "هُمَا", g: 0, n: "2 orang" }, { ar: "هُمْ", g: 0, n: "banyak" },
+      { ar: "هِيَ", g: 1, n: "1 orang" }, { ar: "هُمَا", g: 1, n: "2 orang" }, { ar: "هُنَّ", g: 1, n: "banyak" },
+      { ar: "أَنْتَ", g: 2, n: "1 orang" }, { ar: "أَنْتُمَا", g: 2, n: "2 orang" }, { ar: "أَنْتُمْ", g: 2, n: "banyak" },
+      { ar: "أَنْتِ", g: 3, n: "1 orang" }, { ar: "أَنْتُمَا", g: 3, n: "2 orang" }, { ar: "أَنْتُنَّ", g: 3, n: "banyak" },
+      { ar: "أَنَا", g: 4, n: "saya" }, { ar: "نَحْنُ", g: 4, n: "kita / kami" }
+    ];
+    const SH_GRUP = ["Dia laki-laki", "Dia perempuan", "Kamu laki-laki", "Kamu perempuan", "Saya & Kita"];
+    const SH_SUBJ = ["Dia (lk)", "Mereka berdua (lk)", "Mereka (lk)", "Dia (pr)", "Mereka berdua (pr)", "Mereka (pr)",
+      "Kamu (lk)", "Kalian berdua (lk)", "Kalian (lk)", "Kamu (pr)", "Kalian berdua (pr)", "Kalian (pr)", "Saya", "Kita"];
+    const SH_JML = ["satu laki-laki", "dua laki-laki", "banyak laki-laki", "satu perempuan", "dua perempuan", "banyak perempuan"];
+
+    const shSix = (a) => [...a, ...a, a[0], a[2]]; // pola yang sama berulang untuk Dia dan Kamu
+    const SH_VERBS = [
+      {
+        ar: "نَصَرَ", arti: "menolong", bina: "Shohih",
+        v: { akt: "menolong", imp: "tolonglah", pelaku: "yang menolong", objek: "yang ditolong" },
+        madli: ["نَصَرَ", "نَصَرَا", "نَصَرُوا", "نَصَرَتْ", "نَصَرَتَا", "نَصَرْنَ", "نَصَرْتَ", "نَصَرْتُمَا", "نَصَرْتُمْ", "نَصَرْتِ", "نَصَرْتُمَا", "نَصَرْتُنَّ", "نَصَرْتُ", "نَصَرْنَا"],
+        mudlori: ["يَنْصُرُ", "يَنْصُرَانِ", "يَنْصُرُونَ", "تَنْصُرُ", "تَنْصُرَانِ", "يَنْصُرْنَ", "تَنْصُرُ", "تَنْصُرَانِ", "تَنْصُرُونَ", "تَنْصُرِينَ", "تَنْصُرَانِ", "تَنْصُرْنَ", "أَنْصُرُ", "نَنْصُرُ"],
+        fail: shSix(["نَاصِرٌ", "نَاصِرَانِ", "نَاصِرُونَ", "نَاصِرَةٌ", "نَاصِرَتَانِ", "نَاصِرَاتٌ"]),
+        maful: shSix(["مَنْصُورٌ", "مَنْصُورَانِ", "مَنْصُورُونَ", "مَنْصُورَةٌ", "مَنْصُورَتَانِ", "مَنْصُورَاتٌ"]),
+        amar: ["لِيَنْصُرْ", "لِيَنْصُرَا", "لِيَنْصُرُوا", "لِتَنْصُرْ", "لِتَنْصُرَا", "لِيَنْصُرْنَ", "اُنْصُرْ", "اُنْصُرَا", "اُنْصُرُوا", "اُنْصُرِي", "اُنْصُرَا", "اُنْصُرْنَ", null, null],
+        nahi: ["لَايَنْصُرْ", "لَايَنْصُرَا", "لَايَنْصُرُوا", "لَاتَنْصُرْ", "لَاتَنْصُرَا", "لَايَنْصُرْنَ", "لَاتَنْصُرْ", "لَاتَنْصُرَا", "لَاتَنْصُرُوا", "لَاتَنْصُرِي", "لَاتَنْصُرَا", "لَاتَنْصُرْنَ", null, null],
+        istilahi: [
+          ["Madli", "نَصَرَ", "فَعَلَ", "Dia satu laki-laki telah menolong"],
+          ["Mudlori'", "يَنْصُرُ", "يَفْعُلُ", "Dia satu laki-laki sedang / akan menolong"],
+          ["Mashdar", "نَصْرٌ", "فَعْلٌ", "Pertolongan"],
+          ["Mashdar mim", "مَنْصَرٌ", "مَفْعَلٌ", "Pertolongan"],
+          ["Isim fa'il", "نَاصِرٌ", "فَاعِلٌ", "Orang yang menolong"],
+          ["Isim maf'ul", "مَنْصُورٌ", "مَفْعُولٌ", "Yang ditolong"],
+          ["Amar", "اُنْصُرْ", "اُفْعُلْ", "Tolonglah!"],
+          ["Nahi", "لَاتَنْصُرْ", "لَاتَفْعُلْ", "Janganlah kamu menolong"],
+          ["Zaman / Makan", "مَنْصَرٌ", "مَفْعَلٌ", "Waktu atau tempat menolong"],
+          ["Alat", "مِنْصَرٌ", "مِفْعَلٌ", "Alat untuk menolong"],
+          ["Madli majhul", "نُصِرَ", "فُعِلَ", "Telah ditolong"],
+          ["Mudlori' majhul", "يُنْصَرُ", "يُفْعَلُ", "Sedang / akan ditolong"],
+          ["Mudlori' + nun taukid", "يَنْصُرَنَّ", "يَفْعُلَنَّ", "Pasti akan menolong"]
+        ],
+        catatan: [
+          ["Dlomir نَحْنُ bisa menunjukkan mutsanna atau jamak, baik mudzakkar maupun muannats. Contoh mutsanna: نَاصِرَانِ / نَاصِرَتَانِ. Contoh jamak: نَاصِرُونَ / نَاصِرَاتٌ.", []],
+          ["هُمْ ، أَنْتُمْ ، نَحْنُ juga bisa memakai jamak taksir.", []]
+        ]
+      },
+      {
+        ar: "مَدَّ", arti: "memanjangkan", bina: "Mudlo'af",
+        v: { akt: "memanjangkan", imp: "panjangkanlah", pelaku: "yang memanjangkan", objek: "yang dipanjangkan" },
+        madli: ["مَدَّ", "مَدَّا", "مَدُّوا", "مَدَّتْ", "مَدَّتَا", "مَدَدْنَ", "مَدَدْتَ", "مَدَدْتُمَا", "مَدَدْتُمْ", "مَدَدْتِ", "مَدَدْتُمَا", "مَدَدْتُنَّ", "مَدَدْتُ", "مَدَدْنَا"],
+        mudlori: ["يَمُدُّ", "يَمُدَّانِ", "يَمُدُّونَ", "تَمُدُّ", "تَمُدَّانِ", "يَمْدُدْنَ", "تَمُدُّ", "تَمُدَّانِ", "تَمُدُّونَ", "تَمُدِّينَ", "تَمُدَّانِ", "تَمْدُدْنَ", "أَمُدُّ", "نَمُدُّ"],
+        fail: shSix(["مَادٌّ", "مَادَّانِ", "مَادُّونَ", "مَادَّةٌ", "مَادَّتَانِ", "مَادَّاتٌ"]),
+        maful: shSix(["مَمْدُودٌ", "مَمْدُودَانِ", "مَمْدُودُونَ", "مَمْدُودَةٌ", "مَمْدُودَتَانِ", "مَمْدُودَاتٌ"]),
+        amar: ["لِيَمُدَّ", "لِيَمُدَّا", "لِيَمُدُّوا", "لِتَمُدَّ", "لِتَمُدَّا", "لِيَمْدُدْنَ", "مُدَّ", "مُدَّا", "مُدُّوا", "مُدِّي", "مُدَّا", "اُمْدُدْنَ", null, null],
+        nahi: ["لَايَمُدَّ", "لَايَمُدَّا", "لَايَمُدُّوا", "لَاتَمُدَّ", "لَاتَمُدَّا", "لَايَمْدُدْنَ", "لَاتَمُدَّ", "لَاتَمُدَّا", "لَاتَمُدُّوا", "لَاتَمُدِّي", "لَاتَمُدَّا", "لَاتَمْدُدْنَ", null, null],
+        istilahi: [
+          ["Madli", "مَدَّ", "فَعَلَ", "Dia satu laki-laki telah memanjangkan"],
+          ["Mudlori'", "يَمُدُّ", "يَفْعُلُ", "Dia satu laki-laki sedang / akan memanjangkan"],
+          ["Mashdar", "مَدٌّ", "فَعْلٌ", "Pemanjangan"],
+          ["Mashdar mim", "مَمَدٌّ", "مَفْعَلٌ", "Pemanjangan"],
+          ["Isim fa'il", "مَادٌّ", "فَاعِلٌ", "Orang yang memanjangkan"],
+          ["Isim maf'ul", "مَمْدُودٌ", "مَفْعُولٌ", "Yang dipanjangkan"],
+          ["Amar", "مُدَّ", "اُفْعُلْ", "Panjangkanlah!"],
+          ["Nahi", "لَاتَمُدَّ", "لَاتَفْعُلْ", "Janganlah kamu memanjangkan"],
+          ["Zaman / Makan", "مَمَدٌّ", "مَفْعَلٌ", "Waktu atau tempat memanjangkan"],
+          ["Alat", "مِمَدٌّ", "مِفْعَلٌ", "Alat untuk memanjangkan"],
+          ["Madli majhul", "مُدَّ", "فُعِلَ", "Telah dipanjangkan"],
+          ["Mudlori' majhul", "يُمَدُّ", "يُفْعَلُ", "Sedang / akan dipanjangkan"],
+          ["Mudlori' + nun taukid", "يَمُدَّنَّ", "يَفْعُلَنَّ", "Pasti akan memanjangkan"]
+        ],
+        catatan: [
+          ["Madli mudlo'af yang bertemu dlomir rafa' mutaharrik (نَ ، تَ ، تُمَا ، تُمْ ، تُنَّ) tidak diidghomkan. Contoh: مَدَدْنَ ، مَدَدْتَ ، مَدَدْتُمْ.", []],
+          ["Madli: dal pertama disukun supaya bisa diidghomkan, lalu diidghomkan.", [["مَدَدَ", "مَدْدَ", "مَدَّ"]]],
+          ["Mudlori': harokat dal dipindah ke mim, lalu diidghomkan.", [["يَمْدُدُ", "يَمُدْدُ", "يَمُدُّ"]]],
+          ["Isim fa'il: dal awal disukun, lalu diidghomkan. Jamak taksir dari مَادَّةٌ adalah مَوَادُّ (shighat muntaha jumu').", [["مَادِدٌ", "مَادْدٌ", "مَادٌّ"]]],
+          ["Nahi: harokat dal dipindah, lalu dal kedua difathah dan diidghomkan.", [["لَاتَمْدُدْ", "لَاتَمُدْدْ", "لَاتَمُدَّ"]]],
+          ["Amar: harokat dal dipindah ke huruf di depannya. Karena ada dua huruf mati, dal kedua difathah. Lalu diidghomkan dan hamzah dibuang karena tidak dibutuhkan.", [["اُمْدُدْ", "اُمُدْدْ", "اُمُدَّ", "مُدَّ"]]]
+        ]
+      }
+    ];
+
+    // ---- Daftar bab Shorfiyah (digabung ke materi bawaan) ----
+    const SHORFIYAH_MODULES = [
+      Object.assign(M('sh1', 'shorfiyah', 1,
+        "Bab 1: Mengenal Shorfiyah & Istilah Bina'",
+        "Kitab pendamping Amtsilati, 8 jenis bentuk kata, dan cara membaca i'lal",
+        "Shorfiyah adalah kitab pendamping Amtsilati karya H. Taufiqul Hakim. Dipakai mulai Jilid 4 sebagai tabel: kalau bertemu kata yang sulit, qiyaskan dengan kata sejenis. Bab ini mengenalkan dua jenis tashrif dan 8 istilah bina' (bentuk kata).",
+        '', null, ''), { render: 'sh1' }),
+      Object.assign(M('sh2', 'shorfiyah', 2,
+        "Bab 2: Petunjuk Belajar & 16 Kaidah I'lal",
+        "Cara membaca tabel, cara memberi makna, dan 16 kaidah perubahan huruf",
+        "Pelajari dulu cara membaca tabel dan cara memberi makna. Setelah itu buka satu per satu 16 kaidah i'lal. Setiap kaidah punya contoh perubahan kata yang dibaca dari kanan ke kiri.",
+        '', null, ''), { render: 'sh2' }),
+      Object.assign(M('sh3', 'shorfiyah', 3,
+        "Bab 3: Tashrif Nashara (Shohih) & Madda (Mudlo'af)",
+        "Perubahan kata per dlomir: madli, mudlori', isim fa'il, isim maf'ul, amar, nahi",
+        "Dua contoh tabel tashrif: نَصَرَ (bentuk shohih) dan مَدَّ (bentuk mudlo'af). Pilih kata, lalu pilih dlomir untuk melihat semua perubahan kata dalam satu kartu.",
+        '', null, ''), { render: 'sh3' })
+    ];
+    FALLBACK_MODULES.push(...SHORFIYAH_MODULES);
+
+    // ---- Penyaji tampilan ----
+    window._sh = { v: 0, d: 0 };
+    const shChain = (arr) =>
+      `<div class="sh-chain">${arr.map((x, i) =>
+        (i ? '<span class="sh-arrow">←</span>' : '') + `<span class="sh-ar sh-chip">${x}</span>`).join('')}</div>`;
+
+    function shRenderSh1() {
+      return `
+        <div class="sh-box">
+          <div class="sh-h">📖 Tentang Kitab Shorfiyah</div>
+          <p class="sh-p">Kitab ini mendampingi Amtsilati. Tujuan utamanya: mengetahui perubahan kata, baik <b>lughowi</b> maupun <b>istilahi</b>.</p>
+          <div class="sh-two">
+            <div class="sh-mini"><div class="sh-ar sh-mini-ar">لُغَوِي</div><b>Tashrif Lughowi</b><span>Untuk mengetahui jumlah dan jenis pelakunya (dia, mereka, kamu, saya, kita).</span></div>
+            <div class="sh-mini"><div class="sh-ar sh-mini-ar">اِصْطِلَاحِي</div><b>Tashrif Istilahi</b><span>Untuk mengetahui bentuk-bentuk lain yang sering dipakai (isim fa'il, maf'ul, amar, dan lainnya).</span></div>
+          </div>
+          <p class="sh-p">Dipakai mulai <b>Jilid 4</b> sebagai tabel. Kalau menemui kata yang sulit, <b>qiyaskan</b> dengan kata-kata yang sejenis.</p>
+          <p class="sh-note">Penulis: H. Taufiqul Hakim, Bangsri, 10 Muharram 1425 H / 2 Maret 2004.</p>
+        </div>
+
+        <div class="sh-box">
+          <div class="sh-h">🏷️ Istilah Bina' (بِنَاء / Bentuk)</div>
+          <p class="sh-p">Bina' ditentukan dari huruf asli fi'ilnya (fa', a'in, lam). Hafalkan 8 jenis ini.</p>
+          ${SH_BINA.map((b, i) => `
+            <div class="sh-bina">
+              <div class="sh-bina-no">${i + 1}</div>
+              <div class="sh-bina-body">
+                <div class="sh-bina-top"><b>${b[0]}</b><span class="sh-ar sh-bina-ar">${b[1]}</span></div>
+                <div class="sh-bina-ket">${b[2]}</div>
+                <div class="sh-ar sh-bina-contoh">${b[3]}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+
+        <div class="sh-box">
+          <div class="sh-h">🔎 Cara Membaca I'lal</div>
+          <p class="sh-p">Panah menunjukkan tahap perubahan. Bacalah dari kanan ke kiri, mengikuti arah tulisan Arab.</p>
+          ${SH_CARA_ILAL.map(c => `
+            <div class="sh-ilal">
+              <div class="sh-ilal-t">${c.judul}</div>
+              ${shChain(c.rantai)}
+              <p class="sh-p sh-ilal-u">${c.uraian}</p>
+            </div>`).join('')}
+        </div>
+
+        <details class="sh-acc sh-hadlaroh">
+          <summary><span>🤲 Contoh Hadlaroh (bacaan Al-Fatihah)</span></summary>
+          <div class="sh-acc-body">
+            <p class="sh-p">Bacaan hadiah Al-Fatihah sebelum belajar, ditujukan kepada Nabi ﷺ, keluarga, para wali dan ulama, juga pengarang kitab.</p>
+            <div class="sh-ar sh-hadlaroh-ar">${SH_HADLAROH}</div>
+          </div>
+        </details>`;
+    }
+
+    function shRenderSh2() {
+      return `
+        <div class="sh-box">
+          <div class="sh-h">🧭 Petunjuk Mempelajari</div>
+          <div class="sh-step"><b>1. Cara Membaca</b>
+            <ol class="sh-ol">
+              <li>Bacalah mulai <b>madli sampai isim alat</b> saja. (Madli majhul, mudlori' majhul dan mudlori' tambah nun taukid tidak harus dibaca.)</li>
+              <li>Bacalah <b>tashrif lughowi</b> dari madli, mudlori', amar dan nahi saja. Tashrif lughowi isim fa'il dan isim maf'ul tidak harus dibaca.</li>
+            </ol>
+          </div>
+          <div class="sh-step"><b>2. Cara Memberi Makna</b></div>
+
+          <details class="sh-acc" open>
+            <summary><span>Tashrif Lughowi (per dlomir)</span></summary>
+            <div class="sh-acc-body">
+              ${SH_MAKNA_LUGHOWI.map(r => `
+                <div class="sh-mk">
+                  <div class="sh-ar sh-mk-ar">${r[0]}</div>
+                  <div class="sh-mk-jw">${r[1]}</div>
+                  <div class="sh-mk-id">${r[2]}</div>
+                </div>`).join('')}
+            </div>
+          </details>
+          <details class="sh-acc">
+            <summary><span>Tashrif Istilahi (per bentuk)</span></summary>
+            <div class="sh-acc-body">
+              ${SH_MAKNA_ISTILAHI.map(r => `
+                <div class="sh-mk sh-mk-ist">
+                  <div class="sh-mk-ist-l"><div class="sh-ar sh-mk-ar">${r[0]}</div><div class="sh-ar sh-wazan">${r[1]}</div></div>
+                  <div class="sh-mk-ist-r"><div class="sh-mk-jw">${r[2]}</div><div class="sh-mk-id">${r[3]}</div></div>
+                </div>`).join('')}
+            </div>
+          </details>
+          <p class="sh-note">Untuk mudlori', ubah makna menjadi "sedang" atau "akan" / "lagi" atau "bakal". Tashrif lughowi dibaca langsung satu kelompok, sesuai dengan tabel.</p>
+        </div>
+
+        <div class="sh-box">
+          <div class="sh-h">📜 Kaidah I'lal <span class="sh-badge">16 kaidah</span></div>
+          <p class="sh-p">Ketuk satu kaidah untuk membukanya. Satu kaidah terbuka dalam satu waktu.</p>
+          <div id="sh-kaidah-list">
+            ${SH_KAIDAH.map((k, i) => `
+              <details class="sh-acc">
+                <summary><span class="sh-no">${i + 1}</span><span class="sh-sum">${k[0]}</span></summary>
+                <div class="sh-acc-body">
+                  <p class="sh-p">${k[1]}</p>
+                  ${k[2].map(shChain).join('')}
+                </div>
+              </details>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function shDetailHtml() {
+      const vb = SH_VERBS[window._sh.v], d = window._sh.d, dl = SH_DLOMIR[d], S = SH_SUBJ[d], v = vb.v;
+      const cnt = d < 12 ? SH_JML[d % 6] : (d === 12 ? 'satu orang' : 'dua orang atau banyak');
+      const mukh = d >= 6 && d < 12;
+      const rows = [
+        ['madli', "Madli", "telah", vb.madli[d], `${S} telah ${v.akt}`],
+        ['mudlori', "Mudlori'", "sedang / akan", vb.mudlori[d], `${S} sedang / akan ${v.akt}`],
+        ['fail', "Isim fa'il", "pelaku", vb.fail[d], `${cnt}, ${v.pelaku}`],
+        ['maful', "Isim maf'ul", "yang dikenai", vb.maful[d], `${cnt}, ${v.objek}`],
+        ['amar', "Amar", "perintah", vb.amar[d], d >= 12 ? '' : (mukh ? `${S}, ${v.imp}!` : `Hendaklah ${S} ${v.akt}`)],
+        ['nahi', "Nahi", "larangan", vb.nahi[d], d >= 12 ? '' : `Janganlah ${S} ${v.akt}`]
+      ];
+      return `
+        <div class="sh-dl-head">
+          <div class="sh-ar sh-dl-ar">${dl.ar}</div>
+          <div><b>${S}</b><span>${SH_GRUP[dl.g]} · ${dl.n}</span></div>
+        </div>
+        ${rows.map(r => r[3] ? `
+          <div class="sh-row t-${r[0]}">
+            <div class="sh-row-l"><span class="sh-tag">${r[1]}</span><small>${r[2]}</small></div>
+            <div class="sh-row-r"><div class="sh-ar sh-row-ar">${r[3]}</div><div class="sh-row-id">${r[4]}</div></div>
+          </div>` : `
+          <div class="sh-row sh-row-empty t-${r[0]}">
+            <div class="sh-row-l"><span class="sh-tag">${r[1]}</span></div>
+            <div class="sh-row-r"><div class="sh-row-id">Tidak ada ${r[1].toLowerCase()} untuk dlomir ini.</div></div>
+          </div>`).join('')}`;
+    }
+
+    function shChipsHtml() {
+      const d = window._sh.d;
+      return SH_GRUP.map((g, gi) => `
+        <div class="sh-grp">
+          <div class="sh-grp-t">${g}</div>
+          <div class="sh-grp-chips">
+            ${SH_DLOMIR.map((x, i) => x.g === gi ? `
+              <button class="sh-dl-btn btn-press ${i === d ? 'active' : ''}" onclick="shPickDl(${i})">
+                <span class="sh-ar">${x.ar}</span><small>${x.n}</small>
+              </button>` : '').join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    function shRenderSh3() {
+      return `
+        <div class="sh-box">
+          <div class="sh-h">1️⃣ Pilih kata contoh</div>
+          <div class="sh-seg" id="sh-seg"></div>
+          <p class="sh-p sh-seg-ket" id="sh-seg-ket"></p>
+        </div>
+
+        <div class="sh-box">
+          <div class="sh-h">2️⃣ Tashrif Lughowi <span class="sh-badge">pilih dlomir</span></div>
+          <div id="sh-chips"></div>
+          <div class="sh-detail" id="sh-detail"></div>
+        </div>
+
+        <div class="sh-box">
+          <div class="sh-h">3️⃣ Tashrif Istilahi <span class="sh-badge">13 bentuk</span></div>
+          <div id="sh-ist"></div>
+        </div>
+
+        <div class="sh-box">
+          <div class="sh-h">📝 Catatan Penting</div>
+          <div id="sh-cat"></div>
+        </div>`;
+    }
+
+    function shPaint() {
+      const vb = SH_VERBS[window._sh.v];
+      const q = (id) => document.getElementById(id);
+      if (!q('sh-seg')) return;
+      q('sh-seg').innerHTML = SH_VERBS.map((x, i) => `
+        <button class="sh-seg-btn btn-press ${i === window._sh.v ? 'active' : ''}" onclick="shPickVerb(${i})">
+          <span class="sh-ar">${x.ar}</span><small>${x.bina} · ${x.arti}</small>
+        </button>`).join('');
+      q('sh-seg-ket').innerHTML = `Bina' <b>${vb.bina}</b>: ` +
+        (window._sh.v === 0 ? "semua huruf aslinya shohih (ن - ص - ر)." : "a'in dan lam fi'ilnya sama hurufnya (د - د), jadi diidghomkan.");
+      q('sh-chips').innerHTML = shChipsHtml();
+      q('sh-detail').innerHTML = shDetailHtml();
+      q('sh-ist').innerHTML = vb.istilahi.map(r => `
+        <div class="sh-mk sh-mk-ist">
+          <div class="sh-mk-ist-l"><small>${r[0]}</small><div class="sh-ar sh-mk-ar">${r[1]}</div></div>
+          <div class="sh-mk-ist-r"><div class="sh-ar sh-wazan">${r[2]}</div><div class="sh-mk-id">${r[3]}</div></div>
+        </div>`).join('');
+      q('sh-cat').innerHTML = vb.catatan.map(c => `
+        <div class="sh-cat-item"><p class="sh-p">${c[0]}</p>
+          ${c[1].map(x => Array.isArray(x) ? shChain(x) : '').join('')}</div>`).join('');
+    }
+    function shPickVerb(i) { window._sh.v = i; shPaint(); }
+    function shPickDl(i) {
+      window._sh.d = i;
+      document.getElementById('sh-chips').innerHTML = shChipsHtml();
+      document.getElementById('sh-detail').innerHTML = shDetailHtml();
+    }
+
+    function shRender(kind) {
+      if (kind === 'sh1') return shRenderSh1();
+      if (kind === 'sh2') return shRenderSh2();
+      if (kind === 'sh3') return shRenderSh3();
+      return '';
+    }
+    function shAfterRender(kind) {
+      if (kind === 'sh3') { window._sh = { v: 0, d: 0 }; shPaint(); }
+      // hanya satu kaidah terbuka dalam satu waktu
+      const list = document.getElementById('sh-kaidah-list');
+      if (list) {
+        list.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+          if (d.open) list.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; });
+        }));
+      }
+    }
+
     const FALLBACK_QUIZZES = [
       // ---------- Rumus Qoidah ----------
       Q('q1', 'rumus_qoidah', "Ada berapakah pembagian Kalimah (kata) dalam kaidah Amtsilati?", '', "2 (Isim dan Fi'il)", "3 (Isim, Fi'il, dan Huruf)", "4 macam", "5 macam", 'B', "Kalimah dalam bahasa Arab terbagi menjadi 3: Isim, Fi'il, dan Huruf."),
@@ -2005,7 +2548,7 @@
       step(startTime);
     }
 
-    const APP_VERSION = 'Ver. 1.7';
+    const APP_VERSION = 'Ver. 1.8';
 
     function toggleAppInfoPopup(show) {
       const backdrop = document.getElementById('app-info-backdrop');
@@ -2466,7 +3009,7 @@
         completedIds = JSON.parse(localStorage.getItem('amtsilati_prog_' + currentUser.nis) || '[]');
       }
 
-      const catOrder = { rumus_qoidah: 1, jilid_1: 2, jilid_2: 3, tatimmah: 4 };
+      const catOrder = { rumus_qoidah: 1, jilid_1: 2, jilid_2: 3, tatimmah: 4, shorfiyah: 5 };
       modulesData = [...modulesData].sort((a, b) =>
         (catOrder[a.kategori] || 9) - (catOrder[b.kategori] || 9) || (a.urutan || 0) - (b.urutan || 0));
 
@@ -2492,7 +3035,8 @@
         rumus_qoidah: '🧭 Materi Rumus Qoidah',
         jilid_1: '📘 Materi Kitab Jilid 1',
         jilid_2: '📙 Materi Kitab Jilid 2',
-        tatimmah: '🧪 Resep Tatimmah'
+        tatimmah: '🧪 Resep Tatimmah',
+        shorfiyah: '📚 Kitab Shorfiyah'
       };
       document.getElementById('active-cat-title').textContent = labels[cat] || 'Materi';
       renderModuleList();
@@ -2534,6 +3078,27 @@
       document.getElementById('learn-sub').textContent = mod.subjudul || '';
       document.getElementById('learn-summary').textContent = mod.ringkasan_materi;
       document.getElementById('learn-tatimmah').innerHTML = `<strong>🧪 Resep Tatimmah:</strong> ${mod.catatan_tatimmah || 'Terapkan rumus qoidah sesuai posisi kata.'}`;
+
+      // Bab bertampilan khusus (Kitab Shorfiyah) memakai penyaji sendiri
+      const customEl = document.getElementById('learn-custom');
+      const stageEl = document.getElementById('learn-stage');
+      const tatEl = document.getElementById('learn-tatimmah');
+      document.getElementById('btn-complete-module').textContent =
+        mod.render ? '✅ Tandai Paham' : '✅ Tandai Paham & Lanjut Latihan';
+      if (mod.render) {
+        customEl.innerHTML = shRender(mod.render);
+        customEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        tatEl.classList.add('hidden');
+        shAfterRender(mod.render);
+        window._currentBedahWords = [];
+        switchTab('learn');
+        return;
+      }
+      customEl.classList.add('hidden');
+      customEl.innerHTML = '';
+      stageEl.classList.remove('hidden');
+      tatEl.classList.remove('hidden');
 
       const words = Array.isArray(mod.bedah_kata) && mod.bedah_kata.length
         ? mod.bedah_kata
@@ -2578,7 +3143,7 @@
         renderModuleList();
       }
       showToast('🎉 Alhamdulillah! Materi ditandai paham.');
-      switchTab('quiz');
+      switchTab(activeModule.render ? 'home' : 'quiz');
     }
 
     function renderQuiz() {
